@@ -1,0 +1,72 @@
+# ---------------------------------------------------------------------------
+# DataFlow ETL — fichiers ignorés
+# ---------------------------------------------------------------------------
+
+# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+wheels/
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# Outils et caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+nox/
+.hypothesis/
+
+# Éditeurs / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Données locales (volumineuses ou sensibles) — le jeu de démo est versionné
+data/local/
+data/raw/
+data/incoming/
+data/processed/
+data/exports/
+data/*.db
+data/*.sqlite*
+*.log
+logs/
+
+# Sauvegardes PostgreSQL
+backups/
+*.dump
+*.sql.gz
+
+# Artefacts de build front (V2)
+node_modules/
+frontend/dist/
+
+# Divers
+*.bak
+*.tmp

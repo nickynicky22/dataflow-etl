@@ -1,0 +1,53 @@
+services:
+  # ---------------------------------------------------------------------------
+  # PostgreSQL 16 — base de développement
+  # Port dédié 5433 pour cohabiter avec un PostgreSQL local sur 5432.
+  # ---------------------------------------------------------------------------
+  db:
+    image: postgres:16-alpine
+    container_name: dataflow-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dataflow
+      POSTGRES_PASSWORD: dataflow
+      POSTGRES_DB: dataflow
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+      TZ: UTC
+    ports:
+      - "5433:5432"
+    volumes:
+      - dataflow_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dataflow -d dataflow"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # ---------------------------------------------------------------------------
+  # Service applicatif — optionnel en développement
+  # Lancement : docker compose --profile app up --build
+  # Sans profil, seul PostgreSQL démarre (uvicorn tourne alors sur la machine).
+  # ---------------------------------------------------------------------------
+  app:
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dataflow-app
+    restart: unless-stopped
+    environment:
+      DATAFLOW_ENVIRONMENT: local
+      DATAFLOW_LOG_LEVEL: INFO
+      DATAFLOW_DATABASE_URL: postgresql+psycopg://dataflow:dataflow@db:5432/dataflow
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  dataflow_pgdata:
+    name: dataflow_pgdata

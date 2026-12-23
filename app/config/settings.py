@@ -1,0 +1,82 @@
+"""Paramètres de l'application, lus depuis l'environnement et le fichier .env."""
+
+from __future__ import annotations
+
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal
+
+from pydantic import Field, field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+Environnement = Literal["local", "ci", "staging", "production"]
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+
+class Settings(BaseSettings):
+    """Configuration typée de DataFlow ETL.
+
+    Chaque variable d'environnement porte le préfixe ``DATAFLOW_``.
+    Aucun secret ne doit avoir de valeur par défaut en production.
+    """
+
+    model_config = SettingsConfigDict(
+        env_file=PROJECT_ROOT / ".env",
+        env_file_encoding="utf-8",
+        env_prefix="DATAFLOW_",
+        extra="ignore",
+        case_sensitive=False,
+    )
+
+    app_name: str = "DataFlow ETL"
+    environment: Environnement = "local"
+    debug: bool = False
+    log_level: str = "INFO"
+    api_prefix: str = "/api/v1"
+
+    database_url: str = Field(
+        default="postgresql+psycopg://dataflow:dataflow@localhost:5433/dataflow",
+        description="URL SQLAlchemy de la base PostgreSQL.",
+    )
+    sql_echo: bool = False
+
+    demo_data_dir: Path = Field(
+        default=Path("data/demo"),
+        description="Dossier du jeu de démonstration, relatif à la racine si non absolu.",
+    )
+    max_demo_rows: int = Field(default=10_000, ge=1)
+
+    @field_validator("database_url")
+    @classmethod
+    def normaliser_url_base(cls, valeur: str) -> str:
+        """Force le pilote psycopg 3 et refuse une URL vide."""
+        url = valeur.strip()
+        if not url:
+            raise ValueError("DATAFLOW_DATABASE_URL ne peut pas être vide")
+        if url.startswith("postgres://"):
+            url = "postgresql+psycopg://" + url[len("postgres://") :]
+        elif url.startswith("postgresql://"):
+            url = "postgresql+psycopg://" + url[len("postgresql://") :]
+        return url
+
+    @field_validator("log_level")
+    @classmethod
+    def normaliser_niveau_log(cls, valeur: str) -> str:
+        niveau = valeur.strip().upper()
+        autorises = {"DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"}
+        if niveau not in autorises:
+            raise ValueError(f"Niveau de log inconnu : {valeur!r}")
+        return niveau
+
+    @property
+    def demo_data_path(self) -> Path:
+        """Chemin absolu du dossier de démonstration."""
+        chemin = self.demo_data_dir
+        return chemin if chemin.is_absolute() else PROJECT_ROOT / chemin
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    """Renvoie la configuration (mise en cache pour la durée du processus)."""
+    return Settings()

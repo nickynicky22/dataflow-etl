@@ -1,0 +1,1001 @@
+transaction_id,source_id,sale_date,quantity,unit_price,currency,customer_key,product_key,customer_name,customer_country,product_name,product_category
+TXN-2026-000589,SRC-POS-01,2026-09-28,9,54.56,GBP,CUS-0016,PRD-11,Pauline Kouassi,Côte d'Ivoire,Enceinte Bluetooth,Électronique
+TXN-2026-000932,SRC-WEB-03,2026-10-27,-3,45.09,USD,CUS-0018,PRD-09,Rachelle Agbodjan,Togo,Sweat col rond,Vêtements
+TXN-2026-000484,SRC-POS-01,2026-07-01,1,9.51,USD,CUS-0038,PRD-08,Laurent Mercier,France,Mug céramique 350 ml,Maison
+TXN-2026-000736,SRC-WEB-03,2026-01-07,22,42.25,EUR,CUS-0010,PRD-05,Joséphine Adjovi,Bénin,Casque audio filaire,Électronique
+TXN-2026-000604,SRC-POS-01,2026-05-12,5,18.53,EUR,CUS-0022,PRD-02,Victoire Hounkpatin,Bénin,T-shirt coton épais,Vêtements
+TXN-2026-000267,SRC-POS-01,2026-06-09,3,11.26,XOF,CUS-0017,PRD-10,Quentin Girard,France,Agenda semaine 2027,Papeterie
+TXN-2026-000611,SRC-WEB-03,2026-09-22,6,29.83,GBP,CUS-0027,PRD-06,Amadou Bâ,Sénégal,Chargeur USB-C 65 W,Électronique
+TXN-2026-000625,SRC-SHOP-02,2026-09-04,7,16.69,USD,CUS-0012,PRD-07,Léa Bertrand,France,Tote bag lin,Accessoires
+TXN-2026-000075,SRC-SHOP-02,2026-05-19,8,6.42,GBP,CUS-0034,PRD-04,Hervé Legrand,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000580,SRC-SHOP-02,2026-09-17,22,40.10,USD,CUS-0013,PRD-05,Moussa Konaté,Mali,Casque audio filaire,Électronique
+TXN-2026-000409,SRC-SHOP-02,2026-07-02,9,12.44,XOF,CUS-0038,PRD-01,Laurent Mercier,France,Sac en coton bio,Accessoires
+TXN-2026-000872,SRC-WEB-03,2026-05-26,15,43.67,eur,CUS-0003,PRD-09,Chantal Kpodar,Togo,Sweat col rond,Vêtements
+TXN-2026-000848,SRC-POS-01,07/06/2026,24,6.91,EUR,CUS-0026,PRD-04,Zoé Perrin,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000568,SRC-POS-01,2026-02-12,3,24.83,EUR,CUS-0032,PRD-03,Fatima Alassane,Niger,Bouteille inox 750 ml,Maison
+TXN-2026-000705,SRC-SHOP-02,2026-06-14,15,11.05,XOF,CUS-0022,PRD-10,Victoire Hounkpatin,Bénin,Agenda semaine 2027,Papeterie
+TXN-2026-000567,SRC-POS-01,2026-08-01,14,25.68,GBP,CUS-0023,PRD-03,Wilfried Gnonlonfoun,Bénin,Bouteille inox 750 ml,Maison
+TXN-2026-000715,SRC-WEB-03,2026-08-08,2,10.49,XOF,CUS-0009,PRD-08,Ibrahim Souley,Niger,Mug céramique 350 ml,Maison
+TXN-2026-000812,SRC-POS-01,09/09/2026,3,42.04,EUR,CUS-0011,PRD-09,Karim Bello,Niger,Sweat col rond,Vêtements
+TXN-2026-000220,SRC-SHOP-02,2026-11-01,7,24.13,XOF,CUS-0030,PRD-03,Djamila Ouedraogo,Niger,Bouteille inox 750 ml,Maison
+TXN-2026-000095,SRC-POS-01,2026-06-15,24,11.67,GBP,CUS-0027,PRD-10,Amadou Bâ,Sénégal,Agenda semaine 2027,Papeterie
+TXN-2026-000493,SRC-WEB-03,2026-08-18,21,57.10,XOF,CUS-0008,PRD-11,Hélène Moreau,France,Enceinte Bluetooth,Électronique
+TXN-2026-000365,SRC-WEB-03,2026-11-25,24,25.57,XOF,CUS-0016,PRD-03,Pauline Kouassi,Côte d'Ivoire,Bouteille inox 750 ml,Maison
+TXN-2026-000064,SRC-SHOP-02,2026-01-16,11,17.23,USD,CUS-0025,PRD-02,Yacouba Cissé,Mali,T-shirt coton épais,Vêtements
+TXN-2026-000101,SRC-POS-01,2026-05-20,13,29.48,EUR,CUS-0010,PRD-06,Joséphine Adjovi,Bénin,Chargeur USB-C 65 W,Électronique
+TXN-2026-000799,SRC-SHOP-02,25/06/2026,3,12.74,XOF,CUS-0030,PRD-01,Djamila Ouedraogo,Niger,Sac en coton bio,Accessoires
+TXN-2026-000515,SRC-WEB-03,2026-03-09,12,13.45,EUR,CUS-0022,PRD-01,Victoire Hounkpatin,Bénin,Sac en coton bio,Accessoires
+TXN-2026-000303,SRC-WEB-03,2026-09-01,23,7.98,USD,CUS-0034,PRD-12,Hervé Legrand,France,Set de 3 torchons,Maison
+TXN-2026-000634,SRC-WEB-03,2026-09-18,15,29.42,EUR,CUS-0010,PRD-06,Joséphine Adjovi,Bénin,Chargeur USB-C 65 W,Électronique
+TXN-2026-000675,SRC-SHOP-02,2026-03-01,21,16.25,XOF,CUS-0038,PRD-07,Laurent Mercier,France,Tote bag lin,Accessoires
+TXN-2026-000445,SRC-WEB-03,2026-10-10,21,8.10,XOF,CUS-0026,PRD-12,Zoé Perrin,France,Set de 3 torchons,Maison
+TXN-2026-000192,SRC-SHOP-02,2026-05-01,12,31.13,USD,CUS-0010,PRD-06,Joséphine Adjovi,Bénin,Chargeur USB-C 65 W,Électronique
+TXN-2026-000903,SRC-POS-01,,10,8.32,USD,CUS-0018,PRD-12,Rachelle Agbodjan,Togo,Set de 3 torchons,Maison
+TXN-2026-000425,SRC-WEB-03,2026-10-06,1,12.78,XOF,CUS-0002,PRD-01,Bruno Lefèvre,France,Sac en coton bio,Accessoires
+TXN-2026-000858,SRC-POS-01,2026-05-17,17,53.40,usd,CUS-0013,PRD-11,Moussa Konaté,Mali,Enceinte Bluetooth,Électronique
+TXN-2026-000263,SRC-SHOP-02,2026-02-09,10,54.42,XOF,CUS-0029,PRD-11,Cédric Villeneuve,France,Enceinte Bluetooth,Électronique
+TXN-2026-000453,SRC-SHOP-02,2026-08-18,24,18.21,XOF,CUS-0035,PRD-02,Inès Kouadio,Côte d'Ivoire,T-shirt coton épais,Vêtements
+TXN-2026-000521,SRC-WEB-03,2026-10-06,14,39.03,GBP,CUS-0025,PRD-05,Yacouba Cissé,Mali,Casque audio filaire,Électronique
+TXN-2026-000166,SRC-WEB-03,2026-07-26,16,8.22,EUR,CUS-0013,PRD-12,Moussa Konaté,Mali,Set de 3 torchons,Maison
+TXN-2026-000028,SRC-POS-01,2026-05-11,24,8.32,GBP,CUS-0037,PRD-12,Kadidja Soumana,Niger,Set de 3 torchons,Maison
+TXN-2026-000438,SRC-SHOP-02,2026-04-08,13,10.23,USD,CUS-0026,PRD-08,Zoé Perrin,France,Mug céramique 350 ml,Maison
+TXN-2026-000460,SRC-SHOP-02,2026-04-16,6,40.77,USD,CUS-0016,PRD-05,Pauline Kouassi,Côte d'Ivoire,Casque audio filaire,Électronique
+TXN-2026-000471,SRC-SHOP-02,2026-03-10,4,41.00,GBP,CUS-0005,PRD-09,Estelle Nkodo,France,Sweat col rond,Vêtements
+TXN-2026-000311,SRC-POS-01,2026-04-03,15,6.69,XOF,CUS-0012,PRD-04,Léa Bertrand,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000727,SRC-POS-01,2026-08-24,15,31.34,USD,CUS-0027,PRD-06,Amadou Bâ,Sénégal,Chargeur USB-C 65 W,Électronique
+TXN-2026-000152,SRC-POS-01,2026-02-12,11,11.97,EUR,CUS-0013,PRD-01,Moussa Konaté,Mali,Sac en coton bio,Accessoires
+TXN-2026-000378,SRC-WEB-03,2026-09-16,23,53.44,GBP,CUS-0032,PRD-11,Fatima Alassane,Niger,Enceinte Bluetooth,Électronique
+TXN-2026-000972,SRC-WEB-03,2026-09-12,19,11.94,EUR,CUS-9100,PRD-01,Client non référencé,France,Sac en coton bio,Accessoires
+TXN-2026-000284,SRC-SHOP-02,2026-09-16,2,23.99,XOF,CUS-0030,PRD-03,Djamila Ouedraogo,Niger,Bouteille inox 750 ml,Maison
+TXN-2026-000091,SRC-WEB-03,2026-04-23,10,41.16,GBP,CUS-0002,PRD-05,Bruno Lefèvre,France,Casque audio filaire,Électronique
+TXN-2026-000916,SRC-WEB-03,2026-04-31,23,13.04,EUR,CUS-0039,PRD-01,Mariam Diarra,Mali,Sac en coton bio,Accessoires
+TXN-2026-000713,SRC-WEB-03,2026-08-17,16,8.62,XOF,CUS-0001,PRD-12,Awa Diallo,Sénégal,Set de 3 torchons,Maison
+TXN-2026-000575,SRC-SHOP-02,2026-09-26,21,12.28,GBP,CUS-0023,PRD-01,Wilfried Gnonlonfoun,Bénin,Sac en coton bio,Accessoires
+TXN-2026-000070,SRC-POS-01,2026-01-17,11,9.66,USD,CUS-0033,PRD-08,Gisèle Ahouandjinou,Bénin,Mug céramique 350 ml,Maison
+TXN-2026-000657,SRC-WEB-03,2026-09-20,1,10.51,USD,CUS-0004,PRD-08,David Houngbédji,Bénin,Mug céramique 350 ml,Maison
+TXN-2026-000017,SRC-WEB-03,2026-06-03,14,18.81,EUR,CUS-0005,PRD-02,Estelle Nkodo,France,T-shirt coton épais,Vêtements
+TXN-2026-000314,SRC-WEB-03,2026-04-11,24,53.63,USD,CUS-0004,PRD-11,David Houngbédji,Bénin,Enceinte Bluetooth,Électronique
+TXN-2026-000743,SRC-POS-01,2026-02-05,14,11.41,GBP,CUS-0034,PRD-10,Hervé Legrand,France,Agenda semaine 2027,Papeterie
+TXN-2026-000909,SRC-SHOP-02,2026-04-31,2,8.25,XOF,CUS-0039,PRD-12,Mariam Diarra,Mali,Set de 3 torchons,Maison
+TXN-2026-000638,SRC-POS-01,2026-03-24,10,31.23,USD,CUS-0023,PRD-06,Wilfried Gnonlonfoun,Bénin,Chargeur USB-C 65 W,Électronique
+TXN-2026-000570,SRC-POS-01,2026-07-10,22,11.71,XOF,CUS-0010,PRD-10,Joséphine Adjovi,Bénin,Agenda semaine 2027,Papeterie
+TXN-2026-000744,SRC-SHOP-02,2026-11-19,15,58.27,XOF,CUS-0024,PRD-11,Ximena Ramos,France,Enceinte Bluetooth,Électronique
+TXN-2026-000633,SRC-WEB-03,2026-09-22,14,6.88,XOF,CUS-0031,PRD-04,Émile Rousseau,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000732,SRC-POS-01,2026-04-24,23,57.55,GBP,CUS-0034,PRD-11,Hervé Legrand,France,Enceinte Bluetooth,Électronique
+TXN-2026-000367,SRC-SHOP-02,2026-11-04,20,39.46,USD,CUS-0022,PRD-05,Victoire Hounkpatin,Bénin,Casque audio filaire,Électronique
+TXN-2026-000961,SRC-WEB-03,2026-10-08,17,11.33,XOF,CUS-9157,PRD-10,Client non référencé,Bénin,Agenda semaine 2027,Papeterie
+TXN-2026-000204,SRC-SHOP-02,2026-09-04,1,25.50,USD,CUS-0007,PRD-03,Gaston Amoussou,Bénin,Bouteille inox 750 ml,Maison
+TXN-2026-000793,SRC-POS-01,16/09/2026,22,26.84,USD,CUS-0004,PRD-03,David Houngbédji,Bénin,Bouteille inox 750 ml,Maison
+TXN-2026-000782,SRC-SHOP-02,05/10/2026,14,29.24,USD,CUS-0036,PRD-06,Jules Bocquet,France,Chargeur USB-C 65 W,Électronique
+TXN-2026-000790,SRC-SHOP-02,06/02/2026,4,11.39,EUR,CUS-0005,PRD-10,Estelle Nkodo,France,Agenda semaine 2027,Papeterie
+TXN-2026-000717,SRC-POS-01,2026-07-23,9,8.86,GBP,CUS-0020,PRD-12,Tania Sossou,Bénin,Set de 3 torchons,Maison
+TXN-2026-000499,SRC-WEB-03,2026-01-11,1,30.32,XOF,CUS-0009,PRD-06,Ibrahim Souley,Niger,Chargeur USB-C 65 W,Électronique
+TXN-2026-000679,SRC-POS-01,2026-09-09,14,10.23,XOF,CUS-0007,PRD-08,Gaston Amoussou,Bénin,Mug céramique 350 ml,Maison
+TXN-2026-000302,SRC-POS-01,2026-11-05,4,6.58,XOF,CUS-0038,PRD-04,Laurent Mercier,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000080,SRC-SHOP-02,2026-10-11,17,19.31,USD,CUS-0035,PRD-02,Inès Kouadio,Côte d'Ivoire,T-shirt coton épais,Vêtements
+TXN-2026-000519,SRC-POS-01,2026-01-26,18,17.15,GBP,CUS-0032,PRD-02,Fatima Alassane,Niger,T-shirt coton épais,Vêtements
+TXN-2026-000967,SRC-SHOP-02,2026-01-13,9,29.09,GBP,CUS-9179,PRD-06,Client non référencé,France,Chargeur USB-C 65 W,Électronique
+TXN-2026-000010,SRC-WEB-03,2026-01-16,1,12.61,XOF,CUS-0006,PRD-01,Fatou Traoré,Mali,Sac en coton bio,Accessoires
+TXN-2026-000358,SRC-SHOP-02,2026-05-14,23,12.35,GBP,CUS-0029,PRD-01,Cédric Villeneuve,France,Sac en coton bio,Accessoires
+TXN-2026-000343,SRC-WEB-03,2026-10-15,1,16.19,GBP,CUS-0006,PRD-07,Fatou Traoré,Mali,Tote bag lin,Accessoires
+TXN-2026-000513,SRC-POS-01,2026-04-21,12,8.45,GBP,CUS-0025,PRD-12,Yacouba Cissé,Mali,Set de 3 torchons,Maison
+TXN-2026-000577,SRC-POS-01,2026-09-22,3,15.80,GBP,CUS-0031,PRD-07,Émile Rousseau,France,Tote bag lin,Accessoires
+TXN-2026-000174,SRC-POS-01,2026-04-22,10,12.28,GBP,CUS-0019,PRD-01,Samuel Obama,Côte d'Ivoire,Sac en coton bio,Accessoires
+TXN-2026-000087,SRC-SHOP-02,2026-05-13,12,29.93,USD,CUS-0004,PRD-06,David Houngbédji,Bénin,Chargeur USB-C 65 W,Électronique
+TXN-2026-000818,SRC-SHOP-02,07/11/2026,12,43.25,XOF,CUS-0036,PRD-09,Jules Bocquet,France,Sweat col rond,Vêtements
+TXN-2026-000804,SRC-WEB-03,25/08/2026,4,42.70,EUR,CUS-0007,PRD-05,Gaston Amoussou,Bénin,Casque audio filaire,Électronique
+TXN-2026-000807,SRC-WEB-03,25/01/2026,8,41.91,EUR,CUS-0011,PRD-09,Karim Bello,Niger,Sweat col rond,Vêtements
+TXN-2026-000921,SRC-POS-01,2026-10-17,0,30.82,EUR,CUS-0013,PRD-06,Moussa Konaté,Mali,Chargeur USB-C 65 W,Électronique
+TXN-2026-000716,SRC-SHOP-02,2026-11-12,16,17.83,XOF,CUS-0018,PRD-02,Rachelle Agbodjan,Togo,T-shirt coton épais,Vêtements
+TXN-2026-000178,SRC-WEB-03,2026-10-12,16,54.59,EUR,CUS-0009,PRD-11,Ibrahim Souley,Niger,Enceinte Bluetooth,Électronique
+TXN-2026-000891,SRC-POS-01,,14,8.47,USD,CUS-0009,PRD-12,Ibrahim Souley,Niger,Set de 3 torchons,Maison
+TXN-2026-000229,SRC-WEB-03,2026-03-03,16,29.12,XOF,CUS-0025,PRD-06,Yacouba Cissé,Mali,Chargeur USB-C 65 W,Électronique
+TXN-2026-000405,SRC-POS-01,2026-02-23,7,31.45,XOF,CUS-0024,PRD-06,Ximena Ramos,France,Chargeur USB-C 65 W,Électronique
+TXN-2026-000626,SRC-POS-01,2026-11-24,14,24.14,USD,CUS-0033,PRD-03,Gisèle Ahouandjinou,Bénin,Bouteille inox 750 ml,Maison
+TXN-2026-000936,SRC-SHOP-02,2026-05-15,7,-16.08,GBP,CUS-0039,PRD-07,Mariam Diarra,Mali,Tote bag lin,Accessoires
+TXN-2026-000693,SRC-WEB-03,2026-03-09,4,11.95,XOF,CUS-0026,PRD-10,Zoé Perrin,France,Agenda semaine 2027,Papeterie
+TXN-2026-000350,SRC-WEB-03,2026-01-06,22,8.84,USD,CUS-0005,PRD-12,Estelle Nkodo,France,Set de 3 torchons,Maison
+TXN-2026-000223,SRC-POS-01,2026-09-19,18,9.95,USD,CUS-0029,PRD-08,Cédric Villeneuve,France,Mug céramique 350 ml,Maison
+TXN-2026-000917,SRC-SHOP-02,2026-13-45,4,16.43,XOF,CUS-0026,PRD-07,Zoé Perrin,France,Tote bag lin,Accessoires
+TXN-2026-000208,SRC-WEB-03,2026-04-14,18,16.91,EUR,CUS-0037,PRD-07,Kadidja Soumana,Niger,Tote bag lin,Accessoires
+TXN-2026-000018,SRC-WEB-03,2026-03-07,18,54.48,USD,CUS-0005,PRD-11,Estelle Nkodo,France,Enceinte Bluetooth,Électronique
+TXN-2026-000947,SRC-SHOP-02,2026-05-08,4,10.79,DOLLAR,CUS-0001,PRD-10,Awa Diallo,Sénégal,Agenda semaine 2027,Papeterie
+TXN-2026-000039,SRC-WEB-03,2026-09-11,3,11.82,GBP,CUS-0015,PRD-10,Olivier Dupont,France,Agenda semaine 2027,Papeterie
+TXN-2026-000269,SRC-POS-01,2026-03-01,9,8.06,EUR,CUS-0035,PRD-12,Inès Kouadio,Côte d'Ivoire,Set de 3 torchons,Maison
+TXN-2026-000205,SRC-POS-01,2026-11-01,18,6.39,GBP,CUS-0023,PRD-04,Wilfried Gnonlonfoun,Bénin,Carnet A5 recyclé,Papeterie
+TXN-2026-000540,SRC-SHOP-02,2026-11-18,22,8.85,XOF,CUS-0039,PRD-12,Mariam Diarra,Mali,Set de 3 torchons,Maison
+TXN-2026-000598,SRC-POS-01,2026-01-13,8,6.92,XOF,CUS-0019,PRD-04,Samuel Obama,Côte d'Ivoire,Carnet A5 recyclé,Papeterie
+TXN-2026-000458,SRC-POS-01,2026-03-08,8,24.75,EUR,CUS-0030,PRD-03,Djamila Ouedraogo,Niger,Bouteille inox 750 ml,Maison
+TXN-2026-000032,SRC-POS-01,2026-10-10,19,44.51,GBP,CUS-0032,PRD-09,Fatima Alassane,Niger,Sweat col rond,Vêtements
+TXN-2026-000012,SRC-WEB-03,2026-03-13,7,19.33,EUR,CUS-0028,PRD-02,Bérénice Tchibozu,Togo,T-shirt coton épais,Vêtements
+TXN-2026-000958,SRC-WEB-03,2026-07-26,16,42.75,USD,CUS-9104,PRD-05,Client non référencé,Togo,Casque audio filaire,Électronique
+TXN-2026-000020,SRC-SHOP-02,2026-10-15,18,8.69,GBP,CUS-0038,PRD-12,Laurent Mercier,France,Set de 3 torchons,Maison
+TXN-2026-000507,SRC-WEB-03,2026-02-09,23,41.09,XOF,CUS-0026,PRD-09,Zoé Perrin,France,Sweat col rond,Vêtements
+TXN-2026-000421,SRC-SHOP-02,2026-01-14,4,7.00,EUR,CUS-0001,PRD-04,Awa Diallo,Sénégal,Carnet A5 recyclé,Papeterie
+TXN-2026-000351,SRC-POS-01,2026-07-12,2,56.88,EUR,CUS-0035,PRD-11,Inès Kouadio,Côte d'Ivoire,Enceinte Bluetooth,Électronique
+TXN-2026-000608,SRC-POS-01,2026-11-16,5,6.46,XOF,CUS-0031,PRD-04,Émile Rousseau,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000399,SRC-SHOP-02,2026-02-18,11,55.87,GBP,CUS-0010,PRD-11,Joséphine Adjovi,Bénin,Enceinte Bluetooth,Électronique
+TXN-2026-000970,SRC-WEB-03,2026-06-20,18,31.80,XOF,CUS-9122,PRD-06,Client non référencé,Togo,Chargeur USB-C 65 W,Électronique
+TXN-2026-000695,SRC-SHOP-02,2026-09-04,10,6.65,USD,CUS-0024,PRD-04,Ximena Ramos,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000262,SRC-WEB-03,2026-03-15,15,11.81,USD,CUS-0009,PRD-10,Ibrahim Souley,Niger,Agenda semaine 2027,Papeterie
+TXN-2026-000639,SRC-SHOP-02,2026-03-05,23,40.64,XOF,CUS-0022,PRD-05,Victoire Hounkpatin,Bénin,Casque audio filaire,Électronique
+TXN-2026-000788,SRC-WEB-03,03/04/2026,14,10.71,GBP,CUS-0001,PRD-10,Awa Diallo,Sénégal,Agenda semaine 2027,Papeterie
+TXN-2026-000041,SRC-POS-01,2026-08-06,4,8.35,EUR,CUS-0004,PRD-12,David Houngbédji,Bénin,Set de 3 torchons,Maison
+TXN-2026-000143,SRC-SHOP-02,2026-01-05,8,43.03,EUR,CUS-0033,PRD-09,Gisèle Ahouandjinou,Bénin,Sweat col rond,Vêtements
+TXN-2026-000295,SRC-SHOP-02,2026-01-04,14,12.39,XOF,CUS-0033,PRD-01,Gisèle Ahouandjinou,Bénin,Sac en coton bio,Accessoires
+TXN-2026-000366,SRC-SHOP-02,2026-11-21,4,18.47,USD,CUS-0009,PRD-02,Ibrahim Souley,Niger,T-shirt coton épais,Vêtements
+TXN-2026-000941,SRC-WEB-03,2026-05-21,3,-24.01,EUR,CUS-0036,PRD-07,Jules Bocquet,France,Tote bag lin,Accessoires
+TXN-2026-000069,SRC-SHOP-02,2026-01-26,13,12.94,USD,CUS-0037,PRD-01,Kadidja Soumana,Niger,Sac en coton bio,Accessoires
+TXN-2026-000265,SRC-WEB-03,2026-03-27,4,16.30,EUR,CUS-0007,PRD-07,Gaston Amoussou,Bénin,Tote bag lin,Accessoires
+TXN-2026-000186,SRC-POS-01,2026-04-27,13,41.42,EUR,CUS-0004,PRD-09,David Houngbédji,Bénin,Sweat col rond,Vêtements
+TXN-2026-000640,SRC-WEB-03,2026-01-08,5,10.97,EUR,CUS-0021,PRD-10,Ulysse Marchand,France,Agenda semaine 2027,Papeterie
+TXN-2026-000592,SRC-POS-01,2026-02-03,14,10.12,GBP,CUS-0034,PRD-08,Hervé Legrand,France,Mug céramique 350 ml,Maison
+TXN-2026-000802,SRC-POS-01,20/03/2026,2,53.25,XOF,CUS-0025,PRD-11,Yacouba Cissé,Mali,Enceinte Bluetooth,Électronique
+TXN-2026-000778,SRC-WEB-03,2026-05-28,20,6.96,USD,CUS-0025,PRD-04,Yacouba Cissé,Mali,Carnet A5 recyclé,Papeterie
+TXN-2026-000923,SRC-WEB-03,2026-08-12,0,16.10,USD,CUS-0039,PRD-07,Mariam Diarra,Mali,Tote bag lin,Accessoires
+TXN-2026-000441,SRC-WEB-03,2026-01-05,20,58.22,GBP,CUS-0030,PRD-11,Djamila Ouedraogo,Niger,Enceinte Bluetooth,Électronique
+TXN-2026-000007,SRC-POS-01,2026-07-07,22,8.44,EUR,CUS-0028,PRD-12,Bérénice Tchibozu,Togo,Set de 3 torchons,Maison
+TXN-2026-000707,SRC-SHOP-02,2026-10-23,10,6.90,USD,CUS-0006,PRD-04,Fatou Traoré,Mali,Carnet A5 recyclé,Papeterie
+TXN-2026-000642,SRC-WEB-03,2026-08-10,20,18.49,GBP,CUS-0019,PRD-02,Samuel Obama,Côte d'Ivoire,T-shirt coton épais,Vêtements
+TXN-2026-000680,SRC-SHOP-02,2026-10-28,13,40.81,USD,CUS-0003,PRD-05,Chantal Kpodar,Togo,Casque audio filaire,Électronique
+TXN-2026-000176,SRC-POS-01,2026-01-18,20,10.21,GBP,CUS-0011,PRD-08,Karim Bello,Niger,Mug céramique 350 ml,Maison
+TXN-2026-000158,SRC-SHOP-02,2026-01-12,2,43.05,USD,CUS-0003,PRD-05,Chantal Kpodar,Togo,Casque audio filaire,Électronique
+TXN-2026-000808,SRC-POS-01,11/08/2026,4,17.46,XOF,CUS-0010,PRD-02,Joséphine Adjovi,Bénin,T-shirt coton épais,Vêtements
+TXN-2026-000354,SRC-WEB-03,2026-09-07,3,13.22,GBP,CUS-0036,PRD-01,Jules Bocquet,France,Sac en coton bio,Accessoires
+TXN-2026-000049,SRC-WEB-03,2026-08-25,16,43.29,GBP,CUS-0002,PRD-09,Bruno Lefèvre,France,Sweat col rond,Vêtements
+TXN-2026-000650,SRC-WEB-03,2026-02-22,20,26.67,GBP,CUS-0026,PRD-03,Zoé Perrin,France,Bouteille inox 750 ml,Maison
+TXN-2026-000078,SRC-SHOP-02,2026-03-21,15,57.53,USD,CUS-0038,PRD-11,Laurent Mercier,France,Enceinte Bluetooth,Électronique
+TXN-2026-000878,SRC-POS-01,2026-10-16,5,6.51,usd,CUS-0001,PRD-04,Awa Diallo,Sénégal,Carnet A5 recyclé,Papeterie
+TXN-2026-000194,SRC-SHOP-02,2026-01-01,13,10.49,GBP,CUS-0033,PRD-08,Gisèle Ahouandjinou,Bénin,Mug céramique 350 ml,Maison
+TXN-2026-000146,SRC-SHOP-02,2026-08-22,2,26.89,EUR,CUS-0025,PRD-03,Yacouba Cissé,Mali,Bouteille inox 750 ml,Maison
+TXN-2026-000514,SRC-SHOP-02,2026-06-07,12,38.09,EUR,CUS-0013,PRD-05,Moussa Konaté,Mali,Casque audio filaire,Électronique
+TXN-2026-000665,SRC-SHOP-02,2026-01-09,3,18.12,GBP,CUS-0038,PRD-02,Laurent Mercier,France,T-shirt coton épais,Vêtements
+TXN-2026-000397,SRC-SHOP-02,2026-09-05,12,56.77,EUR,CUS-0012,PRD-11,Léa Bertrand,France,Enceinte Bluetooth,Électronique
+TXN-2026-000374,SRC-SHOP-02,2026-04-28,19,56.76,XOF,CUS-0029,PRD-11,Cédric Villeneuve,France,Enceinte Bluetooth,Électronique
+TXN-2026-000281,SRC-WEB-03,2026-05-12,1,9.61,USD,CUS-0012,PRD-08,Léa Bertrand,France,Mug céramique 350 ml,Maison
+TXN-2026-000163,SRC-WEB-03,2026-02-05,2,57.65,XOF,CUS-0023,PRD-11,Wilfried Gnonlonfoun,Bénin,Enceinte Bluetooth,Électronique
+TXN-2026-000768,SRC-WEB-03,2026-03-05,24,16.49,USD,CUS-0017,PRD-07,Quentin Girard,France,Tote bag lin,Accessoires
+TXN-2026-000191,SRC-POS-01,2026-07-23,15,17.22,GBP,CUS-0021,PRD-02,Ulysse Marchand,France,T-shirt coton épais,Vêtements
+TXN-2026-000442,SRC-POS-01,2026-07-20,20,55.90,USD,CUS-0018,PRD-11,Rachelle Agbodjan,Togo,Enceinte Bluetooth,Électronique
+TXN-2026-000937,SRC-WEB-03,2026-10-16,24,-35.25,XOF,CUS-0023,PRD-08,Wilfried Gnonlonfoun,Bénin,Mug céramique 350 ml,Maison
+TXN-2026-000688,SRC-POS-01,2026-08-28,10,28.13,USD,CUS-0033,PRD-06,Gisèle Ahouandjinou,Bénin,Chargeur USB-C 65 W,Électronique
+TXN-2026-000372,SRC-POS-01,2026-04-18,22,42.09,EUR,CUS-0010,PRD-09,Joséphine Adjovi,Bénin,Sweat col rond,Vêtements
+TXN-2026-000882,SRC-SHOP-02,2026-01-25,21,11.48,gbp,CUS-0015,PRD-10,Olivier Dupont,France,Agenda semaine 2027,Papeterie
+TXN-2026-000951,SRC-WEB-03,2026-08-16,19,10.97,XYZ,CUS-0017,PRD-10,Quentin Girard,France,Agenda semaine 2027,Papeterie
+TXN-2026-000145,SRC-SHOP-02,2026-04-03,22,26.62,EUR,CUS-0038,PRD-03,Laurent Mercier,France,Bouteille inox 750 ml,Maison
+TXN-2026-000784,SRC-SHOP-02,25/05/2026,13,18.55,USD,CUS-0025,PRD-02,Yacouba Cissé,Mali,T-shirt coton épais,Vêtements
+TXN-2026-000360,SRC-SHOP-02,2026-07-28,16,29.60,XOF,CUS-0019,PRD-06,Samuel Obama,Côte d'Ivoire,Chargeur USB-C 65 W,Électronique
+TXN-2026-000016,SRC-SHOP-02,2026-06-14,8,15.68,GBP,CUS-0005,PRD-07,Estelle Nkodo,France,Tote bag lin,Accessoires
+TXN-2026-000597,SRC-WEB-03,2026-01-19,17,57.13,XOF,CUS-0035,PRD-11,Inès Kouadio,Côte d'Ivoire,Enceinte Bluetooth,Électronique
+TXN-2026-000009,SRC-SHOP-02,2026-11-20,24,43.86,EUR,CUS-0012,PRD-09,Léa Bertrand,France,Sweat col rond,Vêtements
+TXN-2026-000703,SRC-WEB-03,2026-03-22,13,39.75,EUR,CUS-0034,PRD-05,Hervé Legrand,France,Casque audio filaire,Électronique
+TXN-2026-000294,SRC-SHOP-02,2026-06-10,6,51.66,XOF,CUS-0005,PRD-11,Estelle Nkodo,France,Enceinte Bluetooth,Électronique
+TXN-2026-000216,SRC-SHOP-02,2026-04-14,13,13.17,XOF,CUS-0016,PRD-01,Pauline Kouassi,Côte d'Ivoire,Sac en coton bio,Accessoires
+TXN-2026-000875,SRC-WEB-03,2026-05-06,5,10.53,gbp,CUS-0012,PRD-08,Léa Bertrand,France,Mug céramique 350 ml,Maison
+TXN-2026-000867,SRC-WEB-03,2026-09-26,2,26.02,xof,CUS-0025,PRD-03,Yacouba Cissé,Mali,Bouteille inox 750 ml,Maison
+TXN-2026-000357,SRC-SHOP-02,2026-03-05,11,43.79,EUR,CUS-0035,PRD-09,Inès Kouadio,Côte d'Ivoire,Sweat col rond,Vêtements
+TXN-2026-000055,SRC-POS-01,2026-05-15,5,6.90,GBP,CUS-0020,PRD-04,Tania Sossou,Bénin,Carnet A5 recyclé,Papeterie
+TXN-2026-000315,SRC-WEB-03,2026-10-09,11,55.18,GBP,CUS-0022,PRD-11,Victoire Hounkpatin,Bénin,Enceinte Bluetooth,Électronique
+TXN-2026-000337,SRC-SHOP-02,2026-06-28,19,11.90,USD,CUS-0027,PRD-01,Amadou Bâ,Sénégal,Sac en coton bio,Accessoires
+TXN-2026-000118,SRC-WEB-03,2026-05-15,8,28.28,EUR,CUS-0019,PRD-06,Samuel Obama,Côte d'Ivoire,Chargeur USB-C 65 W,Électronique
+TXN-2026-000373,SRC-SHOP-02,2026-03-27,21,42.58,EUR,CUS-0003,PRD-05,Chantal Kpodar,Togo,Casque audio filaire,Électronique
+TXN-2026-000177,SRC-POS-01,2026-04-26,4,43.81,XOF,CUS-0001,PRD-09,Awa Diallo,Sénégal,Sweat col rond,Vêtements
+TXN-2026-000233,SRC-WEB-03,2026-07-22,6,10.65,GBP,CUS-0039,PRD-10,Mariam Diarra,Mali,Agenda semaine 2027,Papeterie
+TXN-2026-000137,SRC-SHOP-02,2026-09-24,10,25.74,XOF,CUS-0003,PRD-03,Chantal Kpodar,Togo,Bouteille inox 750 ml,Maison
+TXN-2026-000363,SRC-WEB-03,2026-07-08,11,41.35,XOF,CUS-0036,PRD-09,Jules Bocquet,France,Sweat col rond,Vêtements
+TXN-2026-000227,SRC-POS-01,2026-05-16,11,26.15,GBP,CUS-0021,PRD-03,Ulysse Marchand,France,Bouteille inox 750 ml,Maison
+TXN-2026-000940,SRC-WEB-03,2026-09-08,16,-26.04,EUR,CUS-0013,PRD-11,Moussa Konaté,Mali,Enceinte Bluetooth,Électronique
+TXN-2026-000701,SRC-WEB-03,2026-02-08,8,38.71,XOF,CUS-0001,PRD-05,Awa Diallo,Sénégal,Casque audio filaire,Électronique
+TXN-2026-000541,SRC-POS-01,2026-05-17,13,16.49,XOF,CUS-0009,PRD-07,Ibrahim Souley,Niger,Tote bag lin,Accessoires
+TXN-2026-000390,SRC-SHOP-02,2026-04-19,5,17.76,EUR,CUS-0040,PRD-02,Nicolas Fabre,France,T-shirt coton épais,Vêtements
+TXN-2026-000349,SRC-WEB-03,2026-02-05,15,15.10,XOF,CUS-0022,PRD-07,Victoire Hounkpatin,Bénin,Tote bag lin,Accessoires
+TXN-2026-000524,SRC-POS-01,2026-10-04,21,39.98,USD,CUS-0011,PRD-09,Karim Bello,Niger,Sweat col rond,Vêtements
+TXN-2026-000930,SRC-POS-01,2026-05-04,-7,6.24,GBP,CUS-0033,PRD-04,Gisèle Ahouandjinou,Bénin,Carnet A5 recyclé,Papeterie
+TXN-2026-000525,SRC-POS-01,2026-06-26,11,6.96,USD,CUS-0030,PRD-04,Djamila Ouedraogo,Niger,Carnet A5 recyclé,Papeterie
+TXN-2026-000364,SRC-SHOP-02,2026-07-15,7,24.84,XOF,CUS-0028,PRD-03,Bérénice Tchibozu,Togo,Bouteille inox 750 ml,Maison
+TXN-2026-000114,SRC-WEB-03,2026-04-02,6,42.08,XOF,CUS-0040,PRD-09,Nicolas Fabre,France,Sweat col rond,Vêtements
+TXN-2026-000423,SRC-POS-01,2026-03-03,21,12.20,GBP,CUS-0037,PRD-01,Kadidja Soumana,Niger,Sac en coton bio,Accessoires
+TXN-2026-000895,SRC-SHOP-02,,23,52.02,XOF,CUS-0040,PRD-11,Nicolas Fabre,France,Enceinte Bluetooth,Électronique
+TXN-2026-000817,SRC-SHOP-02,10/04/2026,1,51.40,GBP,CUS-0036,PRD-11,Jules Bocquet,France,Enceinte Bluetooth,Électronique
+TXN-2026-000052,SRC-POS-01,2026-09-05,17,41.46,USD,CUS-0020,PRD-05,Tania Sossou,Bénin,Casque audio filaire,Électronique
+TXN-2026-000418,SRC-WEB-03,2026-08-25,19,11.03,EUR,CUS-0004,PRD-10,David Houngbédji,Bénin,Agenda semaine 2027,Papeterie
+TXN-2026-000888,SRC-WEB-03,2026-10-04,2,40.33,usd,CUS-0033,PRD-05,Gisèle Ahouandjinou,Bénin,Casque audio filaire,Électronique
+TXN-2026-000907,SRC-WEB-03,15/15/2026,1,9.04,XOF,CUS-0028,PRD-12,Bérénice Tchibozu,Togo,Set de 3 torchons,Maison
+TXN-2026-000889,SRC-POS-01,2026-08-10,22,6.30,xof,CUS-0034,PRD-04,Hervé Legrand,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000076,SRC-SHOP-02,2026-06-17,16,8.59,EUR,CUS-0009,PRD-12,Ibrahim Souley,Niger,Set de 3 torchons,Maison
+TXN-2026-000825,SRC-WEB-03,10/08/2026,10,24.08,GBP,CUS-0001,PRD-03,Awa Diallo,Sénégal,Bouteille inox 750 ml,Maison
+TXN-2026-000572,SRC-POS-01,2026-07-17,6,17.33,XOF,CUS-0017,PRD-02,Quentin Girard,France,T-shirt coton épais,Vêtements
+TXN-2026-000549,SRC-POS-01,2026-03-04,9,8.39,XOF,CUS-0001,PRD-12,Awa Diallo,Sénégal,Set de 3 torchons,Maison
+TXN-2026-000056,SRC-SHOP-02,2026-02-13,12,16.74,EUR,CUS-0004,PRD-07,David Houngbédji,Bénin,Tote bag lin,Accessoires
+TXN-2026-000863,SRC-POS-01,2026-01-10,6,16.14,xof,CUS-0020,PRD-07,Tania Sossou,Bénin,Tote bag lin,Accessoires
+TXN-2026-000046,SRC-POS-01,2026-06-14,23,41.80,XOF,CUS-0004,PRD-05,David Houngbédji,Bénin,Casque audio filaire,Électronique
+TXN-2026-000305,SRC-SHOP-02,2026-07-17,4,15.54,XOF,CUS-0025,PRD-07,Yacouba Cissé,Mali,Tote bag lin,Accessoires
+TXN-2026-000681,SRC-POS-01,2026-07-27,6,53.62,USD,CUS-0028,PRD-11,Bérénice Tchibozu,Togo,Enceinte Bluetooth,Électronique
+TXN-2026-000108,SRC-WEB-03,2026-10-26,21,9.92,XOF,CUS-0029,PRD-08,Cédric Villeneuve,France,Mug céramique 350 ml,Maison
+TXN-2026-000201,SRC-POS-01,2026-08-22,1,11.34,EUR,CUS-0032,PRD-10,Fatima Alassane,Niger,Agenda semaine 2027,Papeterie
+TXN-2026-000131,SRC-WEB-03,2026-10-13,11,30.51,USD,CUS-0016,PRD-06,Pauline Kouassi,Côte d'Ivoire,Chargeur USB-C 65 W,Électronique
+TXN-2026-000455,SRC-SHOP-02,2026-06-01,17,11.78,GBP,CUS-0003,PRD-10,Chantal Kpodar,Togo,Agenda semaine 2027,Papeterie
+TXN-2026-000892,SRC-SHOP-02,,23,12.66,XOF,CUS-0023,PRD-01,Wilfried Gnonlonfoun,Bénin,Sac en coton bio,Accessoires
+TXN-2026-000168,SRC-POS-01,2026-02-27,20,6.90,EUR,CUS-0022,PRD-04,Victoire Hounkpatin,Bénin,Carnet A5 recyclé,Papeterie
+TXN-2026-000342,SRC-POS-01,2026-06-11,1,12.01,GBP,CUS-0031,PRD-10,Émile Rousseau,France,Agenda semaine 2027,Papeterie
+TXN-2026-000106,SRC-POS-01,2026-05-08,12,8.50,GBP,CUS-0038,PRD-12,Laurent Mercier,France,Set de 3 torchons,Maison
+TXN-2026-000430,SRC-SHOP-02,2026-02-06,4,25.24,EUR,CUS-0026,PRD-03,Zoé Perrin,France,Bouteille inox 750 ml,Maison
+TXN-2026-000496,SRC-WEB-03,2026-08-03,9,42.75,EUR,CUS-0027,PRD-05,Amadou Bâ,Sénégal,Casque audio filaire,Électronique
+TXN-2026-000919,SRC-SHOP-02,2026-02-24,0,16.06,XOF,CUS-0028,PRD-07,Bérénice Tchibozu,Togo,Tote bag lin,Accessoires
+TXN-2026-000647,SRC-POS-01,2026-06-02,16,51.53,GBP,CUS-0008,PRD-11,Hélène Moreau,France,Enceinte Bluetooth,Électronique
+TXN-2026-000382,SRC-SHOP-02,2026-05-16,8,24.61,XOF,CUS-0021,PRD-03,Ulysse Marchand,France,Bouteille inox 750 ml,Maison
+TXN-2026-000120,SRC-WEB-03,2026-07-13,15,8.95,XOF,CUS-0038,PRD-12,Laurent Mercier,France,Set de 3 torchons,Maison
+TXN-2026-000226,SRC-WEB-03,2026-10-22,23,13.36,GBP,CUS-0022,PRD-01,Victoire Hounkpatin,Bénin,Sac en coton bio,Accessoires
+TXN-2026-000033,SRC-SHOP-02,2026-05-25,16,8.69,XOF,CUS-0040,PRD-12,Nicolas Fabre,France,Set de 3 torchons,Maison
+TXN-2026-000562,SRC-WEB-03,2026-11-20,11,31.47,USD,CUS-0036,PRD-06,Jules Bocquet,France,Chargeur USB-C 65 W,Électronique
+TXN-2026-000725,SRC-POS-01,2026-04-05,7,18.60,EUR,CUS-0034,PRD-02,Hervé Legrand,France,T-shirt coton épais,Vêtements
+TXN-2026-000280,SRC-WEB-03,2026-08-27,12,40.95,USD,CUS-0009,PRD-05,Ibrahim Souley,Niger,Casque audio filaire,Électronique
+TXN-2026-000874,SRC-SHOP-02,2026-03-07,23,6.52,gbp,CUS-0014,PRD-04,Nadège Zinsou,Bénin,Carnet A5 recyclé,Papeterie
+TXN-2026-000759,SRC-SHOP-02,2026-11-13,11,31.18,GBP,CUS-0031,PRD-06,Émile Rousseau,France,Chargeur USB-C 65 W,Électronique
+TXN-2026-000794,SRC-POS-01,04/11/2026,7,11.05,USD,CUS-0019,PRD-10,Samuel Obama,Côte d'Ivoire,Agenda semaine 2027,Papeterie
+TXN-2026-000964,SRC-POS-01,2026-10-21,3,11.17,EUR,CUS-9179,PRD-10,Client non référencé,France,Agenda semaine 2027,Papeterie
+TXN-2026-000855,SRC-SHOP-02,2026-06-23,10,11.85,gbp,CUS-0023,PRD-10,Wilfried Gnonlonfoun,Bénin,Agenda semaine 2027,Papeterie
+TXN-2026-000404,SRC-SHOP-02,2026-10-26,16,10.88,GBP,CUS-0040,PRD-10,Nicolas Fabre,France,Agenda semaine 2027,Papeterie
+TXN-2026-000613,SRC-SHOP-02,2026-03-08,13,19.33,XOF,CUS-0037,PRD-02,Kadidja Soumana,Niger,T-shirt coton épais,Vêtements
+TXN-2026-000198,SRC-POS-01,2026-01-09,24,28.28,GBP,CUS-0003,PRD-06,Chantal Kpodar,Togo,Chargeur USB-C 65 W,Électronique
+TXN-2026-000449,SRC-SHOP-02,2026-10-02,11,43.42,GBP,CUS-0025,PRD-09,Yacouba Cissé,Mali,Sweat col rond,Vêtements
+TXN-2026-000495,SRC-POS-01,2026-01-06,12,38.07,GBP,CUS-0022,PRD-05,Victoire Hounkpatin,Bénin,Casque audio filaire,Électronique
+TXN-2026-000795,SRC-WEB-03,09/01/2026,6,41.97,GBP,CUS-0007,PRD-05,Gaston Amoussou,Bénin,Casque audio filaire,Électronique
+TXN-2026-000151,SRC-WEB-03,2026-09-03,3,17.46,XOF,CUS-0002,PRD-02,Bruno Lefèvre,France,T-shirt coton épais,Vêtements
+TXN-2026-000619,SRC-WEB-03,2026-08-01,10,11.33,EUR,CUS-0023,PRD-10,Wilfried Gnonlonfoun,Bénin,Agenda semaine 2027,Papeterie
+TXN-2026-000955,SRC-POS-01,2026-11-20,18,29.11,EURO,CUS-0014,PRD-06,Nadège Zinsou,Bénin,Chargeur USB-C 65 W,Électronique
+TXN-2026-000209,SRC-SHOP-02,2026-09-21,19,6.41,XOF,CUS-0021,PRD-04,Ulysse Marchand,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000806,SRC-SHOP-02,03/06/2026,22,6.18,USD,CUS-0004,PRD-04,David Houngbédji,Bénin,Carnet A5 recyclé,Papeterie
+TXN-2026-000238,SRC-SHOP-02,2026-05-24,1,15.88,GBP,CUS-0016,PRD-07,Pauline Kouassi,Côte d'Ivoire,Tote bag lin,Accessoires
+TXN-2026-000362,SRC-POS-01,2026-03-06,12,13.29,XOF,CUS-0003,PRD-01,Chantal Kpodar,Togo,Sac en coton bio,Accessoires
+TXN-2026-000827,SRC-SHOP-02,18/05/2026,17,12.91,EUR,CUS-0001,PRD-01,Awa Diallo,Sénégal,Sac en coton bio,Accessoires
+TXN-2026-000911,SRC-SHOP-02,31/02/2026,4,6.56,XOF,CUS-0021,PRD-04,Ulysse Marchand,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000914,SRC-SHOP-02,15/15/2026,13,17.64,XOF,CUS-0008,PRD-02,Hélène Moreau,France,T-shirt coton épais,Vêtements
+TXN-2026-000389,SRC-WEB-03,2026-08-15,16,24.68,XOF,CUS-0033,PRD-03,Gisèle Ahouandjinou,Bénin,Bouteille inox 750 ml,Maison
+TXN-2026-000883,SRC-POS-01,2026-08-21,24,44.43,eur,CUS-0018,PRD-09,Rachelle Agbodjan,Togo,Sweat col rond,Vêtements
+TXN-2026-000396,SRC-SHOP-02,2026-06-15,1,10.56,XOF,CUS-0039,PRD-08,Mariam Diarra,Mali,Mug céramique 350 ml,Maison
+TXN-2026-000232,SRC-POS-01,2026-06-12,15,40.58,EUR,CUS-0006,PRD-05,Fatou Traoré,Mali,Casque audio filaire,Électronique
+TXN-2026-000434,SRC-WEB-03,2026-09-18,19,11.40,XOF,CUS-0013,PRD-10,Moussa Konaté,Mali,Agenda semaine 2027,Papeterie
+TXN-2026-000318,SRC-WEB-03,2026-10-03,5,13.25,USD,CUS-0014,PRD-01,Nadège Zinsou,Bénin,Sac en coton bio,Accessoires
+TXN-2026-000669,SRC-POS-01,2026-09-11,24,9.53,XOF,CUS-0027,PRD-08,Amadou Bâ,Sénégal,Mug céramique 350 ml,Maison
+TXN-2026-000414,SRC-POS-01,2026-09-09,10,24.91,USD,CUS-0003,PRD-03,Chantal Kpodar,Togo,Bouteille inox 750 ml,Maison
+TXN-2026-000099,SRC-SHOP-02,2026-07-02,3,24.98,USD,CUS-0029,PRD-03,Cédric Villeneuve,France,Bouteille inox 750 ml,Maison
+TXN-2026-000839,SRC-SHOP-02,13/01/2026,3,25.41,EUR,CUS-0029,PRD-03,Cédric Villeneuve,France,Bouteille inox 750 ml,Maison
+TXN-2026-000057,SRC-POS-01,2026-01-15,20,38.55,USD,CUS-0039,PRD-05,Mariam Diarra,Mali,Casque audio filaire,Électronique
+TXN-2026-000545,SRC-POS-01,2026-10-25,5,42.88,EUR,CUS-0009,PRD-05,Ibrahim Souley,Niger,Casque audio filaire,Électronique
+TXN-2026-000504,SRC-POS-01,2026-10-26,14,16.04,GBP,CUS-0034,PRD-07,Hervé Legrand,France,Tote bag lin,Accessoires
+TXN-2026-000829,SRC-WEB-03,10/07/2026,24,13.03,EUR,CUS-0025,PRD-01,Yacouba Cissé,Mali,Sac en coton bio,Accessoires
+TXN-2026-000320,SRC-SHOP-02,2026-09-05,6,8.53,USD,CUS-0039,PRD-12,Mariam Diarra,Mali,Set de 3 torchons,Maison
+TXN-2026-000082,SRC-POS-01,2026-10-17,10,18.40,EUR,CUS-0022,PRD-02,Victoire Hounkpatin,Bénin,T-shirt coton épais,Vêtements
+TXN-2026-000214,SRC-WEB-03,2026-09-05,13,18.48,XOF,CUS-0035,PRD-02,Inès Kouadio,Côte d'Ivoire,T-shirt coton épais,Vêtements
+TXN-2026-000809,SRC-SHOP-02,05/09/2026,9,9.70,XOF,CUS-0032,PRD-08,Fatima Alassane,Niger,Mug céramique 350 ml,Maison
+TXN-2026-000338,SRC-POS-01,2026-10-27,12,15.38,EUR,CUS-0016,PRD-07,Pauline Kouassi,Côte d'Ivoire,Tote bag lin,Accessoires
+TXN-2026-000646,SRC-SHOP-02,2026-05-05,17,57.32,USD,CUS-0032,PRD-11,Fatima Alassane,Niger,Enceinte Bluetooth,Électronique
+TXN-2026-000321,SRC-POS-01,2026-05-03,14,9.45,GBP,CUS-0034,PRD-08,Hervé Legrand,France,Mug céramique 350 ml,Maison
+TXN-2026-000512,SRC-WEB-03,2026-11-26,7,42.96,EUR,CUS-0002,PRD-05,Bruno Lefèvre,France,Casque audio filaire,Électronique
+TXN-2026-000887,SRC-WEB-03,2026-06-07,11,40.01,gbp,CUS-0028,PRD-05,Bérénice Tchibozu,Togo,Casque audio filaire,Électronique
+TXN-2026-000119,SRC-SHOP-02,2026-08-26,14,12.17,USD,CUS-0018,PRD-01,Rachelle Agbodjan,Togo,Sac en coton bio,Accessoires
+TXN-2026-000522,SRC-POS-01,2026-11-13,8,6.88,GBP,CUS-0027,PRD-04,Amadou Bâ,Sénégal,Carnet A5 recyclé,Papeterie
+TXN-2026-000399,SRC-SHOP-02,2026-02-18,11,55.87,GBP,CUS-0010,PRD-11,Joséphine Adjovi,Bénin,Enceinte Bluetooth,Électronique
+TXN-2026-000689,SRC-POS-01,2026-06-18,2,15.82,USD,CUS-0029,PRD-07,Cédric Villeneuve,France,Tote bag lin,Accessoires
+TXN-2026-000946,SRC-SHOP-02,2026-11-06,15,8.21,DOLLAR,CUS-0040,PRD-12,Nicolas Fabre,France,Set de 3 torchons,Maison
+TXN-2026-000846,SRC-SHOP-02,12/02/2026,14,10.44,EUR,CUS-0013,PRD-08,Moussa Konaté,Mali,Mug céramique 350 ml,Maison
+TXN-2026-000724,SRC-WEB-03,2026-10-12,22,40.35,EUR,CUS-0015,PRD-09,Olivier Dupont,France,Sweat col rond,Vêtements
+TXN-2026-000869,SRC-SHOP-02,2026-01-02,19,41.49,eur,CUS-0006,PRD-05,Fatou Traoré,Mali,Casque audio filaire,Électronique
+TXN-2026-000864,SRC-WEB-03,2026-08-23,22,12.98,gbp,CUS-0010,PRD-01,Joséphine Adjovi,Bénin,Sac en coton bio,Accessoires
+TXN-2026-000584,SRC-SHOP-02,2026-02-10,1,11.01,GBP,CUS-0034,PRD-10,Hervé Legrand,France,Agenda semaine 2027,Papeterie
+TXN-2026-000361,SRC-WEB-03,2026-02-15,6,11.05,EUR,CUS-0018,PRD-10,Rachelle Agbodjan,Togo,Agenda semaine 2027,Papeterie
+TXN-2026-000239,SRC-POS-01,2026-07-08,17,13.24,EUR,CUS-0036,PRD-01,Jules Bocquet,France,Sac en coton bio,Accessoires
+TXN-2026-000673,SRC-POS-01,2026-06-20,20,31.61,EUR,CUS-0025,PRD-06,Yacouba Cissé,Mali,Chargeur USB-C 65 W,Électronique
+TXN-2026-000542,SRC-POS-01,2026-02-27,19,57.15,GBP,CUS-0016,PRD-11,Pauline Kouassi,Côte d'Ivoire,Enceinte Bluetooth,Électronique
+TXN-2026-000067,SRC-POS-01,2026-06-02,15,8.12,GBP,CUS-0012,PRD-12,Léa Bertrand,France,Set de 3 torchons,Maison
+TXN-2026-000270,SRC-WEB-03,2026-01-14,12,30.17,XOF,CUS-0039,PRD-06,Mariam Diarra,Mali,Chargeur USB-C 65 W,Électronique
+TXN-2026-000356,SRC-SHOP-02,2026-10-15,21,6.50,EUR,CUS-0008,PRD-04,Hélène Moreau,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000213,SRC-POS-01,2026-07-03,5,15.53,XOF,CUS-0001,PRD-07,Awa Diallo,Sénégal,Tote bag lin,Accessoires
+TXN-2026-000760,SRC-POS-01,2026-02-04,14,24.28,XOF,CUS-0037,PRD-03,Kadidja Soumana,Niger,Bouteille inox 750 ml,Maison
+TXN-2026-000112,SRC-WEB-03,2026-04-11,12,18.11,EUR,CUS-0032,PRD-02,Fatima Alassane,Niger,T-shirt coton épais,Vêtements
+TXN-2026-000643,SRC-POS-01,2026-01-28,1,29.31,USD,CUS-0020,PRD-06,Tania Sossou,Bénin,Chargeur USB-C 65 W,Électronique
+TXN-2026-000865,SRC-WEB-03,2026-01-18,18,26.52,gbp,CUS-0019,PRD-03,Samuel Obama,Côte d'Ivoire,Bouteille inox 750 ml,Maison
+TXN-2026-000439,SRC-WEB-03,2026-03-16,1,26.29,USD,CUS-0025,PRD-03,Yacouba Cissé,Mali,Bouteille inox 750 ml,Maison
+TXN-2026-000632,SRC-POS-01,2026-04-11,22,12.79,GBP,CUS-0035,PRD-01,Inès Kouadio,Côte d'Ivoire,Sac en coton bio,Accessoires
+TXN-2026-000746,SRC-WEB-03,2026-03-02,11,16.71,XOF,CUS-0035,PRD-07,Inès Kouadio,Côte d'Ivoire,Tote bag lin,Accessoires
+TXN-2026-000047,SRC-SHOP-02,2026-04-18,22,28.81,USD,CUS-0028,PRD-06,Bérénice Tchibozu,Togo,Chargeur USB-C 65 W,Électronique
+TXN-2026-000003,SRC-POS-01,2026-01-14,4,8.23,USD,CUS-0015,PRD-12,Olivier Dupont,France,Set de 3 torchons,Maison
+TXN-2026-000175,SRC-POS-01,2026-06-21,7,38.16,XOF,CUS-0017,PRD-05,Quentin Girard,France,Casque audio filaire,Électronique
+TXN-2026-000720,SRC-WEB-03,2026-01-12,5,26.53,GBP,CUS-0008,PRD-03,Hélène Moreau,France,Bouteille inox 750 ml,Maison
+TXN-2026-000037,SRC-WEB-03,2026-02-20,11,6.83,USD,CUS-0019,PRD-04,Samuel Obama,Côte d'Ivoire,Carnet A5 recyclé,Papeterie
+TXN-2026-000586,SRC-SHOP-02,2026-04-20,18,6.39,USD,CUS-0015,PRD-04,Olivier Dupont,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000370,SRC-SHOP-02,2026-02-14,24,9.03,EUR,CUS-0038,PRD-12,Laurent Mercier,France,Set de 3 torchons,Maison
+TXN-2026-000924,SRC-SHOP-02,2026-05-04,0,44.96,EUR,CUS-0014,PRD-09,Nadège Zinsou,Bénin,Sweat col rond,Vêtements
+TXN-2026-000190,SRC-WEB-03,2026-05-15,10,8.87,GBP,CUS-0021,PRD-12,Ulysse Marchand,France,Set de 3 torchons,Maison
+TXN-2026-000345,SRC-WEB-03,2026-02-09,6,40.96,XOF,CUS-0006,PRD-09,Fatou Traoré,Mali,Sweat col rond,Vêtements
+TXN-2026-000260,SRC-SHOP-02,2026-01-16,12,44.98,USD,CUS-0003,PRD-09,Chantal Kpodar,Togo,Sweat col rond,Vêtements
+TXN-2026-000002,SRC-WEB-03,2026-03-11,20,18.91,XOF,CUS-0025,PRD-02,Yacouba Cissé,Mali,T-shirt coton épais,Vêtements
+TXN-2026-000162,SRC-POS-01,2026-03-18,7,52.04,USD,CUS-0019,PRD-11,Samuel Obama,Côte d'Ivoire,Enceinte Bluetooth,Électronique
+TXN-2026-000422,SRC-SHOP-02,2026-06-18,15,41.88,EUR,CUS-0022,PRD-09,Victoire Hounkpatin,Bénin,Sweat col rond,Vêtements
+TXN-2026-000387,SRC-WEB-03,2026-07-04,16,13.16,GBP,CUS-0026,PRD-01,Zoé Perrin,France,Sac en coton bio,Accessoires
+TXN-2026-000482,SRC-POS-01,2026-10-14,4,45.18,EUR,CUS-0026,PRD-09,Zoé Perrin,France,Sweat col rond,Vêtements
+TXN-2026-000624,SRC-SHOP-02,2026-05-06,11,8.06,EUR,CUS-0018,PRD-12,Rachelle Agbodjan,Togo,Set de 3 torchons,Maison
+TXN-2026-000764,SRC-SHOP-02,2026-08-12,20,9.00,XOF,CUS-0013,PRD-12,Moussa Konaté,Mali,Set de 3 torchons,Maison
+TXN-2026-000645,SRC-SHOP-02,2026-05-19,9,18.35,GBP,CUS-0038,PRD-02,Laurent Mercier,France,T-shirt coton épais,Vêtements
+TXN-2026-000692,SRC-POS-01,2026-01-01,3,9.51,GBP,CUS-0031,PRD-08,Émile Rousseau,France,Mug céramique 350 ml,Maison
+TXN-2026-000026,SRC-SHOP-02,2026-05-16,12,41.71,XOF,CUS-0003,PRD-05,Chantal Kpodar,Togo,Casque audio filaire,Électronique
+TXN-2026-000559,SRC-SHOP-02,2026-06-22,5,29.26,XOF,CUS-0026,PRD-06,Zoé Perrin,France,Chargeur USB-C 65 W,Électronique
+TXN-2026-000215,SRC-SHOP-02,2026-09-24,1,56.14,EUR,CUS-0004,PRD-11,David Houngbédji,Bénin,Enceinte Bluetooth,Électronique
+TXN-2026-000249,SRC-SHOP-02,2026-02-28,1,24.02,USD,CUS-0038,PRD-03,Laurent Mercier,France,Bouteille inox 750 ml,Maison
+TXN-2026-000511,SRC-SHOP-02,2026-11-09,17,11.01,USD,CUS-0001,PRD-10,Awa Diallo,Sénégal,Agenda semaine 2027,Papeterie
+TXN-2026-000526,SRC-POS-01,2026-10-24,9,15.05,USD,CUS-0036,PRD-07,Jules Bocquet,France,Tote bag lin,Accessoires
+TXN-2026-000565,SRC-SHOP-02,2026-07-02,21,18.60,EUR,CUS-0036,PRD-02,Jules Bocquet,France,T-shirt coton épais,Vêtements
+TXN-2026-000447,SRC-WEB-03,2026-05-05,18,41.67,USD,CUS-0031,PRD-09,Émile Rousseau,France,Sweat col rond,Vêtements
+TXN-2026-000786,SRC-SHOP-02,10/08/2026,6,15.88,GBP,CUS-0032,PRD-07,Fatima Alassane,Niger,Tote bag lin,Accessoires
+TXN-2026-000945,SRC-POS-01,2026-08-17,22,11.17,XYZ,CUS-0015,PRD-10,Olivier Dupont,France,Agenda semaine 2027,Papeterie
+TXN-2026-000348,SRC-SHOP-02,2026-04-04,10,41.16,EUR,CUS-0009,PRD-05,Ibrahim Souley,Niger,Casque audio filaire,Électronique
+TXN-2026-000451,SRC-SHOP-02,2026-05-17,24,18.63,XOF,CUS-0030,PRD-02,Djamila Ouedraogo,Niger,T-shirt coton épais,Vêtements
+TXN-2026-000011,SRC-SHOP-02,2026-10-15,13,17.32,EUR,CUS-0010,PRD-02,Joséphine Adjovi,Bénin,T-shirt coton épais,Vêtements
+TXN-2026-000742,SRC-SHOP-02,2026-05-12,7,41.18,EUR,CUS-0032,PRD-05,Fatima Alassane,Niger,Casque audio filaire,Électronique
+TXN-2026-000508,SRC-SHOP-02,2026-08-12,6,29.65,USD,CUS-0013,PRD-06,Moussa Konaté,Mali,Chargeur USB-C 65 W,Électronique
+TXN-2026-000833,SRC-WEB-03,07/11/2026,19,10.31,GBP,CUS-0003,PRD-08,Chantal Kpodar,Togo,Mug céramique 350 ml,Maison
+TXN-2026-000621,SRC-POS-01,2026-02-05,23,40.18,GBP,CUS-0012,PRD-09,Léa Bertrand,France,Sweat col rond,Vêtements
+TXN-2026-000971,SRC-SHOP-02,2026-02-08,14,8.81,USD,CUS-9130,PRD-12,Client non référencé,France,Set de 3 torchons,Maison
+TXN-2026-000851,SRC-POS-01,2026-09-13,8,10.73,eur,CUS-0027,PRD-10,Amadou Bâ,Sénégal,Agenda semaine 2027,Papeterie
+TXN-2026-000862,SRC-POS-01,2026-04-24,3,8.22,eur,CUS-0011,PRD-12,Karim Bello,Niger,Set de 3 torchons,Maison
+TXN-2026-000183,SRC-WEB-03,2026-10-21,14,15.90,GBP,CUS-0036,PRD-07,Jules Bocquet,France,Tote bag lin,Accessoires
+TXN-2026-000266,SRC-POS-01,2026-03-26,15,41.17,XOF,CUS-0028,PRD-09,Bérénice Tchibozu,Togo,Sweat col rond,Vêtements
+TXN-2026-000820,SRC-SHOP-02,08/07/2026,16,6.79,XOF,CUS-0025,PRD-04,Yacouba Cissé,Mali,Carnet A5 recyclé,Papeterie
+TXN-2026-000437,SRC-POS-01,2026-09-14,17,41.41,USD,CUS-0005,PRD-05,Estelle Nkodo,France,Casque audio filaire,Électronique
+TXN-2026-000544,SRC-WEB-03,2026-01-11,3,11.80,EUR,CUS-0016,PRD-10,Pauline Kouassi,Côte d'Ivoire,Agenda semaine 2027,Papeterie
+TXN-2026-000433,SRC-POS-01,2026-01-20,22,8.13,GBP,CUS-0023,PRD-12,Wilfried Gnonlonfoun,Bénin,Set de 3 torchons,Maison
+TXN-2026-000910,SRC-POS-01,2026-00-10,20,38.78,USD,CUS-0016,PRD-05,Pauline Kouassi,Côte d'Ivoire,Casque audio filaire,Électronique
+TXN-2026-000952,SRC-SHOP-02,2026-07-06,5,52.67,€,CUS-0022,PRD-11,Victoire Hounkpatin,Bénin,Enceinte Bluetooth,Électronique
+TXN-2026-000704,SRC-WEB-03,2026-02-26,12,24.87,GBP,CUS-0002,PRD-03,Bruno Lefèvre,France,Bouteille inox 750 ml,Maison
+TXN-2026-000427,SRC-WEB-03,2026-06-01,8,18.87,USD,CUS-0013,PRD-02,Moussa Konaté,Mali,T-shirt coton épais,Vêtements
+TXN-2026-000503,SRC-WEB-03,2026-01-05,24,38.88,GBP,CUS-0004,PRD-05,David Houngbédji,Bénin,Casque audio filaire,Électronique
+TXN-2026-000898,SRC-WEB-03,,1,8.08,XOF,CUS-0020,PRD-12,Tania Sossou,Bénin,Set de 3 torchons,Maison
+TXN-2026-000289,SRC-SHOP-02,2026-10-14,3,39.54,GBP,CUS-0026,PRD-05,Zoé Perrin,France,Casque audio filaire,Électronique
+TXN-2026-000901,SRC-WEB-03,,2,38.62,USD,CUS-0020,PRD-05,Tania Sossou,Bénin,Casque audio filaire,Électronique
+TXN-2026-000968,SRC-SHOP-02,2026-03-08,13,57.23,GBP,CUS-9150,PRD-11,Client non référencé,France,Enceinte Bluetooth,Électronique
+TXN-2026-000465,SRC-POS-01,2026-07-24,24,16.63,USD,CUS-0021,PRD-07,Ulysse Marchand,France,Tote bag lin,Accessoires
+TXN-2026-000031,SRC-WEB-03,2026-09-24,17,42.16,USD,CUS-0028,PRD-05,Bérénice Tchibozu,Togo,Casque audio filaire,Électronique
+TXN-2026-000973,SRC-WEB-03,2026-07-16,19,6.73,USD,CUS-9132,PRD-04,Client non référencé,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000243,SRC-POS-01,2026-11-23,17,40.76,XOF,CUS-0014,PRD-05,Nadège Zinsou,Bénin,Casque audio filaire,Électronique
+TXN-2026-000053,SRC-POS-01,2026-05-22,17,11.93,EUR,CUS-0026,PRD-01,Zoé Perrin,France,Sac en coton bio,Accessoires
+TXN-2026-000093,SRC-WEB-03,2026-05-18,18,31.30,GBP,CUS-0020,PRD-06,Tania Sossou,Bénin,Chargeur USB-C 65 W,Électronique
+TXN-2026-000579,SRC-POS-01,2026-10-21,4,31.75,USD,CUS-0003,PRD-06,Chantal Kpodar,Togo,Chargeur USB-C 65 W,Électronique
+TXN-2026-000043,SRC-SHOP-02,2026-01-24,9,57.86,EUR,CUS-0026,PRD-11,Zoé Perrin,France,Enceinte Bluetooth,Électronique
+TXN-2026-000333,SRC-POS-01,2026-10-18,20,6.42,GBP,CUS-0021,PRD-04,Ulysse Marchand,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000130,SRC-WEB-03,2026-02-14,24,16.26,GBP,CUS-0020,PRD-07,Tania Sossou,Bénin,Tote bag lin,Accessoires
+TXN-2026-000578,SRC-POS-01,2026-11-11,5,13.49,GBP,CUS-0004,PRD-01,David Houngbédji,Bénin,Sac en coton bio,Accessoires
+TXN-2026-000926,SRC-POS-01,2026-06-28,-3,15.49,GBP,CUS-0029,PRD-07,Cédric Villeneuve,France,Tote bag lin,Accessoires
+TXN-2026-000030,SRC-SHOP-02,2026-08-28,24,15.95,XOF,CUS-0006,PRD-07,Fatou Traoré,Mali,Tote bag lin,Accessoires
+TXN-2026-000629,SRC-WEB-03,2026-06-24,15,51.85,USD,CUS-0017,PRD-11,Quentin Girard,France,Enceinte Bluetooth,Électronique
+TXN-2026-000766,SRC-SHOP-02,2026-10-10,4,12.45,USD,CUS-0023,PRD-01,Wilfried Gnonlonfoun,Bénin,Sac en coton bio,Accessoires
+TXN-2026-000293,SRC-WEB-03,2026-07-01,21,28.68,EUR,CUS-0016,PRD-06,Pauline Kouassi,Côte d'Ivoire,Chargeur USB-C 65 W,Électronique
+TXN-2026-000564,SRC-SHOP-02,2026-01-02,3,29.59,USD,CUS-0028,PRD-06,Bérénice Tchibozu,Togo,Chargeur USB-C 65 W,Électronique
+TXN-2026-000272,SRC-POS-01,2026-03-19,23,41.68,XOF,CUS-0038,PRD-05,Laurent Mercier,France,Casque audio filaire,Électronique
+TXN-2026-000581,SRC-WEB-03,2026-05-02,3,52.14,EUR,CUS-0039,PRD-11,Mariam Diarra,Mali,Enceinte Bluetooth,Électronique
+TXN-2026-000359,SRC-POS-01,2026-04-19,6,15.17,GBP,CUS-0006,PRD-07,Fatou Traoré,Mali,Tote bag lin,Accessoires
+TXN-2026-000109,SRC-POS-01,2026-02-13,24,10.16,EUR,CUS-0036,PRD-08,Jules Bocquet,France,Mug céramique 350 ml,Maison
+TXN-2026-000299,SRC-SHOP-02,2026-03-24,16,29.43,GBP,CUS-0006,PRD-06,Fatou Traoré,Mali,Chargeur USB-C 65 W,Électronique
+TXN-2026-000840,SRC-SHOP-02,16/04/2026,19,6.83,XOF,CUS-0013,PRD-04,Moussa Konaté,Mali,Carnet A5 recyclé,Papeterie
+TXN-2026-000502,SRC-WEB-03,2026-02-16,14,40.65,EUR,CUS-0001,PRD-05,Awa Diallo,Sénégal,Casque audio filaire,Électronique
+TXN-2026-000142,SRC-POS-01,2026-09-06,8,17.37,EUR,CUS-0033,PRD-02,Gisèle Ahouandjinou,Bénin,T-shirt coton épais,Vêtements
+TXN-2026-000051,SRC-SHOP-02,2026-03-09,16,58.00,GBP,CUS-0038,PRD-11,Laurent Mercier,France,Enceinte Bluetooth,Électronique
+TXN-2026-000770,SRC-SHOP-02,2026-06-02,20,52.42,USD,CUS-0038,PRD-11,Laurent Mercier,France,Enceinte Bluetooth,Électronique
+TXN-2026-000749,SRC-WEB-03,2026-07-14,10,12.78,EUR,CUS-0040,PRD-01,Nicolas Fabre,France,Sac en coton bio,Accessoires
+TXN-2026-000160,SRC-WEB-03,2026-10-06,7,8.83,EUR,CUS-0028,PRD-12,Bérénice Tchibozu,Togo,Set de 3 torchons,Maison
+TXN-2026-000292,SRC-WEB-03,2026-03-26,6,38.65,USD,CUS-0024,PRD-05,Ximena Ramos,France,Casque audio filaire,Électronique
+TXN-2026-000014,SRC-SHOP-02,2026-06-03,8,6.76,GBP,CUS-0015,PRD-04,Olivier Dupont,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000925,SRC-SHOP-02,2026-09-07,0,6.74,USD,CUS-0039,PRD-04,Mariam Diarra,Mali,Carnet A5 recyclé,Papeterie
+TXN-2026-000140,SRC-WEB-03,2026-07-08,9,6.38,EUR,CUS-0020,PRD-04,Tania Sossou,Bénin,Carnet A5 recyclé,Papeterie
+TXN-2026-000133,SRC-SHOP-02,2026-02-23,18,15.06,USD,CUS-0012,PRD-07,Léa Bertrand,France,Tote bag lin,Accessoires
+TXN-2026-000335,SRC-SHOP-02,2026-10-02,5,51.60,EUR,CUS-0015,PRD-11,Olivier Dupont,France,Enceinte Bluetooth,Électronique
+TXN-2026-000518,SRC-WEB-03,2026-02-23,16,9.50,EUR,CUS-0006,PRD-08,Fatou Traoré,Mali,Mug céramique 350 ml,Maison
+TXN-2026-000173,SRC-SHOP-02,2026-06-15,16,6.97,XOF,CUS-0034,PRD-04,Hervé Legrand,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000603,SRC-POS-01,2026-09-12,24,9.70,XOF,CUS-0036,PRD-08,Jules Bocquet,France,Mug céramique 350 ml,Maison
+TXN-2026-000897,SRC-SHOP-02,,13,10.18,XOF,CUS-0016,PRD-08,Pauline Kouassi,Côte d'Ivoire,Mug céramique 350 ml,Maison
+TXN-2026-000610,SRC-SHOP-02,2026-02-12,4,18.59,EUR,CUS-0006,PRD-02,Fatou Traoré,Mali,T-shirt coton épais,Vêtements
+TXN-2026-000902,SRC-SHOP-02,,23,11.47,USD,CUS-0037,PRD-10,Kadidja Soumana,Niger,Agenda semaine 2027,Papeterie
+TXN-2026-000019,SRC-SHOP-02,2026-09-07,18,6.94,USD,CUS-0012,PRD-04,Léa Bertrand,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000893,SRC-SHOP-02,,13,6.38,XOF,CUS-0018,PRD-04,Rachelle Agbodjan,Togo,Carnet A5 recyclé,Papeterie
+TXN-2026-000826,SRC-POS-01,07/11/2026,18,39.17,USD,CUS-0040,PRD-05,Nicolas Fabre,France,Casque audio filaire,Électronique
+TXN-2026-000347,SRC-SHOP-02,2026-08-23,6,11.15,USD,CUS-0035,PRD-10,Inès Kouadio,Côte d'Ivoire,Agenda semaine 2027,Papeterie
+TXN-2026-000498,SRC-POS-01,2026-02-19,23,29.54,GBP,CUS-0036,PRD-06,Jules Bocquet,France,Chargeur USB-C 65 W,Électronique
+TXN-2026-000164,SRC-SHOP-02,2026-05-19,8,12.52,XOF,CUS-0024,PRD-01,Ximena Ramos,France,Sac en coton bio,Accessoires
+TXN-2026-000765,SRC-POS-01,2026-06-02,16,15.35,XOF,CUS-0017,PRD-07,Quentin Girard,France,Tote bag lin,Accessoires
+TXN-2026-000616,SRC-POS-01,2026-04-04,2,6.36,XOF,CUS-0036,PRD-04,Jules Bocquet,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000023,SRC-WEB-03,2026-02-18,1,11.78,XOF,CUS-0013,PRD-10,Moussa Konaté,Mali,Agenda semaine 2027,Papeterie
+TXN-2026-000861,SRC-POS-01,2026-11-21,4,10.66,eur,CUS-0005,PRD-10,Estelle Nkodo,France,Agenda semaine 2027,Papeterie
+TXN-2026-000073,SRC-WEB-03,2026-08-08,8,6.73,XOF,CUS-0021,PRD-04,Ulysse Marchand,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000181,SRC-SHOP-02,2026-09-12,17,12.93,EUR,CUS-0012,PRD-01,Léa Bertrand,France,Sac en coton bio,Accessoires
+TXN-2026-000847,SRC-WEB-03,10/04/2026,5,58.03,USD,CUS-0025,PRD-11,Yacouba Cissé,Mali,Enceinte Bluetooth,Électronique
+TXN-2026-000021,SRC-POS-01,2026-07-06,3,18.78,GBP,CUS-0018,PRD-02,Rachelle Agbodjan,Togo,T-shirt coton épais,Vêtements
+TXN-2026-000710,SRC-SHOP-02,2026-04-12,14,56.00,EUR,CUS-0027,PRD-11,Amadou Bâ,Sénégal,Enceinte Bluetooth,Électronique
+TXN-2026-000654,SRC-SHOP-02,2026-06-02,1,9.77,EUR,CUS-0039,PRD-08,Mariam Diarra,Mali,Mug céramique 350 ml,Maison
+TXN-2026-000824,SRC-SHOP-02,20/10/2026,18,52.24,XOF,CUS-0010,PRD-11,Joséphine Adjovi,Bénin,Enceinte Bluetooth,Électronique
+TXN-2026-000470,SRC-POS-01,2026-07-03,14,25.54,EUR,CUS-0017,PRD-03,Quentin Girard,France,Bouteille inox 750 ml,Maison
+TXN-2026-000187,SRC-POS-01,2026-02-14,5,12.08,XOF,CUS-0001,PRD-10,Awa Diallo,Sénégal,Agenda semaine 2027,Papeterie
+TXN-2026-000452,SRC-SHOP-02,2026-03-23,5,16.15,XOF,CUS-0034,PRD-07,Hervé Legrand,France,Tote bag lin,Accessoires
+TXN-2026-000667,SRC-POS-01,2026-07-11,14,39.32,GBP,CUS-0027,PRD-05,Amadou Bâ,Sénégal,Casque audio filaire,Électronique
+TXN-2026-000755,SRC-POS-01,2026-02-27,4,10.62,EUR,CUS-0026,PRD-08,Zoé Perrin,France,Mug céramique 350 ml,Maison
+TXN-2026-000478,SRC-POS-01,2026-02-05,1,43.42,USD,CUS-0014,PRD-09,Nadège Zinsou,Bénin,Sweat col rond,Vêtements
+TXN-2026-000334,SRC-WEB-03,2026-10-04,15,26.13,EUR,CUS-0022,PRD-03,Victoire Hounkpatin,Bénin,Bouteille inox 750 ml,Maison
+TXN-2026-000905,SRC-WEB-03,,6,10.74,GBP,CUS-0035,PRD-10,Inès Kouadio,Côte d'Ivoire,Agenda semaine 2027,Papeterie
+TXN-2026-000685,SRC-POS-01,2026-11-11,23,13.39,EUR,CUS-0039,PRD-01,Mariam Diarra,Mali,Sac en coton bio,Accessoires
+TXN-2026-000618,SRC-WEB-03,2026-08-01,14,40.10,GBP,CUS-0022,PRD-09,Victoire Hounkpatin,Bénin,Sweat col rond,Vêtements
+TXN-2026-000244,SRC-WEB-03,2026-10-12,17,31.59,USD,CUS-0007,PRD-06,Gaston Amoussou,Bénin,Chargeur USB-C 65 W,Électronique
+TXN-2026-000852,SRC-SHOP-02,2026-09-08,7,8.29,xof,CUS-0004,PRD-12,David Houngbédji,Bénin,Set de 3 torchons,Maison
+TXN-2026-000384,SRC-WEB-03,2026-02-24,12,44.09,EUR,CUS-0019,PRD-09,Samuel Obama,Côte d'Ivoire,Sweat col rond,Vêtements
+TXN-2026-000671,SRC-SHOP-02,2026-04-16,1,13.26,XOF,CUS-0017,PRD-01,Quentin Girard,France,Sac en coton bio,Accessoires
+TXN-2026-000929,SRC-WEB-03,2026-03-18,-9,6.83,XOF,CUS-0007,PRD-04,Gaston Amoussou,Bénin,Carnet A5 recyclé,Papeterie
+TXN-2026-000057,SRC-POS-01,2026-01-15,20,38.55,USD,CUS-0039,PRD-05,Mariam Diarra,Mali,Casque audio filaire,Électronique
+TXN-2026-000560,SRC-POS-01,2026-01-12,6,43.23,XOF,CUS-0029,PRD-09,Cédric Villeneuve,France,Sweat col rond,Vêtements
+TXN-2026-000115,SRC-WEB-03,2026-08-09,8,23.70,USD,CUS-0008,PRD-03,Hélène Moreau,France,Bouteille inox 750 ml,Maison
+TXN-2026-000574,SRC-WEB-03,2026-09-13,15,16.15,EUR,CUS-0009,PRD-07,Ibrahim Souley,Niger,Tote bag lin,Accessoires
+TXN-2026-000287,SRC-WEB-03,2026-08-08,13,10.43,XOF,CUS-0021,PRD-08,Ulysse Marchand,France,Mug céramique 350 ml,Maison
+TXN-2026-000340,SRC-POS-01,2026-03-04,24,25.60,USD,CUS-0040,PRD-03,Nicolas Fabre,France,Bouteille inox 750 ml,Maison
+TXN-2026-000877,SRC-POS-01,2026-05-03,5,44.81,xof,CUS-0013,PRD-09,Moussa Konaté,Mali,Sweat col rond,Vêtements
+TXN-2026-000129,SRC-WEB-03,2026-10-14,1,12.90,GBP,CUS-0012,PRD-01,Léa Bertrand,France,Sac en coton bio,Accessoires
+TXN-2026-000752,SRC-POS-01,2026-01-02,16,30.07,EUR,CUS-0018,PRD-06,Rachelle Agbodjan,Togo,Chargeur USB-C 65 W,Électronique
+TXN-2026-000290,SRC-SHOP-02,2026-06-08,18,44.39,GBP,CUS-0026,PRD-09,Zoé Perrin,France,Sweat col rond,Vêtements
+TXN-2026-000569,SRC-POS-01,2026-09-25,8,54.65,GBP,CUS-0002,PRD-11,Bruno Lefèvre,France,Enceinte Bluetooth,Électronique
+TXN-2026-000644,SRC-POS-01,2026-09-22,22,56.52,XOF,CUS-0039,PRD-11,Mariam Diarra,Mali,Enceinte Bluetooth,Électronique
+TXN-2026-000147,SRC-POS-01,2026-11-26,8,17.60,GBP,CUS-0009,PRD-02,Ibrahim Souley,Niger,T-shirt coton épais,Vêtements
+TXN-2026-000325,SRC-POS-01,2026-10-01,24,28.25,USD,CUS-0020,PRD-06,Tania Sossou,Bénin,Chargeur USB-C 65 W,Électronique
+TXN-2026-000856,SRC-POS-01,2026-10-07,19,6.88,eur,CUS-0039,PRD-04,Mariam Diarra,Mali,Carnet A5 recyclé,Papeterie
+TXN-2026-000029,SRC-SHOP-02,2026-06-27,21,16.60,USD,CUS-0030,PRD-07,Djamila Ouedraogo,Niger,Tote bag lin,Accessoires
+TXN-2026-000791,SRC-WEB-03,26/04/2026,13,18.52,GBP,CUS-0009,PRD-02,Ibrahim Souley,Niger,T-shirt coton épais,Vêtements
+TXN-2026-000085,SRC-SHOP-02,2026-06-14,4,41.21,GBP,CUS-0023,PRD-09,Wilfried Gnonlonfoun,Bénin,Sweat col rond,Vêtements
+TXN-2026-000246,SRC-WEB-03,2026-07-08,23,26.08,XOF,CUS-0030,PRD-03,Djamila Ouedraogo,Niger,Bouteille inox 750 ml,Maison
+TXN-2026-000591,SRC-WEB-03,2026-06-18,3,6.70,USD,CUS-0033,PRD-04,Gisèle Ahouandjinou,Bénin,Carnet A5 recyclé,Papeterie
+TXN-2026-000167,SRC-SHOP-02,2026-09-18,1,17.88,USD,CUS-0011,PRD-02,Karim Bello,Niger,T-shirt coton épais,Vêtements
+TXN-2026-000443,SRC-POS-01,2026-02-07,16,29.70,GBP,CUS-0001,PRD-06,Awa Diallo,Sénégal,Chargeur USB-C 65 W,Électronique
+TXN-2026-000819,SRC-POS-01,14/10/2026,15,13.39,EUR,CUS-0001,PRD-01,Awa Diallo,Sénégal,Sac en coton bio,Accessoires
+TXN-2026-000668,SRC-SHOP-02,2026-05-10,5,10.57,GBP,CUS-0037,PRD-08,Kadidja Soumana,Niger,Mug céramique 350 ml,Maison
+TXN-2026-000666,SRC-WEB-03,2026-04-25,24,11.63,USD,CUS-0019,PRD-10,Samuel Obama,Côte d'Ivoire,Agenda semaine 2027,Papeterie
+TXN-2026-000371,SRC-SHOP-02,2026-09-25,7,12.28,USD,CUS-0030,PRD-01,Djamila Ouedraogo,Niger,Sac en coton bio,Accessoires
+TXN-2026-000042,SRC-SHOP-02,2026-11-08,17,26.25,EUR,CUS-0024,PRD-03,Ximena Ramos,France,Bouteille inox 750 ml,Maison
+TXN-2026-000394,SRC-POS-01,2026-02-05,2,13.40,XOF,CUS-0020,PRD-01,Tania Sossou,Bénin,Sac en coton bio,Accessoires
+TXN-2026-000850,SRC-SHOP-02,04/07/2026,18,10.79,XOF,CUS-0034,PRD-10,Hervé Legrand,France,Agenda semaine 2027,Papeterie
+TXN-2026-000699,SRC-POS-01,2026-11-06,4,12.92,XOF,CUS-0020,PRD-01,Tania Sossou,Bénin,Sac en coton bio,Accessoires
+TXN-2026-000296,SRC-WEB-03,2026-06-13,15,8.45,EUR,CUS-0008,PRD-12,Hélène Moreau,France,Set de 3 torchons,Maison
+TXN-2026-000480,SRC-WEB-03,2026-10-02,7,13.12,USD,CUS-0033,PRD-01,Gisèle Ahouandjinou,Bénin,Sac en coton bio,Accessoires
+TXN-2026-000088,SRC-POS-01,2026-11-16,4,8.29,USD,CUS-0001,PRD-12,Awa Diallo,Sénégal,Set de 3 torchons,Maison
+TXN-2026-000061,SRC-WEB-03,2026-04-03,23,38.97,GBP,CUS-0027,PRD-05,Amadou Bâ,Sénégal,Casque audio filaire,Électronique
+TXN-2026-000837,SRC-WEB-03,15/08/2026,10,17.91,USD,CUS-0014,PRD-02,Nadège Zinsou,Bénin,T-shirt coton épais,Vêtements
+TXN-2026-000200,SRC-SHOP-02,2026-05-21,11,18.62,USD,CUS-0004,PRD-02,David Houngbédji,Bénin,T-shirt coton épais,Vêtements
+TXN-2026-000248,SRC-POS-01,2026-02-22,24,15.21,USD,CUS-0022,PRD-07,Victoire Hounkpatin,Bénin,Tote bag lin,Accessoires
+TXN-2026-000463,SRC-WEB-03,2026-02-10,9,11.19,EUR,CUS-0007,PRD-10,Gaston Amoussou,Bénin,Agenda semaine 2027,Papeterie
+TXN-2026-000868,SRC-WEB-03,2026-09-11,19,42.08,usd,CUS-0002,PRD-09,Bruno Lefèvre,France,Sweat col rond,Vêtements
+TXN-2026-000494,SRC-SHOP-02,2026-08-05,20,24.51,XOF,CUS-0031,PRD-03,Émile Rousseau,France,Bouteille inox 750 ml,Maison
+TXN-2026-000081,SRC-POS-01,2026-09-09,23,9.75,GBP,CUS-0010,PRD-08,Joséphine Adjovi,Bénin,Mug céramique 350 ml,Maison
+TXN-2026-000312,SRC-SHOP-02,2026-05-03,3,31.64,EUR,CUS-0019,PRD-06,Samuel Obama,Côte d'Ivoire,Chargeur USB-C 65 W,Électronique
+TXN-2026-000149,SRC-SHOP-02,2026-05-23,4,8.57,XOF,CUS-0015,PRD-12,Olivier Dupont,France,Set de 3 torchons,Maison
+TXN-2026-000714,SRC-WEB-03,2026-08-02,5,6.41,EUR,CUS-0004,PRD-04,David Houngbédji,Bénin,Carnet A5 recyclé,Papeterie
+TXN-2026-000054,SRC-POS-01,2026-10-01,7,8.44,GBP,CUS-0023,PRD-12,Wilfried Gnonlonfoun,Bénin,Set de 3 torchons,Maison
+TXN-2026-000777,SRC-POS-01,2026-09-02,4,42.64,USD,CUS-0040,PRD-05,Nicolas Fabre,France,Casque audio filaire,Électronique
+TXN-2026-000462,SRC-SHOP-02,2026-06-18,3,25.18,USD,CUS-0011,PRD-03,Karim Bello,Niger,Bouteille inox 750 ml,Maison
+TXN-2026-000446,SRC-POS-01,2026-07-23,13,44.00,USD,CUS-0018,PRD-09,Rachelle Agbodjan,Togo,Sweat col rond,Vêtements
+TXN-2026-000230,SRC-SHOP-02,2026-09-10,5,8.00,GBP,CUS-0040,PRD-12,Nicolas Fabre,France,Set de 3 torchons,Maison
+TXN-2026-000491,SRC-POS-01,2026-09-08,5,24.15,USD,CUS-0009,PRD-03,Ibrahim Souley,Niger,Bouteille inox 750 ml,Maison
+TXN-2026-000857,SRC-SHOP-02,2026-04-01,5,17.40,eur,CUS-0034,PRD-02,Hervé Legrand,France,T-shirt coton épais,Vêtements
+TXN-2026-000264,SRC-WEB-03,2026-03-15,20,11.74,EUR,CUS-0010,PRD-10,Joséphine Adjovi,Bénin,Agenda semaine 2027,Papeterie
+TXN-2026-000435,SRC-POS-01,2026-01-09,12,10.47,GBP,CUS-0040,PRD-08,Nicolas Fabre,France,Mug céramique 350 ml,Maison
+TXN-2026-000906,SRC-SHOP-02,not-a-date,24,41.69,EUR,CUS-0022,PRD-09,Victoire Hounkpatin,Bénin,Sweat col rond,Vêtements
+TXN-2026-000718,SRC-POS-01,2026-02-17,7,6.47,USD,CUS-0033,PRD-04,Gisèle Ahouandjinou,Bénin,Carnet A5 recyclé,Papeterie
+TXN-2026-000694,SRC-WEB-03,2026-05-27,19,9.48,XOF,CUS-0033,PRD-08,Gisèle Ahouandjinou,Bénin,Mug céramique 350 ml,Maison
+TXN-2026-000411,SRC-POS-01,2026-11-09,24,6.36,XOF,CUS-0028,PRD-04,Bérénice Tchibozu,Togo,Carnet A5 recyclé,Papeterie
+TXN-2026-000261,SRC-SHOP-02,2026-11-19,5,6.36,USD,CUS-0012,PRD-04,Léa Bertrand,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000880,SRC-POS-01,2026-11-25,11,8.16,eur,CUS-0034,PRD-12,Hervé Legrand,France,Set de 3 torchons,Maison
+TXN-2026-000173,SRC-SHOP-02,2026-06-15,16,6.97,XOF,CUS-0034,PRD-04,Hervé Legrand,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000196,SRC-POS-01,2026-06-24,17,17.35,GBP,CUS-0025,PRD-02,Yacouba Cissé,Mali,T-shirt coton épais,Vêtements
+TXN-2026-000207,SRC-WEB-03,2026-07-27,5,11.74,GBP,CUS-0015,PRD-10,Olivier Dupont,France,Agenda semaine 2027,Papeterie
+TXN-2026-000787,SRC-WEB-03,10/05/2026,17,52.55,EUR,CUS-0025,PRD-11,Yacouba Cissé,Mali,Enceinte Bluetooth,Électronique
+TXN-2026-000533,SRC-WEB-03,2026-05-27,13,12.65,GBP,CUS-0028,PRD-01,Bérénice Tchibozu,Togo,Sac en coton bio,Accessoires
+TXN-2026-000678,SRC-SHOP-02,2026-03-11,13,18.71,XOF,CUS-0006,PRD-02,Fatou Traoré,Mali,T-shirt coton épais,Vêtements
+TXN-2026-000157,SRC-WEB-03,2026-06-01,3,43.88,USD,CUS-0031,PRD-09,Émile Rousseau,France,Sweat col rond,Vêtements
+TXN-2026-000505,SRC-POS-01,2026-09-26,13,30.81,USD,CUS-0035,PRD-06,Inès Kouadio,Côte d'Ivoire,Chargeur USB-C 65 W,Électronique
+TXN-2026-000089,SRC-SHOP-02,2026-03-25,19,12.07,GBP,CUS-0026,PRD-10,Zoé Perrin,France,Agenda semaine 2027,Papeterie
+TXN-2026-000684,SRC-WEB-03,2026-10-04,1,42.03,USD,CUS-0015,PRD-05,Olivier Dupont,France,Casque audio filaire,Électronique
+TXN-2026-000144,SRC-WEB-03,2026-10-28,1,9.95,EUR,CUS-0024,PRD-08,Ximena Ramos,France,Mug céramique 350 ml,Maison
+TXN-2026-000365,SRC-WEB-03,2026-11-25,24,25.57,XOF,CUS-0016,PRD-03,Pauline Kouassi,Côte d'Ivoire,Bouteille inox 750 ml,Maison
+TXN-2026-000339,SRC-SHOP-02,2026-05-03,3,10.46,GBP,CUS-0015,PRD-08,Olivier Dupont,France,Mug céramique 350 ml,Maison
+TXN-2026-000489,SRC-POS-01,2026-05-24,21,6.95,USD,CUS-0002,PRD-04,Bruno Lefèvre,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000957,SRC-POS-01,2026-03-07,2,28.84,GBP,CUS-9186,PRD-06,Client non référencé,Mali,Chargeur USB-C 65 W,Électronique
+TXN-2026-000661,SRC-POS-01,2026-08-10,9,6.49,USD,CUS-0029,PRD-04,Cédric Villeneuve,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000652,SRC-SHOP-02,2026-05-12,17,41.21,GBP,CUS-0040,PRD-09,Nicolas Fabre,France,Sweat col rond,Vêtements
+TXN-2026-000479,SRC-WEB-03,2026-06-23,22,44.40,USD,CUS-0001,PRD-09,Awa Diallo,Sénégal,Sweat col rond,Vêtements
+TXN-2026-000150,SRC-SHOP-02,2026-04-09,22,40.36,EUR,CUS-0004,PRD-09,David Houngbédji,Bénin,Sweat col rond,Vêtements
+TXN-2026-000706,SRC-SHOP-02,2026-03-26,3,57.01,GBP,CUS-0038,PRD-11,Laurent Mercier,France,Enceinte Bluetooth,Électronique
+TXN-2026-000531,SRC-POS-01,2026-07-18,24,23.79,USD,CUS-0023,PRD-03,Wilfried Gnonlonfoun,Bénin,Bouteille inox 750 ml,Maison
+TXN-2026-000915,SRC-WEB-03,not-a-date,20,6.70,EUR,CUS-0019,PRD-04,Samuel Obama,Côte d'Ivoire,Carnet A5 recyclé,Papeterie
+TXN-2026-000672,SRC-WEB-03,2026-04-20,10,6.43,GBP,CUS-0007,PRD-04,Gaston Amoussou,Bénin,Carnet A5 recyclé,Papeterie
+TXN-2026-000539,SRC-SHOP-02,2026-11-04,6,6.62,USD,CUS-0040,PRD-04,Nicolas Fabre,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000407,SRC-SHOP-02,2026-07-13,22,28.31,XOF,CUS-0034,PRD-06,Hervé Legrand,France,Chargeur USB-C 65 W,Électronique
+TXN-2026-000507,SRC-WEB-03,2026-02-09,23,41.09,XOF,CUS-0026,PRD-09,Zoé Perrin,France,Sweat col rond,Vêtements
+TXN-2026-000698,SRC-SHOP-02,2026-01-28,24,52.34,EUR,CUS-0037,PRD-11,Kadidja Soumana,Niger,Enceinte Bluetooth,Électronique
+TXN-2026-000084,SRC-POS-01,2026-09-08,8,12.75,USD,CUS-0011,PRD-01,Karim Bello,Niger,Sac en coton bio,Accessoires
+TXN-2026-000086,SRC-WEB-03,2026-04-20,21,11.59,EUR,CUS-0013,PRD-10,Moussa Konaté,Mali,Agenda semaine 2027,Papeterie
+TXN-2026-000035,SRC-SHOP-02,2026-06-01,12,41.04,USD,CUS-0016,PRD-09,Pauline Kouassi,Côte d'Ivoire,Sweat col rond,Vêtements
+TXN-2026-000203,SRC-WEB-03,2026-06-24,18,15.83,GBP,CUS-0004,PRD-07,David Houngbédji,Bénin,Tote bag lin,Accessoires
+TXN-2026-000413,SRC-SHOP-02,2026-09-10,24,6.78,XOF,CUS-0024,PRD-04,Ximena Ramos,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000472,SRC-WEB-03,2026-11-27,8,18.98,XOF,CUS-0009,PRD-02,Ibrahim Souley,Niger,T-shirt coton épais,Vêtements
+TXN-2026-000036,SRC-SHOP-02,2026-10-10,17,41.19,EUR,CUS-0035,PRD-09,Inès Kouadio,Côte d'Ivoire,Sweat col rond,Vêtements
+TXN-2026-000884,SRC-POS-01,2026-08-27,4,26.15,usd,CUS-0002,PRD-03,Bruno Lefèvre,France,Bouteille inox 750 ml,Maison
+TXN-2026-000154,SRC-POS-01,2026-08-15,7,6.96,GBP,CUS-0019,PRD-04,Samuel Obama,Côte d'Ivoire,Carnet A5 recyclé,Papeterie
+TXN-2026-000406,SRC-SHOP-02,2026-07-08,12,24.63,USD,CUS-0040,PRD-03,Nicolas Fabre,France,Bouteille inox 750 ml,Maison
+TXN-2026-000849,SRC-WEB-03,13/07/2026,21,57.72,EUR,CUS-0014,PRD-11,Nadège Zinsou,Bénin,Enceinte Bluetooth,Électronique
+TXN-2026-000275,SRC-POS-01,2026-06-07,21,40.64,EUR,CUS-0018,PRD-09,Rachelle Agbodjan,Togo,Sweat col rond,Vêtements
+TXN-2026-000894,SRC-SHOP-02,,4,16.14,USD,CUS-0024,PRD-07,Ximena Ramos,France,Tote bag lin,Accessoires
+TXN-2026-000122,SRC-POS-01,2026-11-17,1,41.51,EUR,CUS-0012,PRD-09,Léa Bertrand,France,Sweat col rond,Vêtements
+TXN-2026-000136,SRC-WEB-03,2026-09-16,7,39.94,XOF,CUS-0001,PRD-09,Awa Diallo,Sénégal,Sweat col rond,Vêtements
+TXN-2026-000922,SRC-SHOP-02,2026-02-15,0,6.22,GBP,CUS-0033,PRD-04,Gisèle Ahouandjinou,Bénin,Carnet A5 recyclé,Papeterie
+TXN-2026-000853,SRC-WEB-03,2026-02-20,10,30.69,eur,CUS-0033,PRD-06,Gisèle Ahouandjinou,Bénin,Chargeur USB-C 65 W,Électronique
+TXN-2026-000471,SRC-SHOP-02,2026-03-10,4,41.00,GBP,CUS-0005,PRD-09,Estelle Nkodo,France,Sweat col rond,Vêtements
+TXN-2026-000386,SRC-SHOP-02,2026-06-07,22,53.69,XOF,CUS-0040,PRD-11,Nicolas Fabre,France,Enceinte Bluetooth,Électronique
+TXN-2026-000870,SRC-WEB-03,2026-07-05,8,29.87,eur,CUS-0030,PRD-06,Djamila Ouedraogo,Niger,Chargeur USB-C 65 W,Électronique
+TXN-2026-000410,SRC-SHOP-02,2026-07-23,13,41.23,EUR,CUS-0014,PRD-09,Nadège Zinsou,Bénin,Sweat col rond,Vêtements
+TXN-2026-000918,SRC-SHOP-02,2026-05-09,0,8.06,EUR,CUS-0040,PRD-12,Nicolas Fabre,France,Set de 3 torchons,Maison
+TXN-2026-000165,SRC-POS-01,2026-07-15,9,31.39,XOF,CUS-0040,PRD-06,Nicolas Fabre,France,Chargeur USB-C 65 W,Électronique
+TXN-2026-000306,SRC-SHOP-02,2026-02-04,3,12.66,EUR,CUS-0039,PRD-01,Mariam Diarra,Mali,Sac en coton bio,Accessoires
+TXN-2026-000828,SRC-SHOP-02,01/05/2026,23,10.24,EUR,CUS-0030,PRD-08,Djamila Ouedraogo,Niger,Mug céramique 350 ml,Maison
+TXN-2026-000048,SRC-SHOP-02,2026-04-06,22,41.23,USD,CUS-0035,PRD-05,Inès Kouadio,Côte d'Ivoire,Casque audio filaire,Électronique
+TXN-2026-000920,SRC-WEB-03,2026-06-11,0,8.40,USD,CUS-0014,PRD-12,Nadège Zinsou,Bénin,Set de 3 torchons,Maison
+TXN-2026-000419,SRC-POS-01,2026-09-09,23,8.73,XOF,CUS-0029,PRD-12,Cédric Villeneuve,France,Set de 3 torchons,Maison
+TXN-2026-000890,SRC-WEB-03,2026-01-13,7,8.37,usd,CUS-0025,PRD-12,Yacouba Cissé,Mali,Set de 3 torchons,Maison
+TXN-2026-000027,SRC-SHOP-02,2026-07-15,16,44.11,GBP,CUS-0009,PRD-09,Ibrahim Souley,Niger,Sweat col rond,Vêtements
+TXN-2026-000161,SRC-SHOP-02,2026-09-04,9,18.92,USD,CUS-0010,PRD-02,Joséphine Adjovi,Bénin,T-shirt coton épais,Vêtements
+TXN-2026-000838,SRC-POS-01,15/08/2026,12,40.44,XOF,CUS-0007,PRD-05,Gaston Amoussou,Bénin,Casque audio filaire,Électronique
+TXN-2026-000939,SRC-SHOP-02,2026-04-07,22,-44.07,USD,CUS-0027,PRD-04,Amadou Bâ,Sénégal,Carnet A5 recyclé,Papeterie
+TXN-2026-000774,SRC-WEB-03,2026-06-07,7,10.07,GBP,CUS-0022,PRD-08,Victoire Hounkpatin,Bénin,Mug céramique 350 ml,Maison
+TXN-2026-000664,SRC-WEB-03,2026-09-14,7,41.45,EUR,CUS-0011,PRD-05,Karim Bello,Niger,Casque audio filaire,Électronique
+TXN-2026-000830,SRC-SHOP-02,22/08/2026,10,31.83,GBP,CUS-0032,PRD-06,Fatima Alassane,Niger,Chargeur USB-C 65 W,Électronique
+TXN-2026-000218,SRC-POS-01,2026-03-19,17,45.31,EUR,CUS-0002,PRD-09,Bruno Lefèvre,France,Sweat col rond,Vêtements
+TXN-2026-000597,SRC-WEB-03,2026-01-19,17,57.13,XOF,CUS-0035,PRD-11,Inès Kouadio,Côte d'Ivoire,Enceinte Bluetooth,Électronique
+TXN-2026-000219,SRC-SHOP-02,2026-05-13,3,42.93,XOF,CUS-0035,PRD-09,Inès Kouadio,Côte d'Ivoire,Sweat col rond,Vêtements
+TXN-2026-000635,SRC-SHOP-02,2026-02-14,16,38.38,USD,CUS-0026,PRD-05,Zoé Perrin,France,Casque audio filaire,Électronique
+TXN-2026-000649,SRC-WEB-03,2026-08-22,15,58.17,GBP,CUS-0005,PRD-11,Estelle Nkodo,France,Enceinte Bluetooth,Électronique
+TXN-2026-000942,SRC-SHOP-02,2026-07-01,8,41.48,€,CUS-0007,PRD-09,Gaston Amoussou,Bénin,Sweat col rond,Vêtements
+TXN-2026-000573,SRC-WEB-03,2026-05-03,5,43.03,GBP,CUS-0019,PRD-09,Samuel Obama,Côte d'Ivoire,Sweat col rond,Vêtements
+TXN-2026-000854,SRC-WEB-03,2026-08-11,3,30.30,xof,CUS-0022,PRD-06,Victoire Hounkpatin,Bénin,Chargeur USB-C 65 W,Électronique
+TXN-2026-000092,SRC-SHOP-02,2026-02-16,17,12.42,EUR,CUS-0026,PRD-01,Zoé Perrin,France,Sac en coton bio,Accessoires
+TXN-2026-000928,SRC-POS-01,2026-03-10,-1,19.09,EUR,CUS-0040,PRD-02,Nicolas Fabre,France,T-shirt coton épais,Vêtements
+TXN-2026-000605,SRC-WEB-03,2026-11-10,17,9.92,XOF,CUS-0029,PRD-08,Cédric Villeneuve,France,Mug céramique 350 ml,Maison
+TXN-2026-000369,SRC-POS-01,2026-11-11,15,11.80,GBP,CUS-0022,PRD-10,Victoire Hounkpatin,Bénin,Agenda semaine 2027,Papeterie
+TXN-2026-000344,SRC-SHOP-02,2026-02-18,18,11.71,USD,CUS-0017,PRD-10,Quentin Girard,France,Agenda semaine 2027,Papeterie
+TXN-2026-000805,SRC-SHOP-02,25/11/2026,3,29.82,EUR,CUS-0007,PRD-06,Gaston Amoussou,Bénin,Chargeur USB-C 65 W,Électronique
+TXN-2026-000025,SRC-WEB-03,2026-08-01,13,15.59,EUR,CUS-0030,PRD-07,Djamila Ouedraogo,Niger,Tote bag lin,Accessoires
+TXN-2026-000548,SRC-SHOP-02,2026-09-21,8,30.17,EUR,CUS-0022,PRD-06,Victoire Hounkpatin,Bénin,Chargeur USB-C 65 W,Électronique
+TXN-2026-000045,SRC-SHOP-02,2026-07-09,7,52.35,USD,CUS-0016,PRD-11,Pauline Kouassi,Côte d'Ivoire,Enceinte Bluetooth,Électronique
+TXN-2026-000169,SRC-SHOP-02,2026-10-13,3,39.84,XOF,CUS-0003,PRD-05,Chantal Kpodar,Togo,Casque audio filaire,Électronique
+TXN-2026-000750,SRC-SHOP-02,2026-03-28,1,29.95,XOF,CUS-0011,PRD-06,Karim Bello,Niger,Chargeur USB-C 65 W,Électronique
+TXN-2026-000324,SRC-WEB-03,2026-06-21,6,56.70,USD,CUS-0022,PRD-11,Victoire Hounkpatin,Bénin,Enceinte Bluetooth,Électronique
+TXN-2026-000538,SRC-SHOP-02,2026-10-09,15,9.65,GBP,CUS-0001,PRD-08,Awa Diallo,Sénégal,Mug céramique 350 ml,Maison
+TXN-2026-000332,SRC-WEB-03,2026-09-07,24,28.75,XOF,CUS-0021,PRD-06,Ulysse Marchand,France,Chargeur USB-C 65 W,Électronique
+TXN-2026-000231,SRC-POS-01,2026-09-24,3,8.47,EUR,CUS-0014,PRD-12,Nadège Zinsou,Bénin,Set de 3 torchons,Maison
+TXN-2026-000798,SRC-POS-01,25/05/2026,17,19.41,XOF,CUS-0038,PRD-02,Laurent Mercier,France,T-shirt coton épais,Vêtements
+TXN-2026-000593,SRC-SHOP-02,2026-03-23,9,12.78,USD,CUS-0030,PRD-01,Djamila Ouedraogo,Niger,Sac en coton bio,Accessoires
+TXN-2026-000532,SRC-SHOP-02,2026-07-09,13,15.23,GBP,CUS-0026,PRD-07,Zoé Perrin,France,Tote bag lin,Accessoires
+TXN-2026-000222,SRC-SHOP-02,2026-11-24,16,6.51,USD,CUS-0040,PRD-04,Nicolas Fabre,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000341,SRC-POS-01,2026-07-20,19,6.74,USD,CUS-0037,PRD-04,Kadidja Soumana,Niger,Carnet A5 recyclé,Papeterie
+TXN-2026-000599,SRC-SHOP-02,2026-11-04,13,8.57,XOF,CUS-0036,PRD-12,Jules Bocquet,France,Set de 3 torchons,Maison
+TXN-2026-000245,SRC-WEB-03,2026-03-02,6,10.71,GBP,CUS-0026,PRD-10,Zoé Perrin,France,Agenda semaine 2027,Papeterie
+TXN-2026-000866,SRC-SHOP-02,2026-10-26,22,25.09,xof,CUS-0013,PRD-03,Moussa Konaté,Mali,Bouteille inox 750 ml,Maison
+TXN-2026-000134,SRC-POS-01,2026-01-28,15,40.16,XOF,CUS-0012,PRD-05,Léa Bertrand,France,Casque audio filaire,Électronique
+TXN-2026-000800,SRC-POS-01,06/07/2026,23,41.37,XOF,CUS-0027,PRD-05,Amadou Bâ,Sénégal,Casque audio filaire,Électronique
+TXN-2026-000330,SRC-POS-01,2026-04-20,7,8.41,USD,CUS-0011,PRD-12,Karim Bello,Niger,Set de 3 torchons,Maison
+TXN-2026-000202,SRC-WEB-03,2026-04-16,4,8.10,EUR,CUS-0009,PRD-12,Ibrahim Souley,Niger,Set de 3 torchons,Maison
+TXN-2026-000843,SRC-SHOP-02,22/09/2026,4,43.62,USD,CUS-0037,PRD-09,Kadidja Soumana,Niger,Sweat col rond,Vêtements
+TXN-2026-000401,SRC-POS-01,2026-01-03,23,15.14,USD,CUS-0019,PRD-07,Samuel Obama,Côte d'Ivoire,Tote bag lin,Accessoires
+TXN-2026-000253,SRC-POS-01,2026-09-25,10,12.37,USD,CUS-0010,PRD-01,Joséphine Adjovi,Bénin,Sac en coton bio,Accessoires
+TXN-2026-000842,SRC-SHOP-02,07/11/2026,8,41.74,EUR,CUS-0007,PRD-09,Gaston Amoussou,Bénin,Sweat col rond,Vêtements
+TXN-2026-000585,SRC-POS-01,2026-11-03,5,10.23,EUR,CUS-0023,PRD-08,Wilfried Gnonlonfoun,Bénin,Mug céramique 350 ml,Maison
+TXN-2026-000225,SRC-POS-01,2026-10-23,22,8.44,EUR,CUS-0040,PRD-12,Nicolas Fabre,France,Set de 3 torchons,Maison
+TXN-2026-000103,SRC-SHOP-02,2026-07-07,3,10.67,USD,CUS-0014,PRD-08,Nadège Zinsou,Bénin,Mug céramique 350 ml,Maison
+TXN-2026-000286,SRC-SHOP-02,2026-01-13,21,18.60,USD,CUS-0039,PRD-02,Mariam Diarra,Mali,T-shirt coton épais,Vêtements
+TXN-2026-000822,SRC-POS-01,23/11/2026,1,10.82,GBP,CUS-0001,PRD-10,Awa Diallo,Sénégal,Agenda semaine 2027,Papeterie
+TXN-2026-000105,SRC-WEB-03,2026-03-23,9,13.36,USD,CUS-0020,PRD-01,Tania Sossou,Bénin,Sac en coton bio,Accessoires
+TXN-2026-000757,SRC-WEB-03,2026-06-20,3,6.66,GBP,CUS-0024,PRD-04,Ximena Ramos,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000065,SRC-POS-01,2026-01-10,24,8.60,USD,CUS-0032,PRD-12,Fatima Alassane,Niger,Set de 3 torchons,Maison
+TXN-2026-000949,SRC-POS-01,2026-04-07,9,10.98,DOLLAR,CUS-0003,PRD-10,Chantal Kpodar,Togo,Agenda semaine 2027,Papeterie
+TXN-2026-000612,SRC-WEB-03,2026-07-26,16,15.37,GBP,CUS-0003,PRD-07,Chantal Kpodar,Togo,Tote bag lin,Accessoires
+TXN-2026-000811,SRC-POS-01,16/06/2026,7,19.30,GBP,CUS-0011,PRD-02,Karim Bello,Niger,T-shirt coton épais,Vêtements
+TXN-2026-000313,SRC-WEB-03,2026-09-02,2,11.64,USD,CUS-0028,PRD-10,Bérénice Tchibozu,Togo,Agenda semaine 2027,Papeterie
+TXN-2026-000234,SRC-WEB-03,2026-09-27,13,11.88,GBP,CUS-0012,PRD-10,Léa Bertrand,France,Agenda semaine 2027,Papeterie
+TXN-2026-000323,SRC-POS-01,2026-03-23,18,12.49,EUR,CUS-0027,PRD-01,Amadou Bâ,Sénégal,Sac en coton bio,Accessoires
+TXN-2026-000170,SRC-POS-01,2026-06-24,20,10.81,XOF,CUS-0004,PRD-10,David Houngbédji,Bénin,Agenda semaine 2027,Papeterie
+TXN-2026-000745,SRC-WEB-03,2026-10-23,2,57.11,USD,CUS-0020,PRD-11,Tania Sossou,Bénin,Enceinte Bluetooth,Électronique
+TXN-2026-000492,SRC-WEB-03,2026-04-09,8,18.48,EUR,CUS-0026,PRD-02,Zoé Perrin,France,T-shirt coton épais,Vêtements
+TXN-2026-000708,SRC-SHOP-02,2026-01-19,18,31.52,EUR,CUS-0015,PRD-06,Olivier Dupont,France,Chargeur USB-C 65 W,Électronique
+TXN-2026-000801,SRC-POS-01,27/09/2026,4,53.65,GBP,CUS-0002,PRD-11,Bruno Lefèvre,France,Enceinte Bluetooth,Électronique
+TXN-2026-000561,SRC-SHOP-02,2026-03-26,9,39.05,EUR,CUS-0031,PRD-05,Émile Rousseau,France,Casque audio filaire,Électronique
+TXN-2026-000487,SRC-WEB-03,2026-10-04,8,12.71,GBP,CUS-0039,PRD-01,Mariam Diarra,Mali,Sac en coton bio,Accessoires
+TXN-2026-000721,SRC-WEB-03,2026-02-10,15,25.14,GBP,CUS-0022,PRD-03,Victoire Hounkpatin,Bénin,Bouteille inox 750 ml,Maison
+TXN-2026-000651,SRC-POS-01,2026-09-19,1,8.40,GBP,CUS-0038,PRD-12,Laurent Mercier,France,Set de 3 torchons,Maison
+TXN-2026-000557,SRC-SHOP-02,2026-10-19,21,10.49,USD,CUS-0025,PRD-08,Yacouba Cissé,Mali,Mug céramique 350 ml,Maison
+TXN-2026-000464,SRC-POS-01,2026-10-26,11,13.43,GBP,CUS-0010,PRD-01,Joséphine Adjovi,Bénin,Sac en coton bio,Accessoires
+TXN-2026-000602,SRC-POS-01,2026-04-09,2,9.99,GBP,CUS-0009,PRD-08,Ibrahim Souley,Niger,Mug céramique 350 ml,Maison
+TXN-2026-000376,SRC-POS-01,2026-05-02,19,29.06,XOF,CUS-0020,PRD-06,Tania Sossou,Bénin,Chargeur USB-C 65 W,Électronique
+TXN-2026-000943,SRC-POS-01,2026-08-07,6,11.75,€,CUS-0013,PRD-10,Moussa Konaté,Mali,Agenda semaine 2027,Papeterie
+TXN-2026-000060,SRC-POS-01,2026-10-19,1,10.92,GBP,CUS-0003,PRD-10,Chantal Kpodar,Togo,Agenda semaine 2027,Papeterie
+TXN-2026-000072,SRC-WEB-03,2026-01-14,5,16.32,GBP,CUS-0026,PRD-07,Zoé Perrin,France,Tote bag lin,Accessoires
+TXN-2026-000553,SRC-SHOP-02,2026-07-22,15,6.43,XOF,CUS-0003,PRD-04,Chantal Kpodar,Togo,Carnet A5 recyclé,Papeterie
+TXN-2026-000136,SRC-WEB-03,2026-09-16,7,39.94,XOF,CUS-0001,PRD-09,Awa Diallo,Sénégal,Sweat col rond,Vêtements
+TXN-2026-000305,SRC-SHOP-02,2026-07-17,4,15.54,XOF,CUS-0025,PRD-07,Yacouba Cissé,Mali,Tote bag lin,Accessoires
+TXN-2026-000403,SRC-SHOP-02,2026-09-03,22,15.60,GBP,CUS-0011,PRD-07,Karim Bello,Niger,Tote bag lin,Accessoires
+TXN-2026-000758,SRC-POS-01,2026-08-04,22,31.76,GBP,CUS-0038,PRD-06,Laurent Mercier,France,Chargeur USB-C 65 W,Électronique
+TXN-2026-000179,SRC-POS-01,2026-02-01,3,16.26,XOF,CUS-0015,PRD-07,Olivier Dupont,France,Tote bag lin,Accessoires
+TXN-2026-000785,SRC-WEB-03,20/08/2026,12,24.02,EUR,CUS-0003,PRD-03,Chantal Kpodar,Togo,Bouteille inox 750 ml,Maison
+TXN-2026-000904,SRC-WEB-03,,23,15.45,USD,CUS-0016,PRD-07,Pauline Kouassi,Côte d'Ivoire,Tote bag lin,Accessoires
+TXN-2026-000448,SRC-SHOP-02,2026-09-19,3,10.66,GBP,CUS-0020,PRD-08,Tania Sossou,Bénin,Mug céramique 350 ml,Maison
+TXN-2026-000079,SRC-SHOP-02,2026-01-19,20,42.14,GBP,CUS-0010,PRD-05,Joséphine Adjovi,Bénin,Casque audio filaire,Électronique
+TXN-2026-000481,SRC-POS-01,2026-07-07,14,56.95,EUR,CUS-0014,PRD-11,Nadège Zinsou,Bénin,Enceinte Bluetooth,Électronique
+TXN-2026-000519,SRC-POS-01,2026-01-26,18,17.15,GBP,CUS-0032,PRD-02,Fatima Alassane,Niger,T-shirt coton épais,Vêtements
+TXN-2026-000630,SRC-POS-01,2026-11-15,8,42.93,EUR,CUS-0030,PRD-05,Djamila Ouedraogo,Niger,Casque audio filaire,Électronique
+TXN-2026-000966,SRC-SHOP-02,2026-03-11,12,10.06,GBP,CUS-9165,PRD-08,Client non référencé,Togo,Mug céramique 350 ml,Maison
+TXN-2026-000258,SRC-POS-01,2026-10-22,1,28.12,EUR,CUS-0015,PRD-06,Olivier Dupont,France,Chargeur USB-C 65 W,Électronique
+TXN-2026-000398,SRC-SHOP-02,2026-02-05,11,31.63,EUR,CUS-0029,PRD-06,Cédric Villeneuve,France,Chargeur USB-C 65 W,Électronique
+TXN-2026-000723,SRC-WEB-03,2026-02-12,6,31.17,GBP,CUS-0014,PRD-06,Nadège Zinsou,Bénin,Chargeur USB-C 65 W,Électronique
+TXN-2026-000641,SRC-SHOP-02,2026-03-17,20,6.73,USD,CUS-0015,PRD-04,Olivier Dupont,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000686,SRC-WEB-03,2026-10-08,15,13.33,XOF,CUS-0025,PRD-01,Yacouba Cissé,Mali,Sac en coton bio,Accessoires
+TXN-2026-000738,SRC-WEB-03,2026-04-14,14,9.85,XOF,CUS-0039,PRD-08,Mariam Diarra,Mali,Mug céramique 350 ml,Maison
+TXN-2026-000696,SRC-SHOP-02,2026-06-21,16,28.67,GBP,CUS-0017,PRD-06,Quentin Girard,France,Chargeur USB-C 65 W,Électronique
+TXN-2026-000676,SRC-POS-01,2026-09-28,10,42.50,USD,CUS-0019,PRD-05,Samuel Obama,Côte d'Ivoire,Casque audio filaire,Électronique
+TXN-2026-000737,SRC-WEB-03,2026-08-06,22,29.05,EUR,CUS-0027,PRD-06,Amadou Bâ,Sénégal,Chargeur USB-C 65 W,Électronique
+TXN-2026-000962,SRC-SHOP-02,2026-08-21,8,10.45,USD,CUS-9193,PRD-08,Client non référencé,France,Mug céramique 350 ml,Maison
+TXN-2026-000731,SRC-WEB-03,2026-01-07,12,15.76,USD,CUS-0016,PRD-07,Pauline Kouassi,Côte d'Ivoire,Tote bag lin,Accessoires
+TXN-2026-000501,SRC-SHOP-02,2026-01-17,3,44.71,XOF,CUS-0012,PRD-09,Léa Bertrand,France,Sweat col rond,Vêtements
+TXN-2026-000310,SRC-WEB-03,2026-07-18,19,55.63,XOF,CUS-0023,PRD-11,Wilfried Gnonlonfoun,Bénin,Enceinte Bluetooth,Électronique
+TXN-2026-000900,SRC-POS-01,,24,11.09,USD,CUS-0005,PRD-10,Estelle Nkodo,France,Agenda semaine 2027,Papeterie
+TXN-2026-000674,SRC-POS-01,2026-07-24,17,26.05,EUR,CUS-0008,PRD-03,Hélène Moreau,France,Bouteille inox 750 ml,Maison
+TXN-2026-000670,SRC-SHOP-02,2026-06-26,17,6.25,XOF,CUS-0009,PRD-04,Ibrahim Souley,Niger,Carnet A5 recyclé,Papeterie
+TXN-2026-000773,SRC-SHOP-02,2026-03-06,4,16.41,USD,CUS-0018,PRD-07,Rachelle Agbodjan,Togo,Tote bag lin,Accessoires
+TXN-2026-000428,SRC-WEB-03,2026-06-19,12,11.91,GBP,CUS-0010,PRD-01,Joséphine Adjovi,Bénin,Sac en coton bio,Accessoires
+TXN-2026-000185,SRC-SHOP-02,2026-04-20,22,43.65,GBP,CUS-0016,PRD-09,Pauline Kouassi,Côte d'Ivoire,Sweat col rond,Vêtements
+TXN-2026-000523,SRC-SHOP-02,2026-06-12,10,41.74,EUR,CUS-0008,PRD-05,Hélène Moreau,France,Casque audio filaire,Électronique
+TXN-2026-000547,SRC-SHOP-02,2026-01-05,17,19.01,GBP,CUS-0013,PRD-02,Moussa Konaté,Mali,T-shirt coton épais,Vêtements
+TXN-2026-000938,SRC-POS-01,2026-11-02,19,-23.01,XOF,CUS-0040,PRD-09,Nicolas Fabre,France,Sweat col rond,Vêtements
+TXN-2026-000440,SRC-POS-01,2026-11-27,18,9.51,EUR,CUS-0002,PRD-08,Bruno Lefèvre,France,Mug céramique 350 ml,Maison
+TXN-2026-000206,SRC-SHOP-02,2026-10-24,17,8.42,GBP,CUS-0033,PRD-12,Gisèle Ahouandjinou,Bénin,Set de 3 torchons,Maison
+TXN-2026-000268,SRC-POS-01,2026-04-04,19,23.95,USD,CUS-0004,PRD-03,David Houngbédji,Bénin,Bouteille inox 750 ml,Maison
+TXN-2026-000628,SRC-SHOP-02,2026-09-11,4,9.51,GBP,CUS-0035,PRD-08,Inès Kouadio,Côte d'Ivoire,Mug céramique 350 ml,Maison
+TXN-2026-000357,SRC-SHOP-02,2026-03-05,11,43.79,EUR,CUS-0035,PRD-09,Inès Kouadio,Côte d'Ivoire,Sweat col rond,Vêtements
+TXN-2026-000182,SRC-SHOP-02,2026-07-22,19,19.22,XOF,CUS-0035,PRD-02,Inès Kouadio,Côte d'Ivoire,T-shirt coton épais,Vêtements
+TXN-2026-000956,SRC-WEB-03,2026-08-19,8,54.69,USD,CUS-9159,PRD-11,Client non référencé,France,Enceinte Bluetooth,Électronique
+TXN-2026-000950,SRC-WEB-03,2026-09-25,18,43.08,XYZ,CUS-0037,PRD-05,Kadidja Soumana,Niger,Casque audio filaire,Électronique
+TXN-2026-000336,SRC-POS-01,2026-03-19,13,10.60,GBP,CUS-0004,PRD-08,David Houngbédji,Bénin,Mug céramique 350 ml,Maison
+TXN-2026-000566,SRC-POS-01,2026-09-07,13,44.80,XOF,CUS-0039,PRD-09,Mariam Diarra,Mali,Sweat col rond,Vêtements
+TXN-2026-000726,SRC-POS-01,2026-05-28,23,6.96,GBP,CUS-0026,PRD-04,Zoé Perrin,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000469,SRC-POS-01,2026-11-06,6,55.15,XOF,CUS-0018,PRD-11,Rachelle Agbodjan,Togo,Enceinte Bluetooth,Électronique
+TXN-2026-000375,SRC-WEB-03,2026-02-12,4,12.08,USD,CUS-0025,PRD-01,Yacouba Cissé,Mali,Sac en coton bio,Accessoires
+TXN-2026-000516,SRC-WEB-03,2026-10-09,6,6.98,EUR,CUS-0040,PRD-04,Nicolas Fabre,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000125,SRC-WEB-03,2026-09-17,18,54.44,GBP,CUS-0027,PRD-11,Amadou Bâ,Sénégal,Enceinte Bluetooth,Électronique
+TXN-2026-000908,SRC-WEB-03,2026-04-31,19,17.48,USD,CUS-0010,PRD-02,Joséphine Adjovi,Bénin,T-shirt coton épais,Vêtements
+TXN-2026-000392,SRC-SHOP-02,2026-09-22,13,13.13,EUR,CUS-0001,PRD-01,Awa Diallo,Sénégal,Sac en coton bio,Accessoires
+TXN-2026-000537,SRC-SHOP-02,2026-06-22,12,31.38,GBP,CUS-0004,PRD-06,David Houngbédji,Bénin,Chargeur USB-C 65 W,Électronique
+TXN-2026-000098,SRC-SHOP-02,2026-11-07,1,10.66,USD,CUS-0037,PRD-08,Kadidja Soumana,Niger,Mug céramique 350 ml,Maison
+TXN-2026-000594,SRC-SHOP-02,2026-10-14,7,18.26,XOF,CUS-0039,PRD-02,Mariam Diarra,Mali,T-shirt coton épais,Vêtements
+TXN-2026-000730,SRC-POS-01,2026-02-20,10,12.00,EUR,CUS-0022,PRD-01,Victoire Hounkpatin,Bénin,Sac en coton bio,Accessoires
+TXN-2026-000886,SRC-WEB-03,2026-10-02,11,51.39,xof,CUS-0032,PRD-11,Fatima Alassane,Niger,Enceinte Bluetooth,Électronique
+TXN-2026-000228,SRC-WEB-03,2026-02-05,18,38.57,EUR,CUS-0019,PRD-05,Samuel Obama,Côte d'Ivoire,Casque audio filaire,Électronique
+TXN-2026-000775,SRC-SHOP-02,2026-09-28,7,38.06,EUR,CUS-0030,PRD-05,Djamila Ouedraogo,Niger,Casque audio filaire,Électronique
+TXN-2026-000751,SRC-WEB-03,2026-01-26,17,18.44,GBP,CUS-0019,PRD-02,Samuel Obama,Côte d'Ivoire,T-shirt coton épais,Vêtements
+TXN-2026-000631,SRC-POS-01,2026-09-23,3,39.89,USD,CUS-0033,PRD-05,Gisèle Ahouandjinou,Bénin,Casque audio filaire,Électronique
+TXN-2026-000944,SRC-POS-01,2026-08-14,2,38.70,CAD,CUS-0018,PRD-05,Rachelle Agbodjan,Togo,Casque audio filaire,Électronique
+TXN-2026-000150,SRC-SHOP-02,2026-04-09,22,40.36,EUR,CUS-0004,PRD-09,David Houngbédji,Bénin,Sweat col rond,Vêtements
+TXN-2026-000691,SRC-POS-01,2026-06-25,14,29.66,USD,CUS-0021,PRD-06,Ulysse Marchand,France,Chargeur USB-C 65 W,Électronique
+TXN-2026-000255,SRC-POS-01,2026-01-13,12,25.74,USD,CUS-0005,PRD-03,Estelle Nkodo,France,Bouteille inox 750 ml,Maison
+TXN-2026-000346,SRC-SHOP-02,2026-04-03,12,16.35,USD,CUS-0014,PRD-07,Nadège Zinsou,Bénin,Tote bag lin,Accessoires
+TXN-2026-000500,SRC-SHOP-02,2026-09-09,4,11.96,XOF,CUS-0021,PRD-10,Ulysse Marchand,France,Agenda semaine 2027,Papeterie
+TXN-2026-000948,SRC-WEB-03,2026-03-21,7,8.46,EURO,CUS-0008,PRD-12,Hélène Moreau,France,Set de 3 torchons,Maison
+TXN-2026-000815,SRC-WEB-03,07/08/2026,12,41.61,EUR,CUS-0029,PRD-05,Cédric Villeneuve,France,Casque audio filaire,Électronique
+TXN-2026-000576,SRC-POS-01,2026-02-16,4,24.55,XOF,CUS-0010,PRD-03,Joséphine Adjovi,Bénin,Bouteille inox 750 ml,Maison
+TXN-2026-000658,SRC-WEB-03,2026-03-10,5,25.76,XOF,CUS-0003,PRD-03,Chantal Kpodar,Togo,Bouteille inox 750 ml,Maison
+TXN-2026-000368,SRC-SHOP-02,2026-11-28,11,56.05,XOF,CUS-0029,PRD-11,Cédric Villeneuve,France,Enceinte Bluetooth,Électronique
+TXN-2026-000660,SRC-POS-01,2026-08-19,6,30.31,XOF,CUS-0009,PRD-06,Ibrahim Souley,Niger,Chargeur USB-C 65 W,Électronique
+TXN-2026-000282,SRC-WEB-03,2026-02-17,3,10.86,USD,CUS-0025,PRD-10,Yacouba Cissé,Mali,Agenda semaine 2027,Papeterie
+TXN-2026-000110,SRC-POS-01,2026-02-10,4,40.41,EUR,CUS-0020,PRD-05,Tania Sossou,Bénin,Casque audio filaire,Électronique
+TXN-2026-000210,SRC-POS-01,2026-05-23,6,29.37,USD,CUS-0011,PRD-06,Karim Bello,Niger,Chargeur USB-C 65 W,Électronique
+TXN-2026-000622,SRC-POS-01,2026-11-08,6,40.30,EUR,CUS-0012,PRD-05,Léa Bertrand,France,Casque audio filaire,Électronique
+TXN-2026-000090,SRC-POS-01,2026-02-03,21,6.83,GBP,CUS-0010,PRD-04,Joséphine Adjovi,Bénin,Carnet A5 recyclé,Papeterie
+TXN-2026-000188,SRC-WEB-03,2026-10-26,22,40.37,GBP,CUS-0006,PRD-05,Fatou Traoré,Mali,Casque audio filaire,Électronique
+TXN-2026-000235,SRC-POS-01,2026-11-23,14,19.37,XOF,CUS-0004,PRD-02,David Houngbédji,Bénin,T-shirt coton épais,Vêtements
+TXN-2026-000329,SRC-SHOP-02,2026-11-10,2,8.23,USD,CUS-0014,PRD-12,Nadège Zinsou,Bénin,Set de 3 torchons,Maison
+TXN-2026-000873,SRC-WEB-03,2026-03-09,4,12.29,gbp,CUS-0007,PRD-01,Gaston Amoussou,Bénin,Sac en coton bio,Accessoires
+TXN-2026-000739,SRC-SHOP-02,2026-03-24,16,18.61,GBP,CUS-0035,PRD-02,Inès Kouadio,Côte d'Ivoire,T-shirt coton épais,Vêtements
+TXN-2026-000135,SRC-POS-01,2026-11-16,5,6.78,XOF,CUS-0007,PRD-04,Gaston Amoussou,Bénin,Carnet A5 recyclé,Papeterie
+TXN-2026-000417,SRC-POS-01,2026-10-18,16,31.63,EUR,CUS-0030,PRD-06,Djamila Ouedraogo,Niger,Chargeur USB-C 65 W,Électronique
+TXN-2026-000526,SRC-POS-01,2026-10-24,9,15.05,USD,CUS-0036,PRD-07,Jules Bocquet,France,Tote bag lin,Accessoires
+TXN-2026-000528,SRC-POS-01,2026-08-19,5,16.68,EUR,CUS-0023,PRD-07,Wilfried Gnonlonfoun,Bénin,Tote bag lin,Accessoires
+TXN-2026-000038,SRC-SHOP-02,2026-10-25,4,31.08,GBP,CUS-0035,PRD-06,Inès Kouadio,Côte d'Ivoire,Chargeur USB-C 65 W,Électronique
+TXN-2026-000274,SRC-SHOP-02,2026-04-06,12,30.67,XOF,CUS-0003,PRD-06,Chantal Kpodar,Togo,Chargeur USB-C 65 W,Électronique
+TXN-2026-000841,SRC-WEB-03,12/06/2026,15,10.38,USD,CUS-0002,PRD-08,Bruno Lefèvre,France,Mug céramique 350 ml,Maison
+TXN-2026-000034,SRC-SHOP-02,2026-08-12,1,12.87,EUR,CUS-0005,PRD-01,Estelle Nkodo,France,Sac en coton bio,Accessoires
+TXN-2026-000473,SRC-WEB-03,2026-04-13,21,8.39,GBP,CUS-0014,PRD-12,Nadège Zinsou,Bénin,Set de 3 torchons,Maison
+TXN-2026-000821,SRC-POS-01,22/10/2026,2,11.67,USD,CUS-0032,PRD-10,Fatima Alassane,Niger,Agenda semaine 2027,Papeterie
+TXN-2026-000459,SRC-POS-01,2026-03-04,3,12.98,USD,CUS-0036,PRD-01,Jules Bocquet,France,Sac en coton bio,Accessoires
+TXN-2026-000276,SRC-SHOP-02,2026-08-26,8,12.59,GBP,CUS-0015,PRD-01,Olivier Dupont,France,Sac en coton bio,Accessoires
+TXN-2026-000741,SRC-WEB-03,2026-01-22,17,16.44,EUR,CUS-0036,PRD-07,Jules Bocquet,France,Tote bag lin,Accessoires
+TXN-2026-000297,SRC-POS-01,2026-08-24,14,6.19,GBP,CUS-0040,PRD-04,Nicolas Fabre,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000040,SRC-POS-01,2026-11-27,9,43.21,XOF,CUS-0031,PRD-09,Émile Rousseau,France,Sweat col rond,Vêtements
+TXN-2026-000637,SRC-POS-01,2026-09-10,3,52.91,USD,CUS-0039,PRD-11,Mariam Diarra,Mali,Enceinte Bluetooth,Électronique
+TXN-2026-000476,SRC-SHOP-02,2026-01-16,17,43.01,GBP,CUS-0023,PRD-05,Wilfried Gnonlonfoun,Bénin,Casque audio filaire,Électronique
+TXN-2026-000509,SRC-SHOP-02,2026-05-23,14,38.02,XOF,CUS-0032,PRD-05,Fatima Alassane,Niger,Casque audio filaire,Électronique
+TXN-2026-000450,SRC-POS-01,2026-09-15,2,7.00,GBP,CUS-0003,PRD-04,Chantal Kpodar,Togo,Carnet A5 recyclé,Papeterie
+TXN-2026-000700,SRC-WEB-03,2026-03-04,6,41.86,EUR,CUS-0040,PRD-09,Nicolas Fabre,France,Sweat col rond,Vêtements
+TXN-2026-000595,SRC-POS-01,2026-10-04,8,17.11,XOF,CUS-0037,PRD-02,Kadidja Soumana,Niger,T-shirt coton épais,Vêtements
+TXN-2026-000482,SRC-POS-01,2026-10-14,4,45.18,EUR,CUS-0026,PRD-09,Zoé Perrin,France,Sweat col rond,Vêtements
+TXN-2026-000636,SRC-WEB-03,2026-09-04,21,56.90,GBP,CUS-0028,PRD-11,Bérénice Tchibozu,Togo,Enceinte Bluetooth,Électronique
+TXN-2026-000304,SRC-SHOP-02,2026-03-27,21,11.13,XOF,CUS-0007,PRD-10,Gaston Amoussou,Bénin,Agenda semaine 2027,Papeterie
+TXN-2026-000379,SRC-SHOP-02,2026-08-23,2,15.06,USD,CUS-0009,PRD-07,Ibrahim Souley,Niger,Tote bag lin,Accessoires
+TXN-2026-000436,SRC-POS-01,2026-03-10,8,43.06,EUR,CUS-0033,PRD-09,Gisèle Ahouandjinou,Bénin,Sweat col rond,Vêtements
+TXN-2026-000468,SRC-WEB-03,2026-01-22,9,6.34,GBP,CUS-0010,PRD-04,Joséphine Adjovi,Bénin,Carnet A5 recyclé,Papeterie
+TXN-2026-000326,SRC-WEB-03,2026-03-05,14,6.93,XOF,CUS-0008,PRD-04,Hélène Moreau,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000217,SRC-SHOP-02,2026-11-25,12,13.21,GBP,CUS-0027,PRD-01,Amadou Bâ,Sénégal,Sac en coton bio,Accessoires
+TXN-2026-000104,SRC-POS-01,2026-07-01,14,42.86,USD,CUS-0014,PRD-05,Nadège Zinsou,Bénin,Casque audio filaire,Électronique
+TXN-2026-000761,SRC-POS-01,2026-04-20,9,17.11,XOF,CUS-0018,PRD-02,Rachelle Agbodjan,Togo,T-shirt coton épais,Vêtements
+TXN-2026-000734,SRC-POS-01,2026-10-02,23,25.19,USD,CUS-0028,PRD-03,Bérénice Tchibozu,Togo,Bouteille inox 750 ml,Maison
+TXN-2026-000008,SRC-POS-01,2026-01-02,23,13.38,GBP,CUS-0005,PRD-01,Estelle Nkodo,France,Sac en coton bio,Accessoires
+TXN-2026-000754,SRC-WEB-03,2026-10-17,6,16.28,GBP,CUS-0009,PRD-07,Ibrahim Souley,Niger,Tote bag lin,Accessoires
+TXN-2026-000301,SRC-POS-01,2026-10-13,22,41.12,USD,CUS-0037,PRD-05,Kadidja Soumana,Niger,Casque audio filaire,Électronique
+TXN-2026-000285,SRC-POS-01,2026-05-28,23,28.97,USD,CUS-0027,PRD-06,Amadou Bâ,Sénégal,Chargeur USB-C 65 W,Électronique
+TXN-2026-000279,SRC-SHOP-02,2026-08-09,17,8.65,GBP,CUS-0019,PRD-12,Samuel Obama,Côte d'Ivoire,Set de 3 torchons,Maison
+TXN-2026-000139,SRC-SHOP-02,2026-09-27,24,6.65,GBP,CUS-0035,PRD-04,Inès Kouadio,Côte d'Ivoire,Carnet A5 recyclé,Papeterie
+TXN-2026-000552,SRC-POS-01,2026-05-03,24,12.15,GBP,CUS-0022,PRD-01,Victoire Hounkpatin,Bénin,Sac en coton bio,Accessoires
+TXN-2026-000931,SRC-SHOP-02,2026-10-21,-5,26.38,EUR,CUS-0009,PRD-03,Ibrahim Souley,Niger,Bouteille inox 750 ml,Maison
+TXN-2026-000899,SRC-POS-01,,2,11.56,USD,CUS-0027,PRD-10,Amadou Bâ,Sénégal,Agenda semaine 2027,Papeterie
+TXN-2026-000148,SRC-POS-01,2026-01-09,20,13.45,XOF,CUS-0023,PRD-01,Wilfried Gnonlonfoun,Bénin,Sac en coton bio,Accessoires
+TXN-2026-000432,SRC-WEB-03,2026-10-17,5,51.41,EUR,CUS-0033,PRD-11,Gisèle Ahouandjinou,Bénin,Enceinte Bluetooth,Électronique
+TXN-2026-000485,SRC-WEB-03,2026-08-01,14,9.89,USD,CUS-0014,PRD-08,Nadège Zinsou,Bénin,Mug céramique 350 ml,Maison
+TXN-2026-000803,SRC-SHOP-02,15/08/2026,1,38.83,EUR,CUS-0034,PRD-05,Hervé Legrand,France,Casque audio filaire,Électronique
+TXN-2026-000172,SRC-POS-01,2026-02-19,7,41.08,USD,CUS-0007,PRD-05,Gaston Amoussou,Bénin,Casque audio filaire,Électronique
+TXN-2026-000015,SRC-SHOP-02,2026-06-08,9,54.92,GBP,CUS-0031,PRD-11,Émile Rousseau,France,Enceinte Bluetooth,Électronique
+TXN-2026-000006,SRC-WEB-03,2026-02-19,4,13.07,XOF,CUS-0003,PRD-01,Chantal Kpodar,Togo,Sac en coton bio,Accessoires
+TXN-2026-000756,SRC-POS-01,2026-09-13,23,6.76,GBP,CUS-0013,PRD-04,Moussa Konaté,Mali,Carnet A5 recyclé,Papeterie
+TXN-2026-000328,SRC-POS-01,2026-08-10,13,39.18,EUR,CUS-0003,PRD-05,Chantal Kpodar,Togo,Casque audio filaire,Électronique
+TXN-2026-000606,SRC-POS-01,2026-07-12,6,9.02,EUR,CUS-0010,PRD-12,Joséphine Adjovi,Bénin,Set de 3 torchons,Maison
+TXN-2026-000530,SRC-POS-01,2026-03-10,21,40.44,EUR,CUS-0006,PRD-09,Fatou Traoré,Mali,Sweat col rond,Vêtements
+TXN-2026-000913,SRC-SHOP-02,15/15/2026,19,15.51,XOF,CUS-0033,PRD-07,Gisèle Ahouandjinou,Bénin,Tote bag lin,Accessoires
+TXN-2026-000735,SRC-POS-01,2026-02-12,23,16.42,GBP,CUS-0025,PRD-07,Yacouba Cissé,Mali,Tote bag lin,Accessoires
+TXN-2026-000715,SRC-WEB-03,2026-08-08,2,10.49,XOF,CUS-0009,PRD-08,Ibrahim Souley,Niger,Mug céramique 350 ml,Maison
+TXN-2026-000077,SRC-SHOP-02,2026-04-07,18,55.98,XOF,CUS-0010,PRD-11,Joséphine Adjovi,Bénin,Enceinte Bluetooth,Électronique
+TXN-2026-000062,SRC-SHOP-02,2026-11-19,22,8.13,EUR,CUS-0018,PRD-12,Rachelle Agbodjan,Togo,Set de 3 torchons,Maison
+TXN-2026-000100,SRC-POS-01,2026-02-01,11,42.30,EUR,CUS-0032,PRD-05,Fatima Alassane,Niger,Casque audio filaire,Électronique
+TXN-2026-000600,SRC-WEB-03,2026-10-10,13,18.26,XOF,CUS-0024,PRD-02,Ximena Ramos,France,T-shirt coton épais,Vêtements
+TXN-2026-000066,SRC-WEB-03,2026-09-16,10,58.01,USD,CUS-0008,PRD-11,Hélène Moreau,France,Enceinte Bluetooth,Électronique
+TXN-2026-000933,SRC-POS-01,2026-02-18,-8,9.57,XOF,CUS-0016,PRD-08,Pauline Kouassi,Côte d'Ivoire,Mug céramique 350 ml,Maison
+TXN-2026-000789,SRC-SHOP-02,03/02/2026,18,8.34,XOF,CUS-0029,PRD-12,Cédric Villeneuve,France,Set de 3 torchons,Maison
+TXN-2026-000767,SRC-POS-01,2026-04-25,24,52.40,EUR,CUS-0037,PRD-11,Kadidja Soumana,Niger,Enceinte Bluetooth,Électronique
+TXN-2026-000550,SRC-WEB-03,2026-11-09,13,25.40,USD,CUS-0037,PRD-03,Kadidja Soumana,Niger,Bouteille inox 750 ml,Maison
+TXN-2026-000769,SRC-WEB-03,2026-07-01,12,29.48,USD,CUS-0021,PRD-06,Ulysse Marchand,France,Chargeur USB-C 65 W,Électronique
+TXN-2026-000620,SRC-POS-01,2026-06-13,15,6.23,USD,CUS-0024,PRD-04,Ximena Ramos,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000050,SRC-WEB-03,2026-03-23,11,38.65,USD,CUS-0030,PRD-05,Djamila Ouedraogo,Niger,Casque audio filaire,Électronique
+TXN-2026-000797,SRC-WEB-03,07/04/2026,4,9.82,USD,CUS-0017,PRD-08,Quentin Girard,France,Mug céramique 350 ml,Maison
+TXN-2026-000240,SRC-WEB-03,2026-02-12,15,57.52,USD,CUS-0004,PRD-11,David Houngbédji,Bénin,Enceinte Bluetooth,Électronique
+TXN-2026-000180,SRC-POS-01,2026-02-22,10,11.75,USD,CUS-0029,PRD-10,Cédric Villeneuve,France,Agenda semaine 2027,Papeterie
+TXN-2026-000682,SRC-POS-01,2026-08-22,2,25.47,EUR,CUS-0031,PRD-03,Émile Rousseau,France,Bouteille inox 750 ml,Maison
+TXN-2026-000712,SRC-WEB-03,2026-02-20,3,8.79,XOF,CUS-0037,PRD-12,Kadidja Soumana,Niger,Set de 3 torchons,Maison
+TXN-2026-000953,SRC-SHOP-02,2026-08-27,10,11.51,CAD,CUS-0034,PRD-10,Hervé Legrand,France,Agenda semaine 2027,Papeterie
+TXN-2026-000420,SRC-POS-01,2026-09-04,4,38.95,USD,CUS-0011,PRD-05,Karim Bello,Niger,Casque audio filaire,Électronique
+TXN-2026-000466,SRC-WEB-03,2026-06-14,17,25.13,GBP,CUS-0009,PRD-03,Ibrahim Souley,Niger,Bouteille inox 750 ml,Maison
+TXN-2026-000278,SRC-WEB-03,2026-07-24,24,13.31,EUR,CUS-0033,PRD-01,Gisèle Ahouandjinou,Bénin,Sac en coton bio,Accessoires
+TXN-2026-000722,SRC-POS-01,2026-07-03,5,29.80,XOF,CUS-0008,PRD-06,Hélène Moreau,France,Chargeur USB-C 65 W,Électronique
+TXN-2026-000536,SRC-SHOP-02,2026-10-26,16,11.87,XOF,CUS-0031,PRD-10,Émile Rousseau,France,Agenda semaine 2027,Papeterie
+TXN-2026-000044,SRC-POS-01,2026-07-10,18,40.35,USD,CUS-0011,PRD-09,Karim Bello,Niger,Sweat col rond,Vêtements
+TXN-2026-000393,SRC-SHOP-02,2026-09-16,20,6.52,GBP,CUS-0008,PRD-04,Hélène Moreau,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000543,SRC-WEB-03,2026-05-27,6,26.76,EUR,CUS-0028,PRD-03,Bérénice Tchibozu,Togo,Bouteille inox 750 ml,Maison
+TXN-2026-000221,SRC-POS-01,2026-02-17,7,10.24,GBP,CUS-0021,PRD-08,Ulysse Marchand,France,Mug céramique 350 ml,Maison
+TXN-2026-000141,SRC-SHOP-02,2026-01-09,12,53.55,GBP,CUS-0009,PRD-11,Ibrahim Souley,Niger,Enceinte Bluetooth,Électronique
+TXN-2026-000571,SRC-POS-01,2026-08-13,10,17.17,EUR,CUS-0003,PRD-02,Chantal Kpodar,Togo,T-shirt coton épais,Vêtements
+TXN-2026-000353,SRC-POS-01,2026-03-12,24,6.36,GBP,CUS-0033,PRD-04,Gisèle Ahouandjinou,Bénin,Carnet A5 recyclé,Papeterie
+TXN-2026-000013,SRC-SHOP-02,2026-11-07,17,24.24,USD,CUS-0021,PRD-03,Ulysse Marchand,France,Bouteille inox 750 ml,Maison
+TXN-2026-000257,SRC-SHOP-02,2026-07-02,20,11.31,EUR,CUS-0039,PRD-10,Mariam Diarra,Mali,Agenda semaine 2027,Papeterie
+TXN-2026-000831,SRC-POS-01,03/03/2026,21,6.68,XOF,CUS-0029,PRD-04,Cédric Villeneuve,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000117,SRC-WEB-03,2026-06-28,10,13.09,XOF,CUS-0034,PRD-01,Hervé Legrand,France,Sac en coton bio,Accessoires
+TXN-2026-000317,SRC-POS-01,2026-10-07,16,42.83,XOF,CUS-0005,PRD-05,Estelle Nkodo,France,Casque audio filaire,Électronique
+TXN-2026-000199,SRC-SHOP-02,2026-07-28,20,29.93,XOF,CUS-0015,PRD-06,Olivier Dupont,France,Chargeur USB-C 65 W,Électronique
+TXN-2026-000128,SRC-SHOP-02,2026-09-12,5,6.40,USD,CUS-0040,PRD-04,Nicolas Fabre,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000960,SRC-SHOP-02,2026-09-24,11,6.34,GBP,CUS-9129,PRD-04,Client non référencé,Niger,Carnet A5 recyclé,Papeterie
+TXN-2026-000316,SRC-SHOP-02,2026-09-14,12,18.01,USD,CUS-0039,PRD-02,Mariam Diarra,Mali,T-shirt coton épais,Vêtements
+TXN-2026-000763,SRC-WEB-03,2026-11-19,21,41.80,XOF,CUS-0001,PRD-09,Awa Diallo,Sénégal,Sweat col rond,Vêtements
+TXN-2026-000477,SRC-SHOP-02,2026-06-18,23,41.80,USD,CUS-0021,PRD-09,Ulysse Marchand,France,Sweat col rond,Vêtements
+TXN-2026-000483,SRC-POS-01,2026-08-26,21,10.95,XOF,CUS-0006,PRD-10,Fatou Traoré,Mali,Agenda semaine 2027,Papeterie
+TXN-2026-000474,SRC-WEB-03,2026-02-13,11,10.27,XOF,CUS-0015,PRD-08,Olivier Dupont,France,Mug céramique 350 ml,Maison
+TXN-2026-000740,SRC-WEB-03,2026-05-13,7,51.73,EUR,CUS-0012,PRD-11,Léa Bertrand,France,Enceinte Bluetooth,Électronique
+TXN-2026-000663,SRC-SHOP-02,2026-02-04,18,24.16,EUR,CUS-0008,PRD-03,Hélène Moreau,France,Bouteille inox 750 ml,Maison
+TXN-2026-000277,SRC-WEB-03,2026-09-20,8,58.20,EUR,CUS-0012,PRD-11,Léa Bertrand,France,Enceinte Bluetooth,Électronique
+TXN-2026-000520,SRC-SHOP-02,2026-11-08,9,13.22,EUR,CUS-0032,PRD-01,Fatima Alassane,Niger,Sac en coton bio,Accessoires
+TXN-2026-000331,SRC-POS-01,2026-07-27,19,55.93,EUR,CUS-0025,PRD-11,Yacouba Cissé,Mali,Enceinte Bluetooth,Électronique
+TXN-2026-000412,SRC-SHOP-02,2026-10-16,3,26.29,EUR,CUS-0015,PRD-03,Olivier Dupont,France,Bouteille inox 750 ml,Maison
+TXN-2026-000881,SRC-POS-01,2026-04-18,7,11.41,xof,CUS-0008,PRD-10,Hélène Moreau,France,Agenda semaine 2027,Papeterie
+TXN-2026-000444,SRC-WEB-03,2026-06-23,23,11.85,USD,CUS-0001,PRD-10,Awa Diallo,Sénégal,Agenda semaine 2027,Papeterie
+TXN-2026-000583,SRC-WEB-03,2026-04-21,16,10.87,EUR,CUS-0008,PRD-10,Hélène Moreau,France,Agenda semaine 2027,Papeterie
+TXN-2026-000659,SRC-POS-01,2026-08-26,20,11.14,EUR,CUS-0021,PRD-10,Ulysse Marchand,France,Agenda semaine 2027,Papeterie
+TXN-2026-000022,SRC-POS-01,2026-03-12,16,12.20,EUR,CUS-0009,PRD-01,Ibrahim Souley,Niger,Sac en coton bio,Accessoires
+TXN-2026-000385,SRC-POS-01,2026-04-25,24,51.60,EUR,CUS-0017,PRD-11,Quentin Girard,France,Enceinte Bluetooth,Électronique
+TXN-2026-000510,SRC-SHOP-02,2026-04-03,11,24.29,EUR,CUS-0029,PRD-03,Cédric Villeneuve,France,Bouteille inox 750 ml,Maison
+TXN-2026-000195,SRC-POS-01,2026-07-16,24,6.80,XOF,CUS-0038,PRD-04,Laurent Mercier,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000546,SRC-POS-01,2026-11-27,15,11.69,USD,CUS-0001,PRD-10,Awa Diallo,Sénégal,Agenda semaine 2027,Papeterie
+TXN-2026-000534,SRC-SHOP-02,2026-03-27,16,41.12,EUR,CUS-0034,PRD-09,Hervé Legrand,France,Sweat col rond,Vêtements
+TXN-2026-000259,SRC-WEB-03,2026-07-13,8,6.98,GBP,CUS-0030,PRD-04,Djamila Ouedraogo,Niger,Carnet A5 recyclé,Papeterie
+TXN-2026-000004,SRC-POS-01,2026-11-25,21,9.04,GBP,CUS-0008,PRD-12,Hélène Moreau,France,Set de 3 torchons,Maison
+TXN-2026-000456,SRC-WEB-03,2026-01-16,3,8.28,XOF,CUS-0014,PRD-12,Nadège Zinsou,Bénin,Set de 3 torchons,Maison
+TXN-2026-000237,SRC-SHOP-02,2026-05-15,22,28.47,EUR,CUS-0022,PRD-06,Victoire Hounkpatin,Bénin,Chargeur USB-C 65 W,Électronique
+TXN-2026-000467,SRC-WEB-03,2026-05-15,11,6.98,USD,CUS-0025,PRD-04,Yacouba Cissé,Mali,Carnet A5 recyclé,Papeterie
+TXN-2026-000391,SRC-WEB-03,2026-01-05,4,56.37,GBP,CUS-0021,PRD-11,Ulysse Marchand,France,Enceinte Bluetooth,Électronique
+TXN-2026-000203,SRC-WEB-03,2026-06-24,18,15.83,GBP,CUS-0004,PRD-07,David Houngbédji,Bénin,Tote bag lin,Accessoires
+TXN-2026-000300,SRC-WEB-03,2026-01-21,5,12.97,XOF,CUS-0026,PRD-01,Zoé Perrin,France,Sac en coton bio,Accessoires
+TXN-2026-000845,SRC-WEB-03,01/10/2026,3,53.02,XOF,CUS-0029,PRD-11,Cédric Villeneuve,France,Enceinte Bluetooth,Électronique
+TXN-2026-000005,SRC-POS-01,2026-02-21,1,8.60,EUR,CUS-0018,PRD-12,Rachelle Agbodjan,Togo,Set de 3 torchons,Maison
+TXN-2026-000648,SRC-WEB-03,2026-07-18,4,58.18,EUR,CUS-0035,PRD-11,Inès Kouadio,Côte d'Ivoire,Enceinte Bluetooth,Électronique
+TXN-2026-000702,SRC-WEB-03,2026-10-20,6,6.63,EUR,CUS-0001,PRD-04,Awa Diallo,Sénégal,Carnet A5 recyclé,Papeterie
+TXN-2026-000554,SRC-WEB-03,2026-03-02,4,17.50,USD,CUS-0032,PRD-02,Fatima Alassane,Niger,T-shirt coton épais,Vêtements
+TXN-2026-000814,SRC-SHOP-02,04/01/2026,5,38.36,EUR,CUS-0030,PRD-05,Djamila Ouedraogo,Niger,Casque audio filaire,Électronique
+TXN-2026-000832,SRC-POS-01,01/03/2026,7,40.76,XOF,CUS-0022,PRD-09,Victoire Hounkpatin,Bénin,Sweat col rond,Vêtements
+TXN-2026-000121,SRC-WEB-03,2026-07-12,10,8.21,XOF,CUS-0009,PRD-12,Ibrahim Souley,Niger,Set de 3 torchons,Maison
+TXN-2026-000171,SRC-POS-01,2026-02-27,3,6.52,USD,CUS-0006,PRD-04,Fatou Traoré,Mali,Carnet A5 recyclé,Papeterie
+TXN-2026-000490,SRC-WEB-03,2026-10-27,23,55.35,EUR,CUS-0003,PRD-11,Chantal Kpodar,Togo,Enceinte Bluetooth,Électronique
+TXN-2026-000381,SRC-POS-01,2026-07-21,11,8.45,USD,CUS-0012,PRD-12,Léa Bertrand,France,Set de 3 torchons,Maison
+TXN-2026-000609,SRC-WEB-03,2026-01-26,3,8.41,USD,CUS-0004,PRD-12,David Houngbédji,Bénin,Set de 3 torchons,Maison
+TXN-2026-000113,SRC-SHOP-02,2026-04-19,6,38.19,USD,CUS-0020,PRD-05,Tania Sossou,Bénin,Casque audio filaire,Électronique
+TXN-2026-000426,SRC-POS-01,2026-08-09,11,31.77,USD,CUS-0027,PRD-06,Amadou Bâ,Sénégal,Chargeur USB-C 65 W,Électronique
+TXN-2026-000601,SRC-POS-01,2026-02-01,6,24.91,GBP,CUS-0002,PRD-03,Bruno Lefèvre,France,Bouteille inox 750 ml,Maison
+TXN-2026-000775,SRC-SHOP-02,2026-09-28,7,38.06,EUR,CUS-0030,PRD-05,Djamila Ouedraogo,Niger,Casque audio filaire,Électronique
+TXN-2026-000193,SRC-WEB-03,2026-01-03,22,6.53,XOF,CUS-0030,PRD-04,Djamila Ouedraogo,Niger,Carnet A5 recyclé,Papeterie
+TXN-2026-000211,SRC-POS-01,2026-11-10,11,31.16,USD,CUS-0003,PRD-06,Chantal Kpodar,Togo,Chargeur USB-C 65 W,Électronique
+TXN-2026-000885,SRC-WEB-03,2026-06-19,23,6.98,usd,CUS-0004,PRD-04,David Houngbédji,Bénin,Carnet A5 recyclé,Papeterie
+TXN-2026-000126,SRC-SHOP-02,2026-06-25,4,6.29,XOF,CUS-0026,PRD-04,Zoé Perrin,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000810,SRC-WEB-03,06/11/2026,18,9.46,USD,CUS-0014,PRD-08,Nadège Zinsou,Bénin,Mug céramique 350 ml,Maison
+TXN-2026-000475,SRC-WEB-03,2026-01-19,11,10.23,EUR,CUS-0002,PRD-08,Bruno Lefèvre,France,Mug céramique 350 ml,Maison
+TXN-2026-000116,SRC-SHOP-02,2026-02-20,16,30.41,EUR,CUS-0009,PRD-06,Ibrahim Souley,Niger,Chargeur USB-C 65 W,Électronique
+TXN-2026-000083,SRC-POS-01,2026-09-20,2,39.46,GBP,CUS-0007,PRD-05,Gaston Amoussou,Bénin,Casque audio filaire,Électronique
+TXN-2026-000771,SRC-SHOP-02,2026-06-08,13,55.68,XOF,CUS-0039,PRD-11,Mariam Diarra,Mali,Enceinte Bluetooth,Électronique
+TXN-2026-000252,SRC-WEB-03,2026-02-14,3,52.70,XOF,CUS-0008,PRD-11,Hélène Moreau,France,Enceinte Bluetooth,Électronique
+TXN-2026-000352,SRC-SHOP-02,2026-10-10,14,41.90,XOF,CUS-0014,PRD-09,Nadège Zinsou,Bénin,Sweat col rond,Vêtements
+TXN-2026-000555,SRC-SHOP-02,2026-02-17,16,25.48,USD,CUS-0026,PRD-03,Zoé Perrin,France,Bouteille inox 750 ml,Maison
+TXN-2026-000431,SRC-SHOP-02,2026-07-01,4,23.74,GBP,CUS-0005,PRD-03,Estelle Nkodo,France,Bouteille inox 750 ml,Maison
+TXN-2026-000416,SRC-WEB-03,2026-04-16,23,26.57,USD,CUS-0010,PRD-03,Joséphine Adjovi,Bénin,Bouteille inox 750 ml,Maison
+TXN-2026-000776,SRC-SHOP-02,2026-03-10,14,26.59,XOF,CUS-0031,PRD-03,Émile Rousseau,France,Bouteille inox 750 ml,Maison
+TXN-2026-000327,SRC-WEB-03,2026-03-13,14,16.52,XOF,CUS-0006,PRD-07,Fatou Traoré,Mali,Tote bag lin,Accessoires
+TXN-2026-000954,SRC-WEB-03,2026-09-20,18,30.31,DOLLAR,CUS-0038,PRD-06,Laurent Mercier,France,Chargeur USB-C 65 W,Électronique
+TXN-2026-000068,SRC-SHOP-02,2026-08-24,16,42.29,USD,CUS-0005,PRD-09,Estelle Nkodo,France,Sweat col rond,Vêtements
+TXN-2026-000614,SRC-SHOP-02,2026-04-21,9,6.44,USD,CUS-0022,PRD-04,Victoire Hounkpatin,Bénin,Carnet A5 recyclé,Papeterie
+TXN-2026-000488,SRC-POS-01,2026-10-23,12,39.04,EUR,CUS-0016,PRD-05,Pauline Kouassi,Côte d'Ivoire,Casque audio filaire,Électronique
+TXN-2026-000247,SRC-WEB-03,2026-02-18,10,23.86,EUR,CUS-0012,PRD-03,Léa Bertrand,France,Bouteille inox 750 ml,Maison
+TXN-2026-000632,SRC-POS-01,2026-04-11,22,12.79,GBP,CUS-0035,PRD-01,Inès Kouadio,Côte d'Ivoire,Sac en coton bio,Accessoires
+TXN-2026-000860,SRC-SHOP-02,2026-05-06,11,24.04,eur,CUS-0009,PRD-03,Ibrahim Souley,Niger,Bouteille inox 750 ml,Maison
+TXN-2026-000677,SRC-POS-01,2026-09-27,8,15.73,EUR,CUS-0029,PRD-07,Cédric Villeneuve,France,Tote bag lin,Accessoires
+TXN-2026-000711,SRC-WEB-03,2026-11-01,6,10.87,XOF,CUS-0032,PRD-10,Fatima Alassane,Niger,Agenda semaine 2027,Papeterie
+TXN-2026-000588,SRC-POS-01,2026-09-04,19,26.39,USD,CUS-0024,PRD-03,Ximena Ramos,France,Bouteille inox 750 ml,Maison
+TXN-2026-000273,SRC-POS-01,2026-11-12,2,24.41,EUR,CUS-0021,PRD-03,Ulysse Marchand,France,Bouteille inox 750 ml,Maison
+TXN-2026-000959,SRC-SHOP-02,2026-11-08,24,29.37,GBP,CUS-9150,PRD-06,Client non référencé,France,Chargeur USB-C 65 W,Électronique
+TXN-2026-000859,SRC-SHOP-02,2026-08-22,7,18.20,usd,CUS-0013,PRD-02,Moussa Konaté,Mali,T-shirt coton épais,Vêtements
+TXN-2026-000563,SRC-POS-01,2026-06-04,12,18.22,EUR,CUS-0031,PRD-02,Émile Rousseau,France,T-shirt coton épais,Vêtements
+TXN-2026-000256,SRC-SHOP-02,2026-01-15,8,10.25,GBP,CUS-0034,PRD-08,Hervé Legrand,France,Mug céramique 350 ml,Maison
+TXN-2026-000813,SRC-POS-01,02/09/2026,11,6.38,XOF,CUS-0032,PRD-04,Fatima Alassane,Niger,Carnet A5 recyclé,Papeterie
+TXN-2026-000155,SRC-WEB-03,2026-06-08,18,6.64,XOF,CUS-0037,PRD-04,Kadidja Soumana,Niger,Carnet A5 recyclé,Papeterie
+TXN-2026-000844,SRC-POS-01,01/11/2026,11,39.13,XOF,CUS-0017,PRD-05,Quentin Girard,France,Casque audio filaire,Électronique
+TXN-2026-000241,SRC-POS-01,2026-07-18,5,11.11,EUR,CUS-0021,PRD-10,Ulysse Marchand,France,Agenda semaine 2027,Papeterie
+TXN-2026-000762,SRC-SHOP-02,2026-05-25,3,10.49,GBP,CUS-0014,PRD-08,Nadège Zinsou,Bénin,Mug céramique 350 ml,Maison
+TXN-2026-000059,SRC-SHOP-02,2026-08-27,5,11.90,USD,CUS-0037,PRD-01,Kadidja Soumana,Niger,Sac en coton bio,Accessoires
+TXN-2026-000737,SRC-WEB-03,2026-08-06,22,29.05,EUR,CUS-0027,PRD-06,Amadou Bâ,Sénégal,Chargeur USB-C 65 W,Électronique
+TXN-2026-000697,SRC-WEB-03,2026-08-15,17,10.08,GBP,CUS-0003,PRD-08,Chantal Kpodar,Togo,Mug céramique 350 ml,Maison
+TXN-2026-000912,SRC-WEB-03,2026-13-45,5,11.69,GBP,CUS-0036,PRD-10,Jules Bocquet,France,Agenda semaine 2027,Papeterie
+TXN-2026-000753,SRC-SHOP-02,2026-09-01,3,11.64,USD,CUS-0018,PRD-10,Rachelle Agbodjan,Togo,Agenda semaine 2027,Papeterie
+TXN-2026-000615,SRC-POS-01,2026-06-05,3,57.52,USD,CUS-0035,PRD-11,Inès Kouadio,Côte d'Ivoire,Enceinte Bluetooth,Électronique
+TXN-2026-000298,SRC-POS-01,2026-10-12,17,18.60,GBP,CUS-0031,PRD-02,Émile Rousseau,France,T-shirt coton épais,Vêtements
+TXN-2026-000236,SRC-WEB-03,2026-01-21,12,13.28,EUR,CUS-0030,PRD-01,Djamila Ouedraogo,Niger,Sac en coton bio,Accessoires
+TXN-2026-000177,SRC-POS-01,2026-04-26,4,43.81,XOF,CUS-0001,PRD-09,Awa Diallo,Sénégal,Sweat col rond,Vêtements
+TXN-2026-000102,SRC-POS-01,2026-01-02,24,7.01,GBP,CUS-0038,PRD-04,Laurent Mercier,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000596,SRC-WEB-03,2026-04-04,20,6.44,EUR,CUS-0039,PRD-04,Mariam Diarra,Mali,Carnet A5 recyclé,Papeterie
+TXN-2026-000556,SRC-WEB-03,2026-07-21,6,42.05,GBP,CUS-0018,PRD-09,Rachelle Agbodjan,Togo,Sweat col rond,Vêtements
+TXN-2026-000250,SRC-WEB-03,2026-01-22,16,43.05,EUR,CUS-0020,PRD-05,Tania Sossou,Bénin,Casque audio filaire,Électronique
+TXN-2026-000063,SRC-WEB-03,2026-09-24,9,40.24,GBP,CUS-0027,PRD-05,Amadou Bâ,Sénégal,Casque audio filaire,Électronique
+TXN-2026-000683,SRC-POS-01,2026-09-22,24,19.30,USD,CUS-0012,PRD-02,Léa Bertrand,France,T-shirt coton épais,Vêtements
+TXN-2026-000783,SRC-SHOP-02,02/07/2026,10,30.30,EUR,CUS-0039,PRD-06,Mariam Diarra,Mali,Chargeur USB-C 65 W,Électronique
+TXN-2026-000001,SRC-POS-01,2026-09-07,16,6.61,USD,CUS-0032,PRD-04,Fatima Alassane,Niger,Carnet A5 recyclé,Papeterie
+TXN-2026-000133,SRC-SHOP-02,2026-02-23,18,15.06,USD,CUS-0012,PRD-07,Léa Bertrand,France,Tote bag lin,Accessoires
+TXN-2026-000627,SRC-WEB-03,2026-11-01,2,11.60,GBP,CUS-0040,PRD-10,Nicolas Fabre,France,Agenda semaine 2027,Papeterie
+TXN-2026-000709,SRC-SHOP-02,2026-01-05,14,41.77,USD,CUS-0036,PRD-09,Jules Bocquet,France,Sweat col rond,Vêtements
+TXN-2026-000291,SRC-POS-01,2026-05-20,18,41.99,EUR,CUS-0028,PRD-09,Bérénice Tchibozu,Togo,Sweat col rond,Vêtements
+TXN-2026-000402,SRC-WEB-03,2026-09-02,9,11.81,EUR,CUS-0040,PRD-10,Nicolas Fabre,France,Agenda semaine 2027,Papeterie
+TXN-2026-000662,SRC-SHOP-02,2026-10-09,7,11.00,XOF,CUS-0026,PRD-10,Zoé Perrin,France,Agenda semaine 2027,Papeterie
+TXN-2026-000432,SRC-WEB-03,2026-10-17,5,51.41,EUR,CUS-0033,PRD-11,Gisèle Ahouandjinou,Bénin,Enceinte Bluetooth,Électronique
+TXN-2026-000497,SRC-POS-01,2026-02-23,22,11.80,USD,CUS-0030,PRD-10,Djamila Ouedraogo,Niger,Agenda semaine 2027,Papeterie
+TXN-2026-000415,SRC-SHOP-02,2026-10-27,22,42.73,USD,CUS-0005,PRD-05,Estelle Nkodo,France,Casque audio filaire,Électronique
+TXN-2026-000408,SRC-WEB-03,2026-04-23,21,30.69,GBP,CUS-0006,PRD-06,Fatou Traoré,Mali,Chargeur USB-C 65 W,Électronique
+TXN-2026-000927,SRC-SHOP-02,2026-06-27,-8,51.51,EUR,CUS-0020,PRD-11,Tania Sossou,Bénin,Enceinte Bluetooth,Électronique
+TXN-2026-000963,SRC-POS-01,2026-02-04,20,29.99,XOF,CUS-9165,PRD-06,Client non référencé,France,Chargeur USB-C 65 W,Électronique
+TXN-2026-000380,SRC-SHOP-02,2026-01-03,5,13.36,USD,CUS-0021,PRD-01,Ulysse Marchand,France,Sac en coton bio,Accessoires
+TXN-2026-000454,SRC-SHOP-02,2026-09-18,12,29.97,XOF,CUS-0015,PRD-06,Olivier Dupont,France,Chargeur USB-C 65 W,Électronique
+TXN-2026-000876,SRC-WEB-03,2026-09-22,18,8.25,usd,CUS-0037,PRD-12,Kadidja Soumana,Niger,Set de 3 torchons,Maison
+TXN-2026-000935,SRC-POS-01,2026-08-13,-2,53.17,EUR,CUS-0018,PRD-11,Rachelle Agbodjan,Togo,Enceinte Bluetooth,Électronique
+TXN-2026-000656,SRC-WEB-03,2026-05-16,9,13.43,EUR,CUS-0011,PRD-01,Karim Bello,Niger,Sac en coton bio,Accessoires
+TXN-2026-000513,SRC-POS-01,2026-04-21,12,8.45,GBP,CUS-0025,PRD-12,Yacouba Cissé,Mali,Set de 3 torchons,Maison
+TXN-2026-000251,SRC-POS-01,2026-09-18,3,11.25,GBP,CUS-0009,PRD-10,Ibrahim Souley,Niger,Agenda semaine 2027,Papeterie
+TXN-2026-000395,SRC-POS-01,2026-01-21,17,15.07,USD,CUS-0028,PRD-07,Bérénice Tchibozu,Togo,Tote bag lin,Accessoires
+TXN-2026-000551,SRC-POS-01,2026-10-10,17,11.19,USD,CUS-0002,PRD-10,Bruno Lefèvre,France,Agenda semaine 2027,Papeterie
+TXN-2026-000587,SRC-POS-01,2026-07-26,6,12.40,EUR,CUS-0012,PRD-01,Léa Bertrand,France,Sac en coton bio,Accessoires
+TXN-2026-000871,SRC-SHOP-02,2026-06-02,18,8.17,gbp,CUS-0027,PRD-12,Amadou Bâ,Sénégal,Set de 3 torchons,Maison
+TXN-2026-000124,SRC-SHOP-02,2026-09-28,7,45.01,EUR,CUS-0019,PRD-09,Samuel Obama,Côte d'Ivoire,Sweat col rond,Vêtements
+TXN-2026-000486,SRC-WEB-03,2026-01-26,10,16.31,GBP,CUS-0018,PRD-07,Rachelle Agbodjan,Togo,Tote bag lin,Accessoires
+TXN-2026-000058,SRC-WEB-03,2026-11-27,12,11.71,GBP,CUS-0018,PRD-10,Rachelle Agbodjan,Togo,Agenda semaine 2027,Papeterie
+TXN-2026-000461,SRC-POS-01,2026-08-27,12,24.15,EUR,CUS-0016,PRD-03,Pauline Kouassi,Côte d'Ivoire,Bouteille inox 750 ml,Maison
+TXN-2026-000772,SRC-WEB-03,2026-09-12,24,17.13,GBP,CUS-0007,PRD-02,Gaston Amoussou,Bénin,T-shirt coton épais,Vêtements
+TXN-2026-000254,SRC-WEB-03,2026-09-14,19,6.27,GBP,CUS-0004,PRD-04,David Houngbédji,Bénin,Carnet A5 recyclé,Papeterie
+TXN-2026-000309,SRC-WEB-03,2026-08-10,14,11.72,EUR,CUS-0031,PRD-10,Émile Rousseau,France,Agenda semaine 2027,Papeterie
+TXN-2026-000138,SRC-WEB-03,2026-09-13,17,16.24,GBP,CUS-0006,PRD-07,Fatou Traoré,Mali,Tote bag lin,Accessoires
+TXN-2026-000271,SRC-SHOP-02,2026-07-25,18,41.27,USD,CUS-0024,PRD-05,Ximena Ramos,France,Casque audio filaire,Électronique
+TXN-2026-000424,SRC-WEB-03,2026-04-24,10,6.64,USD,CUS-0036,PRD-04,Jules Bocquet,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000429,SRC-POS-01,2026-09-27,12,6.70,GBP,CUS-0014,PRD-04,Nadège Zinsou,Bénin,Carnet A5 recyclé,Papeterie
+TXN-2026-000377,SRC-WEB-03,2026-10-19,22,12.16,EUR,CUS-0029,PRD-01,Cédric Villeneuve,France,Sac en coton bio,Accessoires
+TXN-2026-000535,SRC-WEB-03,2026-07-03,23,16.61,EUR,CUS-0010,PRD-07,Joséphine Adjovi,Bénin,Tote bag lin,Accessoires
+TXN-2026-000355,SRC-SHOP-02,2026-04-26,11,42.07,USD,CUS-0020,PRD-05,Tania Sossou,Bénin,Casque audio filaire,Électronique
+TXN-2026-000590,SRC-WEB-03,2026-02-10,11,11.70,XOF,CUS-0015,PRD-10,Olivier Dupont,France,Agenda semaine 2027,Papeterie
+TXN-2026-000319,SRC-POS-01,2026-07-21,20,44.42,USD,CUS-0004,PRD-09,David Houngbédji,Bénin,Sweat col rond,Vêtements
+TXN-2026-000320,SRC-SHOP-02,2026-09-05,6,8.53,USD,CUS-0039,PRD-12,Mariam Diarra,Mali,Set de 3 torchons,Maison
+TXN-2026-000688,SRC-POS-01,2026-08-28,10,28.13,USD,CUS-0033,PRD-06,Gisèle Ahouandjinou,Bénin,Chargeur USB-C 65 W,Électronique
+TXN-2026-000400,SRC-WEB-03,2026-11-03,6,15.11,XOF,CUS-0013,PRD-07,Moussa Konaté,Mali,Tote bag lin,Accessoires
+TXN-2026-000836,SRC-WEB-03,21/09/2026,9,51.49,USD,CUS-0036,PRD-11,Jules Bocquet,France,Enceinte Bluetooth,Électronique
+TXN-2026-000747,SRC-POS-01,2026-09-20,14,16.03,XOF,CUS-0012,PRD-07,Léa Bertrand,France,Tote bag lin,Accessoires
+TXN-2026-000189,SRC-POS-01,2026-07-21,9,17.85,XOF,CUS-0033,PRD-02,Gisèle Ahouandjinou,Bénin,T-shirt coton épais,Vêtements
+TXN-2026-000506,SRC-POS-01,2026-05-23,12,12.08,XOF,CUS-0032,PRD-01,Fatima Alassane,Niger,Sac en coton bio,Accessoires
+TXN-2026-000631,SRC-POS-01,2026-09-23,3,39.89,USD,CUS-0033,PRD-05,Gisèle Ahouandjinou,Bénin,Casque audio filaire,Électronique
+TXN-2026-000212,SRC-SHOP-02,2026-04-13,20,17.23,GBP,CUS-0023,PRD-02,Wilfried Gnonlonfoun,Bénin,T-shirt coton épais,Vêtements
+TXN-2026-000457,SRC-WEB-03,2026-01-06,21,10.39,GBP,CUS-0022,PRD-08,Victoire Hounkpatin,Bénin,Mug céramique 350 ml,Maison
+TXN-2026-000558,SRC-WEB-03,2026-01-02,22,8.46,XOF,CUS-0029,PRD-12,Cédric Villeneuve,France,Set de 3 torchons,Maison
+TXN-2026-000153,SRC-WEB-03,2026-06-06,9,17.25,EUR,CUS-0037,PRD-02,Kadidja Soumana,Niger,T-shirt coton épais,Vêtements
+TXN-2026-000934,SRC-SHOP-02,2026-10-18,-1,18.00,EUR,CUS-0029,PRD-02,Cédric Villeneuve,France,T-shirt coton épais,Vêtements
+TXN-2026-000653,SRC-SHOP-02,2026-01-20,20,43.19,EUR,CUS-0016,PRD-09,Pauline Kouassi,Côte d'Ivoire,Sweat col rond,Vêtements
+TXN-2026-000517,SRC-SHOP-02,2026-05-07,23,10.72,USD,CUS-0031,PRD-10,Émile Rousseau,France,Agenda semaine 2027,Papeterie
+TXN-2026-000728,SRC-WEB-03,2026-07-28,18,30.27,USD,CUS-0019,PRD-06,Samuel Obama,Côte d'Ivoire,Chargeur USB-C 65 W,Électronique
+TXN-2026-000796,SRC-SHOP-02,20/05/2026,13,11.26,EUR,CUS-0025,PRD-10,Yacouba Cissé,Mali,Agenda semaine 2027,Papeterie
+TXN-2026-000834,SRC-SHOP-02,18/02/2026,20,25.28,XOF,CUS-0020,PRD-03,Tania Sossou,Bénin,Bouteille inox 750 ml,Maison
+TXN-2026-000792,SRC-WEB-03,10/09/2026,3,6.61,GBP,CUS-0040,PRD-04,Nicolas Fabre,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000781,SRC-POS-01,20/05/2026,14,6.20,XOF,CUS-0022,PRD-04,Victoire Hounkpatin,Bénin,Carnet A5 recyclé,Papeterie
+TXN-2026-000159,SRC-SHOP-02,2026-10-13,11,26.40,XOF,CUS-0001,PRD-03,Awa Diallo,Sénégal,Bouteille inox 750 ml,Maison
+TXN-2026-000835,SRC-WEB-03,12/09/2026,10,11.88,EUR,CUS-0036,PRD-01,Jules Bocquet,France,Sac en coton bio,Accessoires
+TXN-2026-000383,SRC-WEB-03,2026-05-02,24,12.28,USD,CUS-0037,PRD-01,Kadidja Soumana,Niger,Sac en coton bio,Accessoires
+TXN-2026-000111,SRC-POS-01,2026-11-04,2,41.74,GBP,CUS-0012,PRD-05,Léa Bertrand,France,Casque audio filaire,Électronique
+TXN-2026-000322,SRC-POS-01,2026-01-06,22,55.85,GBP,CUS-0015,PRD-11,Olivier Dupont,France,Enceinte Bluetooth,Électronique
+TXN-2026-000096,SRC-SHOP-02,2026-03-28,1,40.95,EUR,CUS-0010,PRD-05,Joséphine Adjovi,Bénin,Casque audio filaire,Électronique
+TXN-2026-000184,SRC-WEB-03,2026-09-08,22,16.63,XOF,CUS-0021,PRD-07,Ulysse Marchand,France,Tote bag lin,Accessoires
+TXN-2026-000308,SRC-POS-01,2026-10-24,14,8.29,GBP,CUS-0010,PRD-12,Joséphine Adjovi,Bénin,Set de 3 torchons,Maison
+TXN-2026-000896,SRC-WEB-03,,6,7.00,GBP,CUS-0002,PRD-04,Bruno Lefèvre,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000690,SRC-WEB-03,2026-06-28,19,42.46,XOF,CUS-0012,PRD-09,Léa Bertrand,France,Sweat col rond,Vêtements
+TXN-2026-000733,SRC-POS-01,2026-08-23,19,10.68,USD,CUS-0004,PRD-10,David Houngbédji,Bénin,Agenda semaine 2027,Papeterie
+TXN-2026-000816,SRC-POS-01,01/02/2026,4,18.63,USD,CUS-0021,PRD-02,Ulysse Marchand,France,T-shirt coton épais,Vêtements
+TXN-2026-000879,SRC-WEB-03,2026-04-24,19,26.45,usd,CUS-0032,PRD-03,Fatima Alassane,Niger,Bouteille inox 750 ml,Maison
+TXN-2026-000748,SRC-WEB-03,2026-11-09,6,45.24,XOF,CUS-0002,PRD-09,Bruno Lefèvre,France,Sweat col rond,Vêtements
+TXN-2026-000388,SRC-POS-01,2026-10-23,16,10.55,XOF,CUS-0036,PRD-08,Jules Bocquet,France,Mug céramique 350 ml,Maison
+TXN-2026-000965,SRC-SHOP-02,2026-09-19,20,54.78,USD,CUS-9101,PRD-11,Client non référencé,Bénin,Enceinte Bluetooth,Électronique
+TXN-2026-000224,SRC-POS-01,2026-07-08,12,54.01,EUR,CUS-0010,PRD-11,Joséphine Adjovi,Bénin,Enceinte Bluetooth,Électronique
+TXN-2026-000288,SRC-POS-01,2026-03-14,12,42.44,USD,CUS-0022,PRD-09,Victoire Hounkpatin,Bénin,Sweat col rond,Vêtements
+TXN-2026-000729,SRC-WEB-03,2026-03-26,4,11.45,USD,CUS-0019,PRD-10,Samuel Obama,Côte d'Ivoire,Agenda semaine 2027,Papeterie
+TXN-2026-000097,SRC-POS-01,2026-08-07,20,15.59,USD,CUS-0040,PRD-07,Nicolas Fabre,France,Tote bag lin,Accessoires
+TXN-2026-000582,SRC-SHOP-02,2026-04-04,4,15.53,USD,CUS-0038,PRD-07,Laurent Mercier,France,Tote bag lin,Accessoires
+TXN-2026-000242,SRC-WEB-03,2026-01-14,6,6.64,EUR,CUS-0038,PRD-04,Laurent Mercier,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000071,SRC-POS-01,2026-04-19,6,13.46,GBP,CUS-0001,PRD-01,Awa Diallo,Sénégal,Sac en coton bio,Accessoires
+TXN-2026-000283,SRC-SHOP-02,2026-09-22,23,9.84,XOF,CUS-0016,PRD-08,Pauline Kouassi,Côte d'Ivoire,Mug céramique 350 ml,Maison
+TXN-2026-000094,SRC-SHOP-02,2026-05-19,24,10.24,GBP,CUS-0014,PRD-08,Nadège Zinsou,Bénin,Mug céramique 350 ml,Maison
+TXN-2026-000074,SRC-WEB-03,2026-09-17,21,16.34,XOF,CUS-0005,PRD-07,Estelle Nkodo,France,Tote bag lin,Accessoires
+TXN-2026-000607,SRC-SHOP-02,2026-02-25,5,11.35,XOF,CUS-0017,PRD-10,Quentin Girard,France,Agenda semaine 2027,Papeterie
+TXN-2026-000394,SRC-POS-01,2026-02-05,2,13.40,XOF,CUS-0020,PRD-01,Tania Sossou,Bénin,Sac en coton bio,Accessoires
+TXN-2026-000779,SRC-WEB-03,2026-07-14,10,8.53,GBP,CUS-0017,PRD-12,Quentin Girard,France,Set de 3 torchons,Maison
+TXN-2026-000123,SRC-SHOP-02,2026-03-26,4,6.83,XOF,CUS-0008,PRD-04,Hélène Moreau,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000132,SRC-WEB-03,2026-04-08,18,6.29,USD,CUS-0016,PRD-04,Pauline Kouassi,Côte d'Ivoire,Carnet A5 recyclé,Papeterie
+TXN-2026-000969,SRC-POS-01,2026-06-27,13,28.55,USD,CUS-9137,PRD-06,Client non référencé,France,Chargeur USB-C 65 W,Électronique
+TXN-2026-000780,SRC-POS-01,2026-01-06,17,15.42,EUR,CUS-0010,PRD-07,Joséphine Adjovi,Bénin,Tote bag lin,Accessoires
+TXN-2026-000127,SRC-WEB-03,2026-11-17,4,24.47,XOF,CUS-0032,PRD-03,Fatima Alassane,Niger,Bouteille inox 750 ml,Maison
+TXN-2026-000687,SRC-WEB-03,2026-02-17,9,28.71,EUR,CUS-0026,PRD-06,Zoé Perrin,France,Chargeur USB-C 65 W,Électronique
+TXN-2026-000527,SRC-POS-01,2026-07-06,6,6.74,XOF,CUS-0009,PRD-04,Ibrahim Souley,Niger,Carnet A5 recyclé,Papeterie
+TXN-2026-000719,SRC-WEB-03,2026-03-22,19,10.01,EUR,CUS-0018,PRD-08,Rachelle Agbodjan,Togo,Mug céramique 350 ml,Maison
+TXN-2026-000307,SRC-SHOP-02,2026-02-24,11,43.71,EUR,CUS-0019,PRD-09,Samuel Obama,Côte d'Ivoire,Sweat col rond,Vêtements
+TXN-2026-000623,SRC-WEB-03,2026-07-01,13,9.99,GBP,CUS-0021,PRD-08,Ulysse Marchand,France,Mug céramique 350 ml,Maison
+TXN-2026-000107,SRC-WEB-03,2026-11-20,17,6.21,GBP,CUS-0034,PRD-04,Hervé Legrand,France,Carnet A5 recyclé,Papeterie
+TXN-2026-000024,SRC-SHOP-02,2026-02-27,6,10.87,XOF,CUS-0032,PRD-10,Fatima Alassane,Niger,Agenda semaine 2027,Papeterie
+TXN-2026-000617,SRC-SHOP-02,2026-08-21,1,19.21,XOF,CUS-0002,PRD-02,Bruno Lefèvre,France,T-shirt coton épais,Vêtements
+TXN-2026-000197,SRC-SHOP-02,2026-01-01,1,54.00,EUR,CUS-0029,PRD-11,Cédric Villeneuve,France,Enceinte Bluetooth,Électronique
+TXN-2026-000655,SRC-POS-01,2026-06-08,23,38.00,GBP,CUS-0002,PRD-05,Bruno Lefèvre,France,Casque audio filaire,Électronique
+TXN-2026-000156,SRC-SHOP-02,2026-11-22,16,9.47,GBP,CUS-0036,PRD-08,Jules Bocquet,France,Mug céramique 350 ml,Maison
+TXN-2026-000529,SRC-WEB-03,2026-01-09,20,9.57,GBP,CUS-0033,PRD-08,Gisèle Ahouandjinou,Bénin,Mug céramique 350 ml,Maison
+TXN-2026-000823,SRC-WEB-03,16/04/2026,21,42.99,XOF,CUS-0008,PRD-05,Hélène Moreau,France,Casque audio filaire,Électronique

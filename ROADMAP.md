@@ -1,0 +1,93 @@
+# ROADMAP — DataFlow ETL
+
+Suivi de la construction, reprise du plan du cahier des charges v2.0 (§12).
+Aucune date imposée : l'ordre des phases prime. Une phase n'est terminée que
+lorsque ses tests, le lint et le typage passent en CI.
+
+Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
+
+---
+
+## Phase 0 — Socle (terminée)
+
+- ✅ Cas métier et dictionnaire de données (`docs/data_dictionary.md`)
+- ✅ Jeu de démonstration `sales_dirty.csv` (1 000 lignes) et fichier propre attendu
+- ✅ Dépôt Git, `.gitignore`, `.env.example`, licence MIT, README
+- ✅ Docker Compose : PostgreSQL 16 (port 5433, volume dédié)
+- ✅ Squelette FastAPI : `app/`, `extractors/`, `transform/`, `quality/`,
+  `loaders/`, `api/`, `models/`, `config/`
+- ✅ Pydantic Settings, endpoint `/health` et `/api/v1/health`
+- ✅ SQLAlchemy 2 + Alembic, migration initiale `0001`
+- ✅ `pyproject.toml` : ruff, mypy (`strict`), pytest
+- ✅ CI GitHub Actions verte (ruff, mypy, pytest, migration Alembic sur PostgreSQL 16)
+- ✅ ADR 0001 — architecture
+- ✅ Tests : santé, configuration, lecture du CSV de démonstration
+
+## Semaine 1 — Schéma, import, zone brute
+
+- ⬜ Schéma PostgreSQL complet (sources, pipelines, runs, raw/staged, rejets,
+  tables métier, index obligatoires) + migrations
+- ⬜ Import CSV/XLSX : extension, taille ≤ 50 Mo, encodage, séparateur, feuille, colonnes attendues (F02)
+- ⬜ Zone brute `raw_records` avec checksum SHA-256 (F04)
+- ⬜ Extraction API REST paginée avec retry borné (F03)
+- ⬜ Helper de test : base PostgreSQL de test et fixtures
+- ⬜ Premiers tests unitaires d'extraction
+
+## Semaine 2 — Transformation et qualité
+
+- ⬜ Transformation typée Pydantic : dates ISO, nombres, devises, nuls, `amount` (F05)
+- ⬜ Catalogue de règles qualité, sévérités, table de rejets motivés (F06)
+- ⬜ Indicateurs complétude / unicité / validité / cohérence
+- ⬜ Tests unitaires par transformation et par règle
+- ⬜ Couverture ≥ 85 % sur transformations et règles
+
+## Semaine 3 — Chargement idempotent et SCD2
+
+- ⬜ Upsert par clé métier, lots de 5 000, transaction par lot (F07)
+- ⬜ Idempotence : même clé + même checksum = aucun rechargement (F10), `force_reprocess`
+- ⬜ Référentiels clients/produits en SCD2
+- ⬜ Tests d'intégration : rollback, upsert, 3 relances = 0 doublon
+
+## Semaine 4 — API, suivi et CLI
+
+- ⬜ Runs : statut, volumes, logs synthétiques, erreurs en CSV (F09)
+- ⬜ Reprise d'un lot en échec, lignée simple (F13)
+- ⬜ CLI `dataflow run`, `dataflow validate`, `dataflow history` (F16)
+- ⬜ Logs JSON avec `correlation_id`
+
+## Semaine 5 — Interface et contrats de données
+
+- ⬜ 5 écrans MVP (vue d'ensemble, sources, pipeline, historique, détail du run)
+- ⬜ Contrats de données versionnés et détection de dérive (F14)
+- ⬜ Rapport qualité exportable avec lignée simple
+
+## Semaine 6 — Durcissement et livraison
+
+- ⬜ Authentification et rôles, en-têtes de sécurité, limitation de débit
+- ⬜ Benchmark 100 000 lignes publié (`docs/performance.md`)
+- ⬜ Sauvegarde `pg_dump` et restauration testée (RPO 24 h, RTO 2 h)
+- ⬜ README recruteur, captures, démo vidéo 2 à 3 min, tag `v1.0`
+
+## V2 — 4 semaines
+
+- ⬜ APScheduler + verrou anti-concurrence
+- ⬜ Export PDF, rôles et rétention automatisée
+- ⬜ Lignée visuelle et vue impact
+- ⬜ Chargement incrémental et alimentation quotidienne de StockMind-AI
+- ⬜ Alertes e-mail/Slack, métriques Prometheus `/metrics`
+
+## V3 — évolution
+
+- ⬜ Détection statistique d'anomalies (z-score, IQR, dérive)
+- ⬜ CDC et connecteurs SaaS
+- ⬜ SDK de connecteurs, Airflow/Prefect, dbt, Great Expectations, OpenLineage
+- ⬜ Catalogue de métadonnées, multi-projets, webhooks
+
+---
+
+## Règles de progression
+
+1. Une phase se termine par : tests verts, `ruff check`, `ruff format --check`, `mypy` verts.
+2. Aucune fonctionnalité d'une semaine suivante n'est commencée avant la fin de la précédente.
+3. Chaque décision structurante produit un ADR court dans `docs/adr/`.
+4. Le jeu de démonstration reste la référence de bout en bout.
