@@ -9,7 +9,15 @@ from pydantic import ValidationError
 from conftest import charger_settings
 
 
-def test_valeurs_par_defaut() -> None:
+def test_valeurs_par_defaut(monkeypatch: pytest.MonkeyPatch) -> None:
+    for variable in (
+        "DATAFLOW_ENVIRONMENT",
+        "DATAFLOW_LOG_LEVEL",
+        "DATAFLOW_MAX_DEMO_ROWS",
+        "DATAFLOW_DATABASE_URL",
+        "DATAFLOW_DEMO_DATA_DIR",
+    ):
+        monkeypatch.delenv(variable, raising=False)
     settings = charger_settings()
     assert settings.app_name == "DataFlow ETL"
     assert settings.environment == "local"
