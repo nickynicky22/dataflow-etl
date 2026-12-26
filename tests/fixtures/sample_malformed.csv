@@ -1,0 +1,4 @@
+transaction_id,source_id,sale_date,quantity,unit_price,currency,customer_key,product_key,customer_name,customer_country,product_name,product_category
+TXN-2026-910001,SRC-POS-01,2026-03-04,2,12.50,EUR,CUS-0001,PRD-01,Awa Diallo,Sénégal,Sac en coton bio,Accessoires
+TXN-2026-910002,SRC-POS-01,2026-03-05,1,9.90
+TXN-2026-910003,SRC-WEB-03,2026-03-06,1,6.50,GBP,CUS-0003,PRD-04,Chantal Kpodar,Togo,Carnet A5 recyclé,Papeterie

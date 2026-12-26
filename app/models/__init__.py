@@ -1,10 +1,29 @@
-"""Modèles SQLAlchemy.
+"""Modèles SQLAlchemy du projet."""
 
-Phase 0 : uniquement les tables techniques nécessaires à la chaîne Alembic.
-Le schéma métier (data_sources, pipelines, runs, sales, customers, products…)
-arrive en semaine 1, voir docs/adr/0001-architecture.md.
-"""
-
+from app.models.metier import (
+    Customer,
+    DataSource,
+    ImportFile,
+    Pipeline,
+    PipelineRun,
+    Product,
+    RawRecord,
+    RejectedRecord,
+    Sale,
+    StagedRecord,
+)
 from app.models.system import AppMetadata
 
-__all__ = ["AppMetadata"]
+__all__ = [
+    "AppMetadata",
+    "Customer",
+    "DataSource",
+    "ImportFile",
+    "Pipeline",
+    "PipelineRun",
+    "Product",
+    "RawRecord",
+    "RejectedRecord",
+    "Sale",
+    "StagedRecord",
+]

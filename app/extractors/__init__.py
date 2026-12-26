@@ -1,5 +1,32 @@
-"""Extracteurs de sources (CSV, XLSX, API REST).
+"""Extracteurs de sources (CSV, XLSX, API REST)."""
 
-Phase 0 : package vide, volontairement sans logique. Les connecteurs arrivent
-en semaine 1 (F01 à F04 du cahier des charges v2.0).
-"""
+from app.extractors.file_reader import (
+    COLONNES_SOURCE,
+    FileImportError,
+    ParsedFile,
+    RowRejection,
+    calculer_checksum,
+    checksum_ligne,
+    controler_fichier,
+    detecter_colonnes,
+    lire_fichier,
+    read_csv,
+    read_xlsx,
+)
+from app.extractors.importer import ImportReport, import_file
+
+__all__ = [
+    "COLONNES_SOURCE",
+    "FileImportError",
+    "ImportReport",
+    "ParsedFile",
+    "RowRejection",
+    "calculer_checksum",
+    "checksum_ligne",
+    "controler_fichier",
+    "detecter_colonnes",
+    "import_file",
+    "lire_fichier",
+    "read_csv",
+    "read_xlsx",
+]
