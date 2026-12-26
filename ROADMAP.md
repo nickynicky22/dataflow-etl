@@ -16,22 +16,25 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 - ✅ Docker Compose : PostgreSQL 16 (port 5433, volume dédié)
 - ✅ Squelette FastAPI : `app/`, `extractors/`, `transform/`, `quality/`,
   `loaders/`, `api/`, `models/`, `config/`
-- ✅ Pydantic Settings, endpoint `/health` et `/api/v1/health`
+- ✅ Pydantic Settings, endpoint `/health` et `/api/v1/health` (avec statut base)
 - ✅ SQLAlchemy 2 + Alembic, migration initiale `0001`
 - ✅ `pyproject.toml` : ruff, mypy (`strict`), pytest
 - ✅ CI GitHub Actions verte (ruff, mypy, pytest, migration Alembic sur PostgreSQL 16)
 - ✅ ADR 0001 — architecture
 - ✅ Tests : santé, configuration, lecture du CSV de démonstration
+- ✅ Démarrage local documenté (Python 3.14, PostgreSQL 18.4 local sur 5432)
 
 ## Semaine 1 — Schéma, import, zone brute
 
-- ⬜ Schéma PostgreSQL complet (sources, pipelines, runs, raw/staged, rejets,
-  tables métier, index obligatoires) + migrations
-- ⬜ Import CSV/XLSX : extension, taille ≤ 50 Mo, encodage, séparateur, feuille, colonnes attendues (F02)
-- ⬜ Zone brute `raw_records` avec checksum SHA-256 (F04)
+- ✅ Schéma PostgreSQL complet (sources, pipelines, runs, raw/staged, rejets,
+  tables métier, index obligatoires) + migrations — migration `0002`
+- ✅ Import CSV/XLSX : extension, taille ≤ 50 Mo, encodage, séparateur, feuille,
+  colonnes attendues (F02)
+- ✅ Zone brute `raw_records` avec checksum SHA-256 (F04), rapport d'import
+  (lues, insérées, rejetées, raisons) et déduplication par checksum fichier
 - ⬜ Extraction API REST paginée avec retry borné (F03)
-- ⬜ Helper de test : base PostgreSQL de test et fixtures
-- ⬜ Premiers tests unitaires d'extraction
+- ✅ Helper de test : base PostgreSQL de test et fixtures (`tests/test_import_db.py`)
+- ✅ Premiers tests unitaires d'extraction (CSV/XLSX, fichiers d'exemple)
 
 ## Semaine 2 — Transformation et qualité
 
