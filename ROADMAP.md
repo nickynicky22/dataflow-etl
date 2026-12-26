@@ -32,7 +32,7 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
   colonnes attendues (F02)
 - ✅ Zone brute `raw_records` avec checksum SHA-256 (F04), rapport d'import
   (lues, insérées, rejetées, raisons) et déduplication par checksum fichier
-- ⬜ Extraction API REST paginée avec retry borné (F03)
+- ✅ Extraction API REST paginée avec retry borné (F03)
 - ✅ Helper de test : base PostgreSQL de test et fixtures (`tests/test_import_db.py`)
 - ✅ Premiers tests unitaires d'extraction (CSV/XLSX, fichiers d'exemple)
 

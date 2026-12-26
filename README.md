@@ -28,7 +28,8 @@ plusieurs sources hétérogènes, avec un jeu de données volontairement sale.
 | Dictionnaire de données et ADR d'architecture | ✅ |
 | Schéma PostgreSQL complet (sources, pipelines, runs, imports, raw, staging, rejets, clients/produits SCD2, ventes) | ✅ |
 | Import CSV/XLSX : contrôles, détection colonnes/encodage/séparateur/feuille, rapport, checksum SHA-256 anti-doublon | ✅ |
-| Tests : santé, configuration, CSV, extraction CSV/XLSX, import PostgreSQL | ✅ |
+| Extraction API REST paginée (page ou curseur), retry borné, `Retry-After`, checksum par page | ✅ |
+| Tests : santé, configuration, CSV, extraction CSV/XLSX/API, import PostgreSQL | ✅ |
 
 Voir [ROADMAP.md](ROADMAP.md).
 
@@ -224,6 +225,63 @@ session.close()
 
 ---
 
+## Extraction API REST (semaine 1, F03)
+
+L'extracteur `app/extractors/api_extractor.py` lit une API paginée, avec un
+retry borné sur erreurs réseau, HTTP 429 et 5xx (jamais sur les autres 4xx)
+et respect de l'en-tête `Retry-After` quand il est présent.
+
+### Configuration par variables d'environnement
+
+Aucun secret en dur : le jeton est un `SecretStr` sans valeur par défaut.
+
+```dotenv
+DATAFLOW_API_BASE_URL=https://api.exemple.local
+DATAFLOW_API_TOKEN=                 # jeton local, jamais versionné
+DATAFLOW_API_AUTH_HEADER=Authorization
+DATAFLOW_API_AUTH_SCHEME=Bearer
+DATAFLOW_API_TIMEOUT_SECONDS=10
+DATAFLOW_API_MAX_PAGES=100
+DATAFLOW_API_MAX_ATTEMPTS=4
+DATAFLOW_API_RETRY_BASE_DELAY=0.5
+```
+
+### Utilisation
+
+```python
+from app.config import get_settings
+from app.db.session import get_session_factory
+from app.extractors import api_config_from_settings, extract_api
+
+config = api_config_from_settings(
+    get_settings(),
+    endpoint="/ventes",
+    params={"statut": "valide"},
+    pagination="page",  # ou "cursor"
+    page_size=100,
+    items_key=None,  # détection auto : data, items, results, records
+)
+session = get_session_factory()()
+rapport = extract_api(config, session, run_id=mon_run_id)
+print(rapport.to_dict())
+session.close()
+```
+
+- Pagination `page` : paramètres `page` et `page_size`. Arrêt sur page vide,
+  page incomplète ou `max_pages`.
+- Pagination `cursor` : paramètre `cursor` et clé de réponse `next_cursor`
+  (chemin pointé accepté, ex. `meta.next_cursor`). Arrêt sur page vide, curseur
+  absent, curseur inchangé ou `max_pages`.
+- Retry borné : `max_attempts` essais, temporisation croissante, ou
+  `Retry-After` (secondes ou date HTTP) plafonné par `max_retry_after`.
+- Chaque page non vide crée un `import_file` rattaché au `pipeline_run` avec un
+  checksum SHA-256 par page. Une page déjà vue est ignorée (`duplicate`).
+- Le run reçoit `rows_read`, `rows_inserted`, le statut `success` ou `failed`
+  et le message d'erreur en cas d'échec.
+- Journalisation : page lue, lignes, essais, checksum et raison d'arrêt.
+
+---
+
 ## Jeu de démonstration
 
 `data/demo/sales_dirty.csv` contient **1 000 lignes** de ventes réalistes avec
@@ -250,6 +308,8 @@ dates ISO 8601, devises normalisées, doublons et lignes critiques retirés.
   d'architecture.
 - [docs/adr/0002-schema-et-import.md](docs/adr/0002-schema-et-import.md) —
   schéma complet et import fichier.
+- [docs/adr/0003-extracteur-api.md](docs/adr/0003-extracteur-api.md) —
+  extracteur API REST paginée.
 
 ---
 

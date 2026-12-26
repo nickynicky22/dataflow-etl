@@ -6,7 +6,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, field_validator
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 Environnement = Literal["local", "ci", "staging", "production"]
@@ -46,6 +46,16 @@ class Settings(BaseSettings):
         description="Dossier du jeu de démonstration, relatif à la racine si non absolu.",
     )
     max_demo_rows: int = Field(default=10_000, ge=1)
+
+    # Extraction API REST (F03). Le jeton reste un SecretStr et n'a pas de valeur par défaut.
+    api_base_url: str | None = None
+    api_token: SecretStr | None = None
+    api_auth_header: str = "Authorization"
+    api_auth_scheme: str = "Bearer"
+    api_timeout_seconds: float = Field(default=10.0, gt=0)
+    api_max_pages: int = Field(default=100, ge=1)
+    api_max_attempts: int = Field(default=4, ge=1)
+    api_retry_base_delay: float = Field(default=0.5, ge=0)
 
     @field_validator("database_url")
     @classmethod
