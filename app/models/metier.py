@@ -92,6 +92,7 @@ class PipelineRun(Base):
     rows_rejected: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
     error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
     quality_report: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
+    load_report: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )
@@ -232,6 +233,7 @@ class Customer(HorodatageMixin, Base):
         CheckConstraint(
             "valid_to IS NULL OR valid_to > valid_from", name="ck_customers_valid_period"
         ),
+        UniqueConstraint("customer_key", "version", name="uq_customers_key_version"),
         Index("ix_customers_customer_key", "customer_key"),
         Index(
             "uq_customers_current_key",
@@ -246,6 +248,7 @@ class Customer(HorodatageMixin, Base):
     name: Mapped[str | None] = mapped_column(String(200), nullable=True)
     country: Mapped[str | None] = mapped_column(String(100), nullable=True)
     hashed_email: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    version: Mapped[int] = mapped_column(Integer, nullable=False, server_default="1")
     is_current: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"))
     valid_from: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
@@ -261,6 +264,7 @@ class Product(HorodatageMixin, Base):
         CheckConstraint(
             "valid_to IS NULL OR valid_to > valid_from", name="ck_products_valid_period"
         ),
+        UniqueConstraint("product_key", "version", name="uq_products_key_version"),
         Index("ix_products_product_key", "product_key"),
         Index(
             "uq_products_current_key",
@@ -275,6 +279,7 @@ class Product(HorodatageMixin, Base):
     name: Mapped[str | None] = mapped_column(String(200), nullable=True)
     category: Mapped[str | None] = mapped_column(String(100), nullable=True)
     default_unit_price: Mapped[Decimal | None] = mapped_column(Numeric(12, 2), nullable=True)
+    version: Mapped[int] = mapped_column(Integer, nullable=False, server_default="1")
     is_current: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"))
     valid_from: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
@@ -299,6 +304,7 @@ class Sale(Base):
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
     business_key: Mapped[str] = mapped_column(Text, nullable=False, unique=True)
+    row_checksum: Mapped[str | None] = mapped_column(String(64), nullable=True)
     source_id: Mapped[str] = mapped_column(
         Text, ForeignKey("data_sources.name", ondelete="RESTRICT"), nullable=False
     )

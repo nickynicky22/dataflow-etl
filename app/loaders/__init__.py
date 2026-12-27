@@ -1,5 +1,22 @@
-"""Chargement transactionnel et idempotent dans PostgreSQL.
+"""Chargement transactionnel et idempotent dans PostgreSQL (semaine 3)."""
 
-Phase 0 : package vide, volontairement sans logique. Le chargement arrive en
-semaine 3 (F07 et F10 du cahier des charges v2.0).
-"""
+from app.loaders.chargement import (
+    TAILLE_LOT_PAR_DEFAUT,
+    ChargementError,
+    ChargementReport,
+    charger_run,
+    extraire_vente,
+)
+from app.loaders.scd2 import AttributsClient, AttributsProduit, GestionnaireSCD2, HorlogeSCD2
+
+__all__ = [
+    "TAILLE_LOT_PAR_DEFAUT",
+    "AttributsClient",
+    "AttributsProduit",
+    "ChargementError",
+    "ChargementReport",
+    "GestionnaireSCD2",
+    "HorlogeSCD2",
+    "charger_run",
+    "extraire_vente",
+]

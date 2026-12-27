@@ -60,12 +60,22 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 - ✅ Couverture ≥ 85 % sur transformations et règles : 90 % mesurée sur
   `app.transform` et `app.quality`
 
-## Semaine 3 — Chargement idempotent et SCD2
+## Semaine 3 — Chargement idempotent et SCD2 (terminée)
 
-- ⬜ Upsert par clé métier, lots de 5 000, transaction par lot (F07)
-- ⬜ Idempotence : même clé + même checksum = aucun rechargement (F10), `force_reprocess`
-- ⬜ Référentiels clients/produits en SCD2
-- ⬜ Tests d'intégration : rollback, upsert, 3 relances = 0 doublon
+- ✅ Upsert par clé métier (`sales.business_key` unique), lots de 5 000,
+  transaction par lot (F07)
+- ✅ Idempotence : même clé + même checksum (`sales.row_checksum`) = aucun
+  rechargement (F10), `force_reprocess` pour recharger malgré tout
+- ✅ Référentiels clients/produits en SCD2 : colonnes `version`, `is_current`,
+  `valid_from`, `valid_to`, fermeture de l'ancienne version, une seule version
+  courante par clé métier (contrainte partielle unique)
+- ✅ Migration `0004` réversible : `sales.row_checksum`, `customers.version`,
+  `products.version` (+ unicité clé/version), `pipeline_runs.load_report`
+- ✅ Rapport de chargement du run : lignes chargées, insérées, mises à jour,
+  inchangées et versions SCD2 créées, sans nouvel endpoint public
+- ✅ Tests d'intégration PostgreSQL : chargement initial, rejeu identique,
+  changement d'attribut puis retour à une valeur antérieure, plusieurs runs
+  successifs, `force_reprocess`, rollback d'un lot en échec, 0 doublon
 
 ## Semaine 4 — API, suivi et CLI
 

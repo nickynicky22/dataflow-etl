@@ -14,14 +14,14 @@ plusieurs sources hétérogènes, avec un jeu de données volontairement sale.
 
 ## État du projet
 
-**Phases 0, semaines 1 et 2 terminées (schéma, import, extraction API, transformation typée et qualité).**
+**Phases 0, semaines 1, 2 et 3 terminées (schéma, import, extraction API, transformation typée et qualité, chargement idempotent et SCD2).**
 
 | Élément | État |
 | --- | --- |
 | Dépôt Git, licence MIT, `.gitignore`, `.env.example` | ✅ |
 | Squelette FastAPI + endpoint de santé (avec statut PostgreSQL) | ✅ |
 | Configuration typée (Pydantic Settings) | ✅ |
-| SQLAlchemy 2 + Alembic (migrations `0001` à `0003`) | ✅ |
+| SQLAlchemy 2 + Alembic (migrations `0001` à `0004`) | ✅ |
 | Docker Compose (PostgreSQL 16, service applicatif optionnel) | ✅ |
 | CI GitHub Actions (ruff, mypy, pytest, Alembic) | ✅ |
 | Jeu de démonstration `sales_dirty.csv` + fichier propre attendu | ✅ |
@@ -32,7 +32,9 @@ plusieurs sources hétérogènes, avec un jeu de données volontairement sale.
 | Transformation typée Pydantic (clients, produits, ventes), normalisation avant validation | ✅ |
 | Règles qualité Q1 à Q10 (un module par règle), rejets motivés, avertissements | ✅ |
 | Indicateurs qualité par run dans `pipeline_runs.quality_report`, transformation idempotente | ✅ |
-| Tests : santé, configuration, CSV, extraction CSV/XLSX/API, import, règles, transformation PostgreSQL | ✅ |
+| Chargement idempotent par clé métier, lots de 5 000, transaction par lot, `force_reprocess` | ✅ |
+| Référentiels clients/produits en SCD2, rapport de chargement dans `pipeline_runs.load_report` | ✅ |
+| Tests : santé, configuration, CSV, extraction CSV/XLSX/API, import, règles, transformation et chargement PostgreSQL | ✅ |
 
 Voir [ROADMAP.md](ROADMAP.md).
 
@@ -51,14 +53,14 @@ dataflow-etl/
 │   ├── extractors/          # Lecture CSV/XLSX et import vers la zone brute
 │   ├── transform/           # Typage Pydantic, normalisation, transformation typée (semaine 2)
 │   ├── quality/             # Règles Q1 à Q10, rejets motivés, indicateurs (semaine 2)
-│   └── loaders/             # Squelette — chargement idempotent (semaine 3)
-├── migrations/              # Environnement et versions Alembic (0001, 0002, 0003)
+│   └── loaders/             # Chargement idempotent et SCD2 (semaine 3)
+├── migrations/              # Environnement et versions Alembic (0001 à 0004)
 ├── data/demo/               # Jeu de démonstration versionné (1 000 lignes)
 ├── docs/
 │   ├── data_dictionary.md   # Dictionnaire de données et règles qualité
-│   └── adr/                 # ADR 0001 (architecture), 0002, 0003, 0004 (transformation et qualité)
+│   └── adr/                 # ADR 0001 à 0005 (architecture, import, API, qualité, chargement)
 ├── scripts/                 # Génération et audit du jeu de démonstration
-├── tests/                   # pytest (santé, config, CSV, extraction, règles, transformation DB)
+├── tests/                   # pytest (santé, config, CSV, extraction, règles, transformation, chargement DB)
 ├── tests/fixtures/          # Petits fichiers d'exemple CSV et XLSX
 ├── .github/workflows/ci.yml # CI : lint, typage, migration, tests
 ├── docker-compose.yml       # PostgreSQL 16 + service applicatif optionnel
@@ -168,8 +170,9 @@ curl http://127.0.0.1:8000/api/v1/health
 ```
 
 Les tests d'intégration PostgreSQL sont dans `tests/test_import_db.py`,
-`tests/test_api_extractor_db.py` et `tests/test_transform_pipeline_db.py`. Ils
-utilisent la base de `.env` et sont ignorés si la base n'est pas joignable.
+`tests/test_api_extractor_db.py`, `tests/test_transform_pipeline_db.py` et
+`tests/test_loader_db.py`. Ils utilisent la base de `.env` et sont ignorés si
+la base n'est pas joignable ou pas migrée.
 Après un `downgrade base`, relancer `alembic upgrade head` avant pytest.
 
 Couverture des transformations et règles qualité :
@@ -198,19 +201,19 @@ docker compose --profile app up --build
 
 ---
 
-## Schéma PostgreSQL (migrations `0002` et `0003`)
+## Schéma PostgreSQL (migrations `0002` à `0004`)
 
 | Table | Rôle |
 | --- | --- |
 | `data_sources` | Sources déclarées (nom unique) |
 | `pipelines` | Pipelines rattachés à une source |
-| `pipeline_runs` | Exécutions, volumes, erreurs et rapport qualité `quality_report` (`jsonb`) |
+| `pipeline_runs` | Exécutions, volumes, erreurs, rapport qualité `quality_report` et rapport de chargement `load_report` (`jsonb`) |
 | `import_files` | Fichiers importés, checksum SHA-256 unique, volumes du rapport |
 | `raw_records` | Lignes brutes `jsonb` + checksum ligne, uniques par `(file_id, row_number)` |
 | `rejected_records` | Rejets motivés : `rule_code`, `field_name`, `raw_value`, `reason`, `payload`, liens `run_id` et `raw_record_id` |
 | `staged_records` | Lignes valides normalisées : `payload`, `entity_type`, `quality_warnings`, `run_id` |
-| `customers`, `products` | Référentiels SCD2 (`is_current`, `valid_from`, `valid_to`) |
-| `sales` | Ventes consolidées, clé métier unique, index obligatoires |
+| `customers`, `products` | Référentiels SCD2 (`version`, `is_current`, `valid_from`, `valid_to`), une seule version courante par clé |
+| `sales` | Ventes consolidées, clé métier `business_key` unique, empreinte `row_checksum`, index obligatoires |
 
 ---
 
@@ -350,6 +353,47 @@ session.close()
 
 ---
 
+## Chargement idempotent et SCD2 (semaine 3)
+
+```python
+from app.db.session import get_session_factory
+from app.loaders import charger_run
+
+session = get_session_factory()()
+rapport = charger_run(session, run_id=mon_run_id)
+print(rapport.to_dict())
+# rows_loaded, rows_inserted, rows_updated, rows_unchanged,
+# customer_versions_created, product_versions_created, scd2_versions_created,
+# batches_processed, force_reprocess, errors
+session.close()
+```
+
+- **Lots et transactions** : les lignes valides de `staged_records` sont lues
+  par lots de 5 000 (`batch_size` paramétrable) et chaque lot est validé dans
+  sa propre transaction. Un lot en échec est annulé sans perdre les lots déjà
+  validés ; le run passe au statut `failed` avec le message d'erreur.
+- **Upsert des ventes** : clé métier stable `source_id:transaction_id`
+  (`sales.business_key`, contrainte unique en base) et empreinte SHA-256 de la
+  ligne normalisée (`sales.row_checksum`). Même clé + même empreinte = aucun
+  rechargement (`rows_unchanged`). Une empreinte différente met à jour la ligne
+  (`rows_updated`), une clé absente l'insère (`rows_inserted`).
+- **`force_reprocess`** : quand le run porte ce drapeau, les lignes déjà
+  présentes sont rechargées et comptées mises à jour, sans créer de doublon.
+- **SCD2 clients et produits** : `version`, `is_current`, `valid_from`,
+  `valid_to`. Un attribut modifié ferme l'ancienne version
+  (`is_current=false`, `valid_to` renseigné) et crée une version incrémentée.
+  Revenir à une valeur antérieure crée une nouvelle version. La contrainte
+  partielle unique `(clé, is_current)` interdit deux versions courantes.
+- **Rapport du run** : `pipeline_runs.load_report` contient lignes chargées,
+  insérées, mises à jour, inchangées et versions SCD2 créées. Aucun nouvel
+  endpoint public n'est ajouté.
+- **Migration `0004`** : ajoute `sales.row_checksum`, `customers.version`,
+  `products.version` (unicité clé/version, renumérotation des lignes
+  existantes) et `pipeline_runs.load_report`. Réversible
+  (`downgrade 0003` puis `upgrade head` vérifiés).
+
+---
+
 ## Jeu de démonstration
 
 `data/demo/sales_dirty.csv` contient **1 000 lignes** de ventes réalistes avec
@@ -380,6 +424,9 @@ dates ISO 8601, devises normalisées, doublons et lignes critiques retirés.
   extracteur API REST paginée.
 - [docs/adr/0004-transformation-et-qualite.md](docs/adr/0004-transformation-et-qualite.md) —
   transformation typée, règles Q1 à Q10, rejets motivés et indicateurs.
+- [docs/adr/0005-chargement-idempotent-scd2.md](docs/adr/0005-chargement-idempotent-scd2.md) —
+  chargement idempotent par clé métier + empreinte, lots transactionnels et
+  historisation SCD2 des référentiels.
 
 ---
 
