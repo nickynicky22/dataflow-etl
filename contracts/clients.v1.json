@@ -1,0 +1,51 @@
+{
+  "contract": "clients",
+  "version": "1.0",
+  "entity": "client",
+  "description": "Référentiel clients (clé métier customer_key, SCD2 côté cible).",
+  "fields": [
+    {
+      "name": "customer_key",
+      "type": "string",
+      "required": true,
+      "pattern": "^CUS-\\d{4}$",
+      "max_length": 20,
+      "description": "Clé métier du client.",
+      "rules": ["Q7", "référence dans customers", "unique par version SCD2"]
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "max_length": 200,
+      "description": "Nom du client (affichage).",
+      "rules": ["complétude recommandée"]
+    },
+    {
+      "name": "country",
+      "type": "string",
+      "required": false,
+      "max_length": 100,
+      "description": "Pays du client.",
+      "rules": ["complétude recommandée"]
+    },
+    {
+      "name": "email",
+      "type": "string",
+      "required": false,
+      "format": "email",
+      "max_length": 254,
+      "description": "E-mail du client, normalisé en minuscules puis haché.",
+      "rules": ["aucune donnée personnelle en clair dans customers"]
+    },
+    {
+      "name": "hashed_email",
+      "type": "string",
+      "required": false,
+      "pattern": "^[0-9a-f]{64}$",
+      "max_length": 64,
+      "description": "Empreinte SHA-256 de l'e-mail normalisé.",
+      "rules": ["calculée si email fourni"]
+    }
+  ]
+}

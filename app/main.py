@@ -13,6 +13,7 @@ from starlette.responses import Response
 
 from app import __version__
 from app.api.router import api_router
+from app.api.routes import ui as ui_routes
 from app.config import Settings, get_settings
 from app.logging_config import (
     configurer_logs,
@@ -84,6 +85,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # Santé exposée à la racine et sous le préfixe versionné.
     application.include_router(api_router)
     application.include_router(api_router, prefix=config.api_prefix)
+    # Écrans HTML du MVP (semaine 5).
+    application.include_router(ui_routes.router)
 
     @application.get("/", tags=["système"], summary="Identité du service")
     def racine() -> dict[str, str]:
@@ -94,6 +97,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "docs": "/docs",
             "health": "/health",
             "api_health": f"{config.api_prefix}/health",
+            "ui": "/ui",
         }
 
     return application

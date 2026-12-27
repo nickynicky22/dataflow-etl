@@ -1,0 +1,110 @@
+{
+  "contract": "ventes",
+  "version": "1.0",
+  "entity": "vente",
+  "description": "Fichier de ventes consolidées reçu des systèmes de caisse, boutique et site web.",
+  "fields": [
+    {
+      "name": "transaction_id",
+      "type": "string",
+      "required": true,
+      "pattern": "^TXN-\\d{4}-\\d{6}$",
+      "max_length": 50,
+      "description": "Identifiant de la transaction dans le système source.",
+      "rules": ["Q1", "unique par source_id"]
+    },
+    {
+      "name": "source_id",
+      "type": "string",
+      "required": true,
+      "enum": ["SRC-POS-01", "SRC-SHOP-02", "SRC-WEB-03"],
+      "description": "Système émetteur de la ligne.",
+      "rules": ["domaine fermé"]
+    },
+    {
+      "name": "sale_date",
+      "type": "date",
+      "required": true,
+      "formats": ["iso", "fr"],
+      "description": "Date de la vente.",
+      "rules": ["Q2", "Q3", "Q9 (normalisation en ISO 8601)"]
+    },
+    {
+      "name": "quantity",
+      "type": "integer",
+      "required": true,
+      "minimum": 1,
+      "maximum": 1000000,
+      "description": "Quantité vendue.",
+      "rules": ["Q4", "entier strictement positif"]
+    },
+    {
+      "name": "unit_price",
+      "type": "decimal",
+      "required": true,
+      "minimum": 0,
+      "max_digits": 12,
+      "decimal_places": 2,
+      "description": "Prix unitaire.",
+      "rules": ["Q5", "positif ou nul"]
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "required": true,
+      "enum": ["EUR", "USD", "GBP", "XOF"],
+      "description": "Devise ISO 4217.",
+      "rules": ["Q6", "Q10 (normalisation en majuscules)"]
+    },
+    {
+      "name": "customer_key",
+      "type": "string",
+      "required": true,
+      "pattern": "^CUS-\\d{4}$",
+      "max_length": 20,
+      "description": "Clé métier du client.",
+      "rules": ["Q7", "CUS-0001 à CUS-0040"]
+    },
+    {
+      "name": "product_key",
+      "type": "string",
+      "required": true,
+      "pattern": "^PRD-\\d{2}$",
+      "max_length": 20,
+      "description": "Clé métier du produit.",
+      "rules": ["Q8", "PRD-01 à PRD-12"]
+    },
+    {
+      "name": "customer_name",
+      "type": "string",
+      "required": false,
+      "max_length": 200,
+      "description": "Nom du client (affichage).",
+      "rules": ["complétude recommandée"]
+    },
+    {
+      "name": "customer_country",
+      "type": "string",
+      "required": false,
+      "max_length": 100,
+      "description": "Pays du client.",
+      "rules": ["complétude recommandée"]
+    },
+    {
+      "name": "product_name",
+      "type": "string",
+      "required": false,
+      "max_length": 200,
+      "description": "Libellé du produit.",
+      "rules": ["complétude recommandée"]
+    },
+    {
+      "name": "product_category",
+      "type": "string",
+      "required": false,
+      "enum": ["Accessoires", "Vêtements", "Maison", "Papeterie", "Électronique"],
+      "description": "Catégorie produit.",
+      "rules": ["domaine fermé"]
+    }
+  ]
+}

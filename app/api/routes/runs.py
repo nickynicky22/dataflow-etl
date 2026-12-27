@@ -19,6 +19,7 @@ from app.runs import (
     logs_synthetiques,
     volumes_run,
 )
+from app.runs.rapport import generer_rapport_html
 
 router = APIRouter(tags=["runs"])
 
@@ -169,6 +170,24 @@ def erreurs_run_csv(run_id: int, db: DbSession) -> Response:
         media_type="text/csv; charset=utf-8",
         headers={
             "Content-Disposition": f'attachment; filename="errors_run_{run_id}.csv"',
+        },
+    )
+
+
+@router.get(
+    "/runs/{run_id}/report.html",
+    summary="Exporter le rapport qualité du run en HTML",
+)
+def rapport_run_html(run_id: int, db: DbSession) -> Response:
+    """Exporte le rapport qualité du run (indicateurs et lignée simple) en HTML."""
+    contenu = generer_rapport_html(db, run_id)
+    if contenu is None:
+        raise HTTPException(status_code=404, detail=f"Run introuvable : {run_id}")
+    return Response(
+        content=contenu,
+        media_type="text/html; charset=utf-8",
+        headers={
+            "Content-Disposition": f'attachment; filename="rapport_qualite_run_{run_id}.html"',
         },
     )
 

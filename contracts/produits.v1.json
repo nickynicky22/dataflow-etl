@@ -1,0 +1,43 @@
+{
+  "contract": "produits",
+  "version": "1.0",
+  "entity": "produit",
+  "description": "Référentiel produits (clé métier product_key, SCD2 côté cible).",
+  "fields": [
+    {
+      "name": "product_key",
+      "type": "string",
+      "required": true,
+      "pattern": "^PRD-\\d{2}$",
+      "max_length": 20,
+      "description": "Clé métier du produit.",
+      "rules": ["Q8", "référence dans products", "unique par version SCD2"]
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "max_length": 200,
+      "description": "Libellé du produit.",
+      "rules": ["complétude recommandée"]
+    },
+    {
+      "name": "category",
+      "type": "string",
+      "required": false,
+      "enum": ["Accessoires", "Vêtements", "Maison", "Papeterie", "Électronique"],
+      "description": "Catégorie produit.",
+      "rules": ["domaine fermé"]
+    },
+    {
+      "name": "default_unit_price",
+      "type": "decimal",
+      "required": false,
+      "minimum": 0,
+      "max_digits": 12,
+      "decimal_places": 2,
+      "description": "Prix unitaire par défaut.",
+      "rules": ["positif ou nul", "arrondi à 2 décimales"]
+    }
+  ]
+}

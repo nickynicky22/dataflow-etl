@@ -97,11 +97,22 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 - ✅ Tests : API runs/CSV/lignée, reprise de lot (service et API), CLI run/
   validate/history, logs JSON et corrélation, migration réversible
 
-## Semaine 5 — Interface et contrats de données
+## Semaine 5 — Interface et contrats de données (terminée)
 
-- ⬜ 5 écrans MVP (vue d'ensemble, sources, pipeline, historique, détail du run)
-- ⬜ Contrats de données versionnés et détection de dérive (F14)
-- ⬜ Rapport qualité exportable avec lignée simple
+- ✅ 5 écrans MVP servis par l'application (`/ui`, `/ui/sources`, `/ui/pipeline`,
+  `/ui/runs`, `/ui/runs/{id}`), HTML sobre et responsive sans dépendance lourde,
+  branchés sur les fonctions et modèles de l'API existante
+- ✅ Contrats de données versionnés (`contracts/clients.v1.json`,
+  `produits.v1.json`, `ventes.v1.json`) et détection de dérive structure + valeurs
+  avec rapport clair (`app/contracts/`, CLI `dataflow contract`) (F14)
+- ✅ Rapport qualité exportable en HTML autonome
+  (`GET /api/v1/runs/{id}/report.html`) : indicateurs du run, chargement, logs
+  et lignée simple des ventes
+- ✅ ADR 0007 — interface, contrats et rapport ; aucun changement de schéma
+  (migration `0005` toujours `head`, réversibilité testée)
+- ✅ Tests : chaque écran et route (succès, filtre, 404, échappement), contrats et
+  dérive (structure, types, domaines, bornes, dates, jeu propre/sale), export du
+  rapport ; `ruff`, `mypy` et suite `pytest` verts
 
 ## Semaine 6 — Durcissement et livraison
 

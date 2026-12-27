@@ -14,7 +14,7 @@ plusieurs sources hétérogènes, avec un jeu de données volontairement sale.
 
 ## État du projet
 
-**Phases 0, semaines 1, 2, 3 et 4 terminées (schéma, import, extraction API, transformation typée et qualité, chargement idempotent et SCD2, API de suivi, reprise de lot, lignée, logs JSON et CLI).**
+**Phases 0 et semaines 1 à 5 terminées (schéma, import, extraction API, transformation typée et qualité, chargement idempotent et SCD2, API de suivi, reprise de lot, lignée, logs JSON, CLI, écrans web, contrats de données et rapport qualité).**
 
 | Élément | État |
 | --- | --- |
@@ -38,7 +38,10 @@ plusieurs sources hétérogènes, avec un jeu de données volontairement sale.
 | Reprise ciblée d'un lot en échec (sans doublon) et lignée simple vente → brut → run → fichier | ✅ |
 | CLI `dataflow run`, `dataflow validate`, `dataflow history` (Windows sans `make`) | ✅ |
 | Logs applicatifs JSON avec `correlation_id` propagé de la requête au run | ✅ |
-| Tests : santé, configuration, CSV, extraction CSV/XLSX/API, import, règles, transformation, chargement, API runs, reprise, lignée, CLI, logs et migration | ✅ |
+| 5 écrans web MVP (vue d'ensemble, sources, pipeline, historique, détail du run), responsive sans dépendance lourde | ✅ |
+| Contrats de données versionnés (clients, produits, ventes) et détection de dérive avec rapport clair | ✅ |
+| Rapport qualité exportable en HTML (indicateurs, chargement, logs, lignée simple) | ✅ |
+| Tests : santé, configuration, CSV, extraction CSV/XLSX/API, import, règles, transformation, chargement, API runs, reprise, lignée, CLI, logs, contrats, écrans, rapport et migration | ✅ |
 
 Voir [ROADMAP.md](ROADMAP.md).
 
@@ -59,13 +62,16 @@ dataflow-etl/
 │   ├── quality/             # Règles Q1 à Q10, rejets motivés, indicateurs (semaine 2)
 │   ├── loaders/             # Chargement idempotent, SCD2 et reprise de lot (semaines 3-4)
 │   ├── runs/                # Volumes, logs synthétiques, export CSV, lignée (semaine 4)
-│   ├── cli.py               # CLI dataflow run / validate / history (semaine 4)
-│   └── logging_config.py    # Logs JSON et correlation_id (semaine 4)
+│   ├── cli.py               # CLI dataflow run / validate / history / contract
+│   ├── logging_config.py    # Logs JSON et correlation_id (semaine 4)
+│   ├── ui/                  # Écrans HTML du MVP : thème, gabarit, pages (semaine 5)
+│   └── contracts/           # Contrats versionnés et détection de dérive (semaine 5)
+├── contracts/               # Contrats de données JSON versionnés (clients, produits, ventes)
 ├── migrations/              # Environnement et versions Alembic (0001 à 0005)
 ├── data/demo/               # Jeu de démonstration versionné (1 000 lignes)
 ├── docs/
 │   ├── data_dictionary.md   # Dictionnaire de données et règles qualité
-│   └── adr/                 # ADR 0001 à 0006 (architecture, import, API, qualité, chargement, suivi/lignée/CLI)
+│   └── adr/                 # ADR 0001 à 0007 (architecture, import, API, qualité, chargement, suivi, interface/contrats)
 ├── scripts/                 # Génération et audit du jeu de démonstration
 ├── tests/                   # pytest (santé, config, CSV, extraction, règles, transformation, chargement DB)
 ├── tests/fixtures/          # Petits fichiers d'exemple CSV et XLSX
@@ -178,9 +184,11 @@ curl http://127.0.0.1:8000/api/v1/health
 
 Les tests d'intégration PostgreSQL sont dans `tests/test_import_db.py`,
 `tests/test_api_extractor_db.py`, `tests/test_transform_pipeline_db.py`,
-`tests/test_loader_db.py`, `tests/test_runs_api_db.py`, `tests/test_resume_db.py`
-et `tests/test_cli.py`, ainsi que `tests/test_migration_db.py` (réversibilité
-`downgrade 0004` puis `upgrade head`). Ils utilisent la base de `.env` et sont
+`tests/test_loader_db.py`, `tests/test_runs_api_db.py`, `tests/test_resume_db.py`,
+`tests/test_web_db.py` (écrans HTML et rapport qualité) et `tests/test_cli.py`,
+ainsi que `tests/test_migration_db.py` (réversibilité `downgrade 0004` puis
+`upgrade head`). Les contrats et la dérive sont couverts par
+`tests/test_contracts.py` sans base de données. Ils utilisent la base de `.env` et sont
 ignorés si la base n'est pas joignable ou pas migrée.
 Après un `downgrade base`, relancer `alembic upgrade head` avant pytest.
 
@@ -465,6 +473,56 @@ ainsi que `sales.staged_record_id` (clé étrangère vers `staged_records`,
 
 ---
 
+## Interface web, contrats de données et rapport qualité (semaine 5)
+
+### Écrans du MVP (HTML serveur, sans dépendance nouvelle)
+
+| Route | Écran | Contenu |
+| --- | --- | --- |
+| `GET /ui` | Vue d'ensemble | Compteurs (sources, pipelines, runs, fichiers, ventes), répartition des statuts, 5 derniers runs |
+| `GET /ui/sources` | Sources | Sources déclarées, pipelines rattachés, runs, fichiers, dernier run |
+| `GET /ui/pipeline` | Pipeline | Étapes du pipeline, pipelines et dernier run avec volumes, règles Q1 à Q10 |
+| `GET /ui/runs` | Historique des runs | 100 derniers runs, filtre `?status=success|failed|partial|running|pending` |
+| `GET /ui/runs/{id}` | Détail d'un run | Volumes, indicateurs qualité par règle et par champ, chargement, logs, liens CSV et rapport |
+
+Les pages sont générées dans `app/ui/` et réutilisent les fonctions et modèles de
+l'API (`lister_runs`, `detail_run`) sans dupliquer la logique. Le rendu est
+sobre, lisible sur mobile (balise `viewport`, tableaux défilables) et échappe
+toute valeur insérée.
+
+### Contrats de données versionnés et détection de dérive (F14)
+
+Un contrat JSON par entité dans `contracts/` (`clients.v1.json`,
+`produits.v1.json`, `ventes.v1.json`) décrit les champs, types, caractère
+obligatoire, motifs, domaines, bornes, longueurs, formats de date et règles
+métier associées.
+
+```bash
+.venv/Scripts/dataflow.exe contract ventes data/demo/sales_dirty.csv
+.venv/Scripts/dataflow.exe contract contracts/ventes.v1.json data/demo/sales_clean.csv --json
+```
+
+- Le code de sortie vaut `0` si aucune dérive n'est détectée, `1` sinon.
+- Le rapport liste chaque écart : catégorie (`champ_manquant`,
+  `champ_inattendu`, `valeur_obligatoire_manquante`, `type_invalide`,
+  `format_invalide`, `domaine_invalide`, `longueur_invalide`, `borne_invalide`),
+  champ, gravité, nombre d'occurrences et jusqu'à 5 exemples.
+- Utilisable en Python : `charger_contrat("ventes")` et
+  `detecter_derive_fichier(contrat, chemin)` dans `app.contracts`.
+
+### Rapport qualité exportable
+
+`GET /api/v1/runs/{run_id}/report.html` télécharge un rapport HTML autonome et
+imprimable : volumes, taux de rejet, rejets par règle et par champ,
+avertissements, rapport de chargement, logs du run et lignée simple des ventes
+chargées (vente → ligne stagée → brut → fichier source, limitée aux 25
+premières). Le bouton est présent sur l'écran de détail du run.
+
+Aucun changement de schéma n'est nécessaire en semaine 5 : la migration `0005`
+reste `head`.
+
+---
+
 ## Jeu de démonstration
 
 `data/demo/sales_dirty.csv` contient **1 000 lignes** de ventes réalistes avec
@@ -501,6 +559,9 @@ dates ISO 8601, devises normalisées, doublons et lignes critiques retirés.
 - [docs/adr/0006-api-suivi-cli-lignee.md](docs/adr/0006-api-suivi-cli-lignee.md) —
   API de suivi des runs, reprise ciblée des lots en échec, lignée simple, logs
   JSON avec `correlation_id` et CLI `dataflow`.
+- [docs/adr/0007-interface-contrats-rapport.md](docs/adr/0007-interface-contrats-rapport.md) —
+  écrans HTML du MVP, contrats de données versionnés avec détection de dérive
+  et rapport qualité exportable avec lignée simple.
 
 ---
 

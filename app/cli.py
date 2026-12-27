@@ -15,6 +15,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from app.contracts import ContractError, charger_contrat, detecter_derive_fichier
 from app.db.session import get_session_factory
 from app.extractors import FileImportError, import_file
 from app.loaders import ChargementError, charger_run
@@ -61,6 +62,15 @@ def _construire_parseur() -> argparse.ArgumentParser:
     cmd_history.add_argument("--limit", type=int, default=20, help="Nombre de runs.")
     cmd_history.add_argument("--status", choices=STATUTS, default=None, help="Filtrer par statut.")
     cmd_history.add_argument("--json", action="store_true", help="Sortie JSON.")
+
+    cmd_contract = sous.add_parser(
+        "contract", help="Détecter la dérive d'un fichier par rapport à un contrat."
+    )
+    cmd_contract.add_argument(
+        "contrat", help="Nom d'entité (ventes, clients, produits) ou chemin du contrat."
+    )
+    cmd_contract.add_argument("fichier", help="Chemin du fichier CSV ou XLSX reçu.")
+    cmd_contract.add_argument("--json", action="store_true", help="Sortie JSON.")
     return parseur
 
 
@@ -223,6 +233,25 @@ def commande_history(args: argparse.Namespace) -> int:
         session.close()
 
 
+def commande_contract(args: argparse.Namespace) -> int:
+    """Détecte la dérive entre un contrat versionné et un fichier reçu."""
+    jeton = set_correlation_id(uuid.uuid4().hex)
+    try:
+        try:
+            contrat = charger_contrat(args.contrat)
+            rapport = detecter_derive_fichier(contrat, args.fichier)
+        except (ContractError, FileImportError) as exc:
+            print(f"Erreur : {exc}", file=sys.stderr)
+            return 1
+        if args.json:
+            _imprimer_json(rapport.to_dict())
+        else:
+            print(rapport.to_text())
+        return 1 if rapport.en_derive else 0
+    finally:
+        reset_correlation_id(jeton)
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """Point d'entrée de la commande ``dataflow``."""
     parseur = _construire_parseur()
@@ -234,6 +263,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return commande_validate(args)
     if args.commande == "history":
         return commande_history(args)
+    if args.commande == "contract":
+        return commande_contract(args)
     print(f"Commande inconnue : {args.commande}", file=sys.stderr)
     return 2
 
