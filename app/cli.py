@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import getpass
 import json
 import sys
 import uuid
@@ -27,6 +28,14 @@ from app.logging_config import (
 )
 from app.models import DataSource, Pipeline, PipelineRun
 from app.runs import ajouter_log_run, volumes_run
+from app.security import (
+    ROLES,
+    AuthError,
+    changer_mot_de_passe,
+    creer_utilisateur,
+    desactiver_utilisateur,
+    lister_utilisateurs,
+)
 from app.transform.pipeline import TransformationError, transformer_run
 from app.transform.validation import valider_fichier
 
@@ -71,6 +80,21 @@ def _construire_parseur() -> argparse.ArgumentParser:
     )
     cmd_contract.add_argument("fichier", help="Chemin du fichier CSV ou XLSX reçu.")
     cmd_contract.add_argument("--json", action="store_true", help="Sortie JSON.")
+
+    cmd_user = sous.add_parser("user", help="Gérer les comptes et rôles (reader, admin).")
+    user_sub = cmd_user.add_subparsers(dest="action_user", required=True)
+    user_create = user_sub.add_parser("create", help="Créer un compte.")
+    user_create.add_argument("username", help="Nom d'utilisateur.")
+    user_create.add_argument("--role", choices=ROLES, default="reader", help="Rôle du compte.")
+    user_create.add_argument("--password", default=None, help="Mot de passe (demandé si absent).")
+    user_sub.add_parser("list", help="Lister les comptes.")
+    user_disable = user_sub.add_parser("disable", help="Désactiver un compte.")
+    user_disable.add_argument("username", help="Nom d'utilisateur.")
+    user_password = user_sub.add_parser("set-password", help="Changer le mot de passe d'un compte.")
+    user_password.add_argument("username", help="Nom d'utilisateur.")
+    user_password.add_argument(
+        "--password", default=None, help="Nouveau mot de passe (demandé si absent)."
+    )
     return parseur
 
 
@@ -252,6 +276,75 @@ def commande_contract(args: argparse.Namespace) -> int:
         reset_correlation_id(jeton)
 
 
+def _mot_de_passe_depuis_args(args: argparse.Namespace) -> str:
+    """Lit le mot de passe dans --password ou le demande sans écho."""
+    valeur = args.password
+    if valeur:
+        return str(valeur)
+    premier = getpass.getpass("Mot de passe : ")
+    second = getpass.getpass("Confirmer le mot de passe : ")
+    if premier != second:
+        raise AuthError("Les deux saisies du mot de passe diffèrent")
+    return premier
+
+
+def commande_user(args: argparse.Namespace) -> int:
+    """Crée, liste, désactive un compte ou change son mot de passe."""
+    session = get_session_factory()()
+    try:
+        if args.action_user == "create":
+            try:
+                mot_de_passe = _mot_de_passe_depuis_args(args)
+                compte = creer_utilisateur(session, args.username, mot_de_passe, role=args.role)
+            except AuthError as exc:
+                print(f"Erreur : {exc}", file=sys.stderr)
+                return 1
+            _imprimer_json(
+                {
+                    "username": compte.username,
+                    "role": compte.role,
+                    "status": "created",
+                }
+            )
+            return 0
+        if args.action_user == "list":
+            comptes = lister_utilisateurs(session)
+            if not comptes:
+                print("Aucun compte enregistré.")
+                return 0
+            print(f"{'UTILISATEUR':<24}  {'ROLE':<8}  {'ACTIF':<5}  CREATION")
+            for compte in comptes:
+                cree = compte.created_at.isoformat() if compte.created_at else "-"
+                actif = "oui" if compte.is_active else "non"
+                print(f"{compte.username[:24]:<24}  {compte.role:<8}  {actif:<5}  {cree}")
+            return 0
+        if args.action_user == "disable":
+            try:
+                compte = desactiver_utilisateur(session, args.username)
+            except AuthError as exc:
+                print(f"Erreur : {exc}", file=sys.stderr)
+                return 1
+            _imprimer_json({"username": compte.username, "status": "disabled"})
+            return 0
+        if args.action_user == "set-password":
+            try:
+                mot_de_passe = _mot_de_passe_depuis_args(args)
+                compte = changer_mot_de_passe(session, args.username, mot_de_passe)
+            except AuthError as exc:
+                print(f"Erreur : {exc}", file=sys.stderr)
+                return 1
+            _imprimer_json({"username": compte.username, "status": "password_updated"})
+            return 0
+        print(f"Action inconnue : {args.action_user}", file=sys.stderr)
+        return 2
+    except SQLAlchemyError as exc:
+        session.rollback()
+        print(f"Erreur base de données : {exc}", file=sys.stderr)
+        return 1
+    finally:
+        session.close()
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """Point d'entrée de la commande ``dataflow``."""
     parseur = _construire_parseur()
@@ -265,6 +358,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return commande_history(args)
     if args.commande == "contract":
         return commande_contract(args)
+    if args.commande == "user":
+        return commande_user(args)
     print(f"Commande inconnue : {args.commande}", file=sys.stderr)
     return 2
 

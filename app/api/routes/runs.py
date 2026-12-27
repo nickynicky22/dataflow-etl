@@ -20,11 +20,15 @@ from app.runs import (
     volumes_run,
 )
 from app.runs.rapport import generer_rapport_html
+from app.security.auth import Utilisateur, exiger_admin, exiger_lecture
 
-router = APIRouter(tags=["runs"])
+# Tout le routeur exige un compte actif (lecture ou administration) ;
+# la reprise de lot exige en plus le rôle administration.
+router = APIRouter(tags=["runs"], dependencies=[Depends(exiger_lecture)])
 
 StatutRun = Literal["pending", "running", "success", "partial", "failed"]
 DbSession = Annotated[Session, Depends(get_db)]
+UtilisateurAdmin = Annotated[Utilisateur, Depends(exiger_admin)]
 
 
 class RunVolumes(BaseModel):
@@ -197,7 +201,7 @@ def rapport_run_html(run_id: int, db: DbSession) -> Response:
     response_model=RunDetail,
     summary="Reprendre les lots en échec d'un run",
 )
-def reprendre_run(run_id: int, db: DbSession) -> RunDetail:
+def reprendre_run(run_id: int, db: DbSession, _admin: UtilisateurAdmin) -> RunDetail:
     """Rejoue uniquement les lots en échec, sans doublon."""
     run = db.get(PipelineRun, run_id)
     if run is None:

@@ -1,5 +1,5 @@
 """Routes disponibles dans l'API."""
 
-from app.api.routes import health, runs
+from app.api.routes import auth, health, runs
 
-__all__ = ["health", "runs"]
+__all__ = ["auth", "health", "runs"]

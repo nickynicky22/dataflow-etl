@@ -60,3 +60,35 @@ def test_migration_0005_reversible_downgrade_puis_upgrade() -> None:
         assert "staged_record_id" in colonnes_sales
     finally:
         command.upgrade(config, "head")
+
+
+def _tables(url: str) -> set[str]:
+    moteur = build_engine(url)
+    try:
+        return set(inspect(moteur).get_table_names())
+    finally:
+        moteur.dispose()
+
+
+def test_migration_0006_reversible_downgrade_puis_upgrade() -> None:
+    url = get_settings().database_url
+    moteur = build_engine(url)
+    try:
+        with moteur.connect() as connexion:
+            connexion.execute(text("SELECT username FROM app_users LIMIT 1"))
+    except SQLAlchemyError:
+        moteur.dispose()
+        pytest.skip("PostgreSQL migré (0006) non disponible pour les tests d'intégration")
+    moteur.dispose()
+
+    config = _config_alembic()
+    try:
+        command.downgrade(config, "0005")
+        assert "app_users" not in _tables(url)
+
+        command.upgrade(config, "head")
+        assert "app_users" in _tables(url)
+        colonnes = _colonnes(url, "app_users")
+        assert {"username", "password_hash", "role", "is_active", "created_at"} <= colonnes
+    finally:
+        command.upgrade(config, "head")

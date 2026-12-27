@@ -224,6 +224,20 @@ def _assurer_source(
     sources_verifiees.add(source_id)
 
 
+def _precharger_ventes(session: Session, cles: list[str]) -> dict[str, Sale]:
+    """Charge en une requête par lot les ventes déjà présentes pour ces clés.
+
+    Évite une requête par ligne sur 100 000 lignes ; le découpage respecte la
+    limite PostgreSQL de 65 535 paramètres.
+    """
+    existantes: dict[str, Sale] = {}
+    for debut in range(0, len(cles), TAILLE_LOT_PAR_DEFAUT):
+        lot = cles[debut : debut + TAILLE_LOT_PAR_DEFAUT]
+        for vente in session.scalars(select(Sale).where(Sale.business_key.in_(lot))):
+            existantes[vente.business_key] = vente
+    return existantes
+
+
 def _mettre_a_jour_vente(
     existante: Sale, vente: VenteChargee, run_id: int, staged_record_id: int
 ) -> None:
@@ -322,33 +336,36 @@ def _traiter_lot(
         lignes = session.scalars(
             select(StagedRecord).where(StagedRecord.id.in_(ids_lot)).order_by(StagedRecord.id)
         ).all()
+        ventes: list[tuple[StagedRecord, dict[str, Any], VenteChargee]] = []
         for stage in lignes:
             payload: dict[str, Any] = stage.payload if isinstance(stage.payload, dict) else {}
-            vente = extraire_vente(payload)
+            ventes.append((stage, payload, extraire_vente(payload)))
+        existantes = _precharger_ventes(session, [vente.business_key for _, _, vente in ventes])
+        for stage, payload, vente in ventes:
             _assurer_source(session, vente.source_id, sources_verifiees, run_id)
             if gestionnaire.appliquer_client(payload):
                 rapport.customer_versions_created += 1
             if gestionnaire.appliquer_produit(payload):
                 rapport.product_versions_created += 1
-            existante = session.scalar(select(Sale).where(Sale.business_key == vente.business_key))
+            existante = existantes.get(vente.business_key)
             if existante is None:
-                session.add(
-                    Sale(
-                        business_key=vente.business_key,
-                        row_checksum=vente.row_checksum,
-                        source_id=vente.source_id,
-                        run_id=run_id,
-                        staged_record_id=stage.id,
-                        sale_date=vente.sale_date,
-                        quantity=vente.quantity,
-                        unit_price=vente.unit_price,
-                        amount=vente.amount,
-                        currency=vente.currency,
-                        customer_key=vente.customer_key,
-                        product_key=vente.product_key,
-                        loaded_at=datetime.now(UTC),
-                    )
+                nouvelle = Sale(
+                    business_key=vente.business_key,
+                    row_checksum=vente.row_checksum,
+                    source_id=vente.source_id,
+                    run_id=run_id,
+                    staged_record_id=stage.id,
+                    sale_date=vente.sale_date,
+                    quantity=vente.quantity,
+                    unit_price=vente.unit_price,
+                    amount=vente.amount,
+                    currency=vente.currency,
+                    customer_key=vente.customer_key,
+                    product_key=vente.product_key,
+                    loaded_at=datetime.now(UTC),
                 )
+                session.add(nouvelle)
+                existantes[vente.business_key] = nouvelle
                 rapport.rows_inserted += 1
             elif existante.row_checksum == vente.row_checksum and not rapport.force_reprocess:
                 rapport.rows_unchanged += 1

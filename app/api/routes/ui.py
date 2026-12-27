@@ -9,11 +9,16 @@ from fastapi.responses import HTMLResponse
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_db
+from app.security.auth import exiger_lecture
 from app.ui import pages
 from app.ui.layout import page
 from app.ui.theme import echapper
 
-router = APIRouter(prefix="/ui", tags=["interface"])
+router = APIRouter(
+    prefix="/ui",
+    tags=["interface"],
+    dependencies=[Depends(exiger_lecture)],
+)
 
 DbSession = Annotated[Session, Depends(get_db)]
 

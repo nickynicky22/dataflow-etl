@@ -33,7 +33,12 @@ from sqlalchemy import delete, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from conftest import charger_settings
+from conftest import (
+    charger_settings,
+    creer_utilisateur_test,
+    entetes_basiques,
+    supprimer_utilisateur_test,
+)
 
 pytestmark = pytest.mark.integration
 
@@ -45,6 +50,7 @@ def session_db() -> Iterator[Session]:
         with moteur.connect() as connexion:
             connexion.execute(text("SELECT correlation_id, run_logs FROM pipeline_runs LIMIT 1"))
             connexion.execute(text("SELECT staged_record_id FROM sales LIMIT 1"))
+            connexion.execute(text("SELECT username FROM app_users LIMIT 1"))
     except SQLAlchemyError:
         moteur.dispose()
         pytest.skip("PostgreSQL migré (0005) non disponible pour les tests d'intégration")
@@ -64,11 +70,15 @@ def client(session_db: Session) -> Iterator[TestClient]:
         yield session_db
 
     application.dependency_overrides[get_db] = _session_test
+    username, mot_de_passe = creer_utilisateur_test(session_db, role="admin")
     try:
-        with TestClient(application) as client_test:
+        with TestClient(
+            application, headers=entetes_basiques(username, mot_de_passe)
+        ) as client_test:
             yield client_test
     finally:
         application.dependency_overrides.clear()
+        supprimer_utilisateur_test(session_db, username)
 
 
 def _entete_csv() -> str:

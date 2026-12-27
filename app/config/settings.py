@@ -57,6 +57,11 @@ class Settings(BaseSettings):
     api_max_attempts: int = Field(default=4, ge=1)
     api_retry_base_delay: float = Field(default=0.5, ge=0)
 
+    # Limitation de débit en mémoire (semaine 6).
+    rate_limit_enabled: bool = True
+    rate_limit_requests: int = Field(default=120, ge=1)
+    rate_limit_window_seconds: int = Field(default=60, ge=1)
+
     @field_validator("database_url")
     @classmethod
     def normaliser_url_base(cls, valeur: str) -> str:

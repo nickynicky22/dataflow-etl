@@ -42,3 +42,12 @@ def get_session() -> Iterator[Session]:
         yield session
     finally:
         session.close()
+
+
+def get_db() -> Iterator[Session]:
+    """Dépendance FastAPI partagée : session SQLAlchemy fermée en fin de requête."""
+    session = get_session_factory()()
+    try:
+        yield session
+    finally:
+        session.close()

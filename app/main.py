@@ -8,6 +8,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
 from starlette.middleware.base import RequestResponseEndpoint
 from starlette.responses import Response
 
@@ -20,6 +21,27 @@ from app.logging_config import (
     reset_correlation_id,
     set_correlation_id,
 )
+from app.security.rate_limit import LimiteurDebit
+
+CSP_APPLICATION = (
+    "default-src 'self'; "
+    "style-src 'self' 'unsafe-inline'; "
+    "img-src 'self' data:; "
+    "frame-ancestors 'none'; "
+    "base-uri 'self'; "
+    "form-action 'self'"
+)
+CSP_DOCUMENTATION = (
+    "default-src 'self'; "
+    "script-src 'self' https://cdn.jsdelivr.net; "
+    "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
+    "img-src 'self' data: https://fastapi.tiangolo.com; "
+    "font-src 'self' https://cdn.jsdelivr.net; "
+    "frame-ancestors 'none'; "
+    "base-uri 'self'; "
+    "form-action 'self'"
+)
+CHEMINS_SANS_LIMITE = frozenset({"/health", "/api/v1/health"})
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -47,9 +69,58 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         lifespan=lifespan,
     )
     application.state.settings = config
+    application.state.limiteur = LimiteurDebit(
+        config.rate_limit_requests,
+        config.rate_limit_window_seconds,
+    )
     configurer_logs(config.log_level)
     logger_api = logging.getLogger("app.api")
 
+    # Ordre d'empilement : la dernière ajoutée est la plus externe.
+    # 1) Limitation de débit (retourne 429 sans appeler la route).
+    @application.middleware("http")
+    async def limitation_debit(request: Request, call_next: RequestResponseEndpoint) -> Response:
+        """Applique la fenêtre glissante par adresse client."""
+        if config.rate_limit_enabled and request.url.path.rstrip("/") not in CHEMINS_SANS_LIMITE:
+            cle = request.client.host if request.client is not None else "inconnu"
+            autorise, retry_after = application.state.limiteur.autoriser(cle)
+            if not autorise:
+                response_limite = JSONResponse(
+                    status_code=429,
+                    content={
+                        "detail": (f"Trop de requêtes. Réessayez dans {retry_after} seconde(s).")
+                    },
+                    headers={"Retry-After": str(retry_after)},
+                )
+                response_limite.headers["X-RateLimit-Limit"] = str(config.rate_limit_requests)
+                return response_limite
+        return await call_next(request)
+
+    # 2) En-têtes de sécurité sur toutes les réponses.
+    @application.middleware("http")
+    async def en_tetes_securite(request: Request, call_next: RequestResponseEndpoint) -> Response:
+        """Ajoute les en-têtes de sécurité HTTP à chaque réponse."""
+        response = await call_next(request)
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        response.headers.setdefault(
+            "Permissions-Policy", "geolocation=(), microphone=(), camera=()"
+        )
+        response.headers.setdefault("Cross-Origin-Opener-Policy", "same-origin")
+        chemin = request.url.path
+        if chemin.startswith("/docs") or chemin.startswith("/redoc"):
+            csp = CSP_DOCUMENTATION
+        else:
+            csp = CSP_APPLICATION
+        response.headers.setdefault("Content-Security-Policy", csp)
+        if config.environment == "production":
+            response.headers.setdefault(
+                "Strict-Transport-Security", "max-age=31536000; includeSubDomains"
+            )
+        return response
+
+    # 3) Corrélation JSON (la plus externe : même les 429 portent l'en-tête).
     @application.middleware("http")
     async def correlation_middleware(
         request: Request, call_next: RequestResponseEndpoint
@@ -85,7 +156,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # Santé exposée à la racine et sous le préfixe versionné.
     application.include_router(api_router)
     application.include_router(api_router, prefix=config.api_prefix)
-    # Écrans HTML du MVP (semaine 5).
+    # Écrans HTML du MVP (semaine 5), protégés par l'authentification (semaine 6).
     application.include_router(ui_routes.router)
 
     @application.get("/", tags=["système"], summary="Identité du service")

@@ -114,12 +114,31 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
   dérive (structure, types, domaines, bornes, dates, jeu propre/sale), export du
   rapport ; `ruff`, `mypy` et suite `pytest` verts
 
-## Semaine 6 — Durcissement et livraison
+## Semaine 6 — Durcissement et livraison (terminée)
 
-- ⬜ Authentification et rôles, en-têtes de sécurité, limitation de débit
-- ⬜ Benchmark 100 000 lignes publié (`docs/performance.md`)
-- ⬜ Sauvegarde `pg_dump` et restauration testée (RPO 24 h, RTO 2 h)
-- ⬜ README recruteur, captures, démo vidéo 2 à 3 min, tag `v1.0`
+- ✅ Authentification HTTP Basic et rôles (`reader`, `admin`) sur comptes locaux
+  `app_users` (mots de passe scrypt), commandes CLI `dataflow user create/list/
+  disable/set-password`, migration `0006` réversible
+- ✅ En-têtes de sécurité (CSP, `X-Content-Type-Options`, `X-Frame-Options`,
+  `Referrer-Policy`, `Permissions-Policy`, COOP, HSTS en production) et
+  limitation de débit en mémoire (fenêtre glissante, `429` + `Retry-After`)
+- ✅ Benchmark 100 000 lignes publié (`docs/performance.md`) avec méthode,
+  machine, temps par étape, débit et mémoire (`scripts/benchmark_100k.py`) ;
+  requêtes découpées par lots (limite PostgreSQL 65 535 paramètres) et ventes
+  préchargées par lot au chargement
+- ✅ Sauvegarde `pg_dump` et restauration `pg_restore` réellement testées
+  (`app/sauvegarde.py`, `scripts/backup_db.py`, `scripts/restore_db.py`,
+  `tests/test_backup_restore_db.py`), procédure et objectifs RPO 24 h / RTO 2 h
+  dans `docs/backup_restore.md`
+- ✅ README orienté recruteur : présentation, architecture, captures des
+  5 écrans (`docs/screenshots/`), lancement, preuves ; ROADMAP à jour
+- ✅ Script de démo vidéo minuté (`docs/demo_script.md`), vidéo narrée non
+  enregistrée sur ce PC faute de microphone
+- ✅ ADR 0008 — sécurité, sauvegarde et livraison
+- ✅ Tests : authentification, rôles, en-têtes de sécurité, limitation de débit,
+  comptes CLI, réversibilité migration `0006`, sauvegarde/restauration réelle ;
+  `ruff`, `mypy` et suite `pytest` verts, `git status` propre
+- ✅ Commit de livraison, push `main` et tag `v1.0`
 
 ## V2 — 4 semaines
 

@@ -22,6 +22,8 @@ from app.quality.rules import ContexteQualite, Regle, ResultatRegle, evaluer_lig
 from app.runs.journal import ajouter_log_run
 from app.transform.models import ClientNormalise, ProduitNormalise, SaleNormalise
 
+TAILLE_LOT_REQUETE = 5000
+
 
 class TransformationError(ValueError):
     """Erreur bloquante de transformation (run introuvable, etc.)."""
@@ -104,14 +106,16 @@ def transformer_run(session: Session, run_id: int) -> TransformationReport:
 
     ids_bruts = [ligne.id for ligne in lignes_brutes]
     deja_traites: set[int] = set()
-    if ids_bruts:
+    # Découpage par lots : PostgreSQL limite une requête à 65 535 paramètres.
+    for debut in range(0, len(ids_bruts), TAILLE_LOT_REQUETE):
+        lot = ids_bruts[debut : debut + TAILLE_LOT_REQUETE]
         deja_traites.update(
             session.scalars(
-                select(StagedRecord.raw_record_id).where(StagedRecord.raw_record_id.in_(ids_bruts))
+                select(StagedRecord.raw_record_id).where(StagedRecord.raw_record_id.in_(lot))
             ).all()
         )
         rejets_existants = session.scalars(
-            select(RejectedRecord.raw_record_id).where(RejectedRecord.raw_record_id.in_(ids_bruts))
+            select(RejectedRecord.raw_record_id).where(RejectedRecord.raw_record_id.in_(lot))
         ).all()
         deja_traites.update(
             identifiant for identifiant in rejets_existants if identifiant is not None

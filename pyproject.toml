@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "dataflow-etl"
-version = "0.1.0"
+version = "1.0.0"
 description = "Plateforme de collecte, transformation, contrôle qualité et traçabilité des données."
 readme = "README.md"
 requires-python = ">=3.12"

@@ -30,7 +30,12 @@ from sqlalchemy import delete, func, select, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-from conftest import charger_settings
+from conftest import (
+    charger_settings,
+    creer_utilisateur_test,
+    entetes_basiques,
+    supprimer_utilisateur_test,
+)
 
 pytestmark = pytest.mark.integration
 
@@ -42,6 +47,7 @@ def session_db() -> Iterator[Session]:
         with moteur.connect() as connexion:
             connexion.execute(text("SELECT correlation_id, run_logs FROM pipeline_runs LIMIT 1"))
             connexion.execute(text("SELECT staged_record_id FROM sales LIMIT 1"))
+            connexion.execute(text("SELECT username FROM app_users LIMIT 1"))
     except SQLAlchemyError:
         moteur.dispose()
         pytest.skip("PostgreSQL migré (0005) non disponible pour les tests d'intégration")
@@ -279,8 +285,9 @@ def test_api_resume_propage_le_correlation_id_et_refuse_sans_lot_vain(
         yield session_db
 
     application.dependency_overrides[get_db] = _session_test
+    username, mot_de_passe = creer_utilisateur_test(session_db, role="admin")
     try:
-        with TestClient(application) as client:
+        with TestClient(application, headers=entetes_basiques(username, mot_de_passe)) as client:
             # Sans correction : 200 mais le run reste en échec, lot toujours en attente.
             echec = client.post(
                 f"/api/v1/runs/{run_id}/resume",
@@ -319,4 +326,5 @@ def test_api_resume_propage_le_correlation_id_et_refuse_sans_lot_vain(
             assert conflit.status_code == 409
     finally:
         application.dependency_overrides.clear()
+        supprimer_utilisateur_test(session_db, username)
         _nettoyer(session_db, contexte)
