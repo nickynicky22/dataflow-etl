@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from app.security.auth import (
     ROLE_ADMIN,
+    ROLE_EXPLOITATION,
     ROLE_LECTURE,
     ROLES,
     AuthError,
@@ -13,6 +14,7 @@ from app.security.auth import (
     creer_utilisateur,
     desactiver_utilisateur,
     exiger_admin,
+    exiger_exploitation,
     exiger_lecture,
     lister_utilisateurs,
 )
@@ -22,6 +24,7 @@ from app.security.rate_limit import LimiteurDebit
 __all__ = [
     "ROLES",
     "ROLE_ADMIN",
+    "ROLE_EXPLOITATION",
     "ROLE_LECTURE",
     "AuthError",
     "LimiteurDebit",
@@ -31,6 +34,7 @@ __all__ = [
     "creer_utilisateur",
     "desactiver_utilisateur",
     "exiger_admin",
+    "exiger_exploitation",
     "exiger_lecture",
     "hash_password",
     "lister_utilisateurs",

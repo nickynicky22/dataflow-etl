@@ -84,6 +84,46 @@ def test_migration_0007_reversible_downgrade_puis_upgrade() -> None:
         command.upgrade(config, "head")
 
 
+def _contrainte_role(url: str) -> str:
+    moteur = build_engine(url)
+    try:
+        with moteur.connect() as connexion:
+            definition = connexion.execute(
+                text(
+                    "SELECT pg_get_constraintdef(oid) FROM pg_constraint "
+                    "WHERE conrelid = 'app_users'::regclass AND conname LIKE '%app_users_role'"
+                )
+            ).scalar()
+        return str(definition or "")
+    finally:
+        moteur.dispose()
+
+
+def test_migration_0008_reversible_downgrade_puis_upgrade() -> None:
+    url = get_settings().database_url
+    moteur = build_engine(url)
+    try:
+        with moteur.connect() as connexion:
+            connexion.execute(text("SELECT username FROM app_users LIMIT 1"))
+    except SQLAlchemyError:
+        moteur.dispose()
+        pytest.skip("PostgreSQL migré (0008) non disponible pour les tests d'intégration")
+    moteur.dispose()
+
+    config = _config_alembic()
+    try:
+        assert "operator" in _contrainte_role(url)
+        command.downgrade(config, "0007")
+        definition = _contrainte_role(url)
+        assert "operator" not in definition
+        assert "admin" in definition
+
+        command.upgrade(config, "head")
+        assert "operator" in _contrainte_role(url)
+    finally:
+        command.upgrade(config, "head")
+
+
 def _tables(url: str) -> set[str]:
     moteur = build_engine(url)
     try:

@@ -1,9 +1,10 @@
 """Authentification HTTP Basic et contrôle des rôles.
 
-Deux rôles : ``reader`` (lecture des écrans et de l'API de suivi) et ``admin``
-(lecture, reprise de lot et gestion des comptes). Les comptes sont stockés dans
-la table ``app_users`` ; le mot de passe est vérifié à chaque requête à partir
-de l'en-tête ``Authorization: Basic``.
+Trois rôles : ``reader`` (lecture des écrans et de l'API de suivi),
+``operator`` (en plus : lancer un run et reprendre un lot) et ``admin`` (tout,
+plus la gestion des comptes). Les comptes sont stockés dans la table
+``app_users`` ; le mot de passe est vérifié à chaque requête à partir de
+l'en-tête ``Authorization: Basic``.
 """
 
 from __future__ import annotations
@@ -25,8 +26,9 @@ from app.security.passwords import (
 )
 
 ROLE_LECTURE = "reader"
+ROLE_EXPLOITATION = "operator"
 ROLE_ADMIN = "admin"
-ROLES: tuple[str, ...] = (ROLE_LECTURE, ROLE_ADMIN)
+ROLES: tuple[str, ...] = (ROLE_LECTURE, ROLE_EXPLOITATION, ROLE_ADMIN)
 REALM = "DataFlow ETL"
 
 security = HTTPBasic(auto_error=False)
@@ -49,6 +51,10 @@ class Utilisateur:
     @property
     def est_admin(self) -> bool:
         return self.role == ROLE_ADMIN
+
+    @property
+    def est_exploitant(self) -> bool:
+        return self.role in (ROLE_EXPLOITATION, ROLE_ADMIN)
 
 
 def _verifier_username(username: str) -> str:
@@ -159,6 +165,18 @@ def exiger_lecture(
     utilisateur: Annotated[Utilisateur, Depends(utilisateur_courant)],
 ) -> Utilisateur:
     """Autorise tout compte actif (rôle ``reader`` ou ``admin``)."""
+    return utilisateur
+
+
+def exiger_exploitation(
+    utilisateur: Annotated[Utilisateur, Depends(utilisateur_courant)],
+) -> Utilisateur:
+    """Exige le rôle ``operator`` ou ``admin`` ; renvoie 403 sinon."""
+    if not utilisateur.est_exploitant:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Droits insuffisants : rôle exploitation ou administration requis",
+        )
     return utilisateur
 
 

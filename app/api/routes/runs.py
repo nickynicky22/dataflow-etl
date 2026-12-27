@@ -5,12 +5,13 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Response
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_db
+from app.extractors import FileImportError
 from app.loaders import ChargementError, reprendre_lots
 from app.models import Pipeline, PipelineRun
 from app.runs import (
@@ -19,8 +20,15 @@ from app.runs import (
     logs_synthetiques,
     volumes_run,
 )
+from app.runs.execution import RunDejaEnCoursError, RunExecutionError, executer_run_complet
 from app.runs.rapport import generer_rapport_html
-from app.security.auth import Utilisateur, exiger_admin, exiger_lecture
+from app.runs.rapport_pdf import generer_rapport_pdf
+from app.security.auth import (
+    Utilisateur,
+    exiger_admin,
+    exiger_exploitation,
+    exiger_lecture,
+)
 
 # Tout le routeur exige un compte actif (lecture ou administration) ;
 # la reprise de lot exige en plus le rôle administration.
@@ -29,6 +37,7 @@ router = APIRouter(tags=["runs"], dependencies=[Depends(exiger_lecture)])
 StatutRun = Literal["pending", "running", "success", "partial", "failed"]
 DbSession = Annotated[Session, Depends(get_db)]
 UtilisateurAdmin = Annotated[Utilisateur, Depends(exiger_admin)]
+UtilisateurExploitation = Annotated[Utilisateur, Depends(exiger_exploitation)]
 
 
 class RunVolumes(BaseModel):
@@ -182,6 +191,24 @@ def erreurs_run_csv(run_id: int, db: DbSession) -> Response:
 
 
 @router.get(
+    "/runs/{run_id}/report.pdf",
+    summary="Exporter le rapport qualité du run en PDF",
+)
+def rapport_run_pdf(run_id: int, db: DbSession) -> Response:
+    """Exporte un rapport PDF lisible par une personne non technique."""
+    contenu = generer_rapport_pdf(db, run_id)
+    if contenu is None:
+        raise HTTPException(status_code=404, detail=f"Run introuvable : {run_id}")
+    return Response(
+        content=contenu,
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": f'attachment; filename="rapport_qualite_run_{run_id}.pdf"',
+        },
+    )
+
+
+@router.get(
     "/runs/{run_id}/report.html",
     summary="Exporter le rapport qualité du run en HTML",
 )
@@ -200,11 +227,40 @@ def rapport_run_html(run_id: int, db: DbSession) -> Response:
 
 
 @router.post(
+    "/runs",
+    response_model=RunDetail,
+    status_code=201,
+    summary="Lancer un run complet (exploitation)",
+)
+def lancer_run(request: Request, db: DbSession, _exploitant: UtilisateurExploitation) -> RunDetail:
+    """Lance le fichier planifié à la demande ; refusé si un run est déjà en cours."""
+    settings = request.app.state.settings
+    try:
+        resultat = executer_run_complet(
+            db,
+            settings.scheduler_input_path,
+            pipeline_nom=settings.scheduler_pipeline,
+            source_nom=settings.scheduler_source,
+            origine="manuel",
+            batch_size=settings.scheduler_batch_size,
+        )
+    except RunDejaEnCoursError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except (FileImportError, RunExecutionError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    db.expire_all()
+    run = db.get(PipelineRun, resultat.run_id)
+    if run is None:  # pragma: no cover - le run vient d'être créé
+        raise HTTPException(status_code=404, detail=f"Run introuvable : {resultat.run_id}")
+    return _detail_run(db, run, _nom_pipeline(db, run.pipeline_id))
+
+
+@router.post(
     "/runs/{run_id}/resume",
     response_model=RunDetail,
     summary="Reprendre les lots en échec d'un run",
 )
-def reprendre_run(run_id: int, db: DbSession, _admin: UtilisateurAdmin) -> RunDetail:
+def reprendre_run(run_id: int, db: DbSession, _exploitant: UtilisateurExploitation) -> RunDetail:
     """Rejoue uniquement les lots en échec, sans doublon."""
     run = db.get(PipelineRun, run_id)
     if run is None:

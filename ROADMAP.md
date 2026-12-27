@@ -161,7 +161,30 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 - ✅ README, ROADMAP et ADR 0009 à jour
 
 - ✅ APScheduler + verrou anti-concurrence
-- ⬜ Export PDF, rôles et rétention automatisée
+
+### Semaine 2 — Rapport PDF, rôles fins et rétention (terminée)
+
+- ✅ Rapport qualité PDF (`app/runs/rapport_pdf.py`, ReportLab) : page de résumé
+  en langage simple, chiffres clés expliqués, glossaire (run, ligne brute, ligne
+  validée, rejet, règle qualité, lignée, SCD2), rejets par règle et par champ
+  avec exemple de ligne fautive, deux graphiques, lignée simple des ventes et
+  conclusion avec actions ; en-tête, pied de page, date et `Page X / Y`
+- ✅ Export disponible par l'API (`GET /api/v1/runs/{id}/report.pdf`) et la CLI
+  (`dataflow report <run_id> --output <fichier>`) ; bouton PDF sur l'écran détail
+- ✅ Trois rôles : `reader` (lecture), `operator` (lecture, lancement
+  `POST /api/v1/runs`, reprise de lot) et `admin` (tout, plus comptes) ;
+  migration `0008` réversible, refus 403 explicite et testé par rôle
+- ✅ Rétention automatisée : durées configurables pour fichiers importés, lignes
+  brutes et runs (`DATAFLOW_RETENTION_*`), tâche quotidienne à 03:00, commande
+  `dataflow retention [--dry-run]`, garde systématique de la lignée des ventes
+  conservées ; documentée dans `docs/retention.md`
+- ✅ PDF de démonstration réel sur le run 126 (1 000 lignes) :
+  `docs/rapports/rapport_qualite_run_126.pdf`
+- ✅ Tests : contenu et validité du PDF (pypdf), droits par rôle, refus du
+  lancement, rétention (garde de lignée, suppression, mode audit), migration
+  `0008` `downgrade` puis `upgrade` ; `ruff`, `ruff format --check`, `mypy`,
+  `pytest` verts, `git status` propre
+- ✅ README, ROADMAP et ADR 0010 à jour
 - ⬜ Lignée visuelle et vue impact
 - ⬜ Chargement incrémental et alimentation quotidienne de StockMind-AI
 - ⬜ Alertes e-mail/Slack, métriques Prometheus `/metrics`

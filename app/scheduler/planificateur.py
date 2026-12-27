@@ -18,9 +18,11 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.config import Settings, get_settings
 from app.db.session import get_session_factory
+from app.retention import purger_retention
 from app.runs.execution import RunDejaEnCoursError, RunExecutionError, executer_run_complet
 
 ID_TACHE = "dataflow-run-planifie"
+ID_TACHE_RETENTION = "dataflow-retention-nettoyage"
 logger = logging.getLogger("app.scheduler")
 
 
@@ -58,6 +60,33 @@ def executer_run_planifie() -> None:
         session.close()
 
 
+def executer_nettoyage_retention() -> None:
+    """Purge les données plus anciennes que les durées configurées."""
+    settings = get_settings()
+    if not settings.retention_enabled:
+        return
+    session = get_session_factory()()
+    try:
+        rapport = purger_retention(
+            session,
+            jours_fichiers=settings.retention_import_files_days,
+            jours_lignes_brutes=settings.retention_raw_records_days,
+            jours_runs=settings.retention_runs_days,
+        )
+        logger.info(
+            "Rétention appliquée : %d run(s), %d fichier(s), %d ligne(s) brute(s) supprimé(s)",
+            rapport.runs_supprimes,
+            rapport.fichiers_supprimes,
+            rapport.lignes_brutes_supprimees,
+            extra={"event": "retention_cleanup"},
+        )
+    except SQLAlchemyError as exc:
+        session.rollback()
+        logger.error("Rétention en échec : %s", exc, extra={"event": "retention_cleanup_failed"})
+    finally:
+        session.close()
+
+
 def installer_tache(
     planificateur: BackgroundScheduler,
     settings: Settings,
@@ -81,14 +110,40 @@ def installer_tache(
     )
 
 
+def installer_tache_retention(
+    planificateur: BackgroundScheduler,
+    settings: Settings,
+    *,
+    tache: Callable[[], None] | None = None,
+) -> Job:
+    """Installe la tâche quotidienne de rétention (identifiant stable)."""
+    return planificateur.add_job(
+        tache or executer_nettoyage_retention,
+        trigger=CronTrigger(
+            hour=settings.retention_hour,
+            minute=settings.retention_minute,
+            timezone=settings.scheduler_timezone,
+        ),
+        id=ID_TACHE_RETENTION,
+        name="Rétention DataFlow",
+        replace_existing=True,
+        coalesce=True,
+        max_instances=1,
+        misfire_grace_time=3600,
+    )
+
+
 def construire_planificateur(
     settings: Settings,
     *,
     tache: Callable[[], None] | None = None,
+    tache_retention: Callable[[], None] | None = None,
 ) -> BackgroundScheduler:
-    """Construit un planificateur en mémoire avec la tâche installée."""
+    """Construit un planificateur en mémoire avec les tâches installées."""
     planificateur = BackgroundScheduler(timezone=settings.scheduler_timezone)
     installer_tache(planificateur, settings, tache=tache)
+    if settings.retention_enabled:
+        installer_tache_retention(planificateur, settings, tache=tache_retention)
     return planificateur
 
 

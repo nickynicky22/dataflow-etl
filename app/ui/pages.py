@@ -405,7 +405,8 @@ def rendre_detail_run(session: Session, run_id: int) -> str | None:
         f'<div class="cartes">{cartes}</div>'
         f"{meta}"
         '<div class="boutons">'
-        f'<a class="bouton" href="/api/v1/runs/{detail.id}/report.html">Rapport qualité (HTML)</a>'
+        f'<a class="bouton" href="/api/v1/runs/{detail.id}/report.pdf">Rapport qualité (PDF)</a>'
+        f'<a class="bouton secondaire" href="/api/v1/runs/{detail.id}/report.html">Rapport qualité (HTML)</a>'
         f'<a class="bouton secondaire" href="/api/v1/runs/{detail.id}/errors.csv">Erreurs (CSV)</a>'
         '<a class="bouton secondaire" href="/ui/runs">Retour à l\'historique</a>'
         "</div>"

@@ -14,6 +14,7 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 
+from app.config import get_settings
 from app.contracts import ContractError, charger_contrat, detecter_derive_fichier
 from app.db.session import get_session_factory
 from app.extractors import FileImportError
@@ -23,8 +24,10 @@ from app.logging_config import (
     set_correlation_id,
 )
 from app.models import Pipeline, PipelineRun
+from app.retention import purger_retention
 from app.runs import volumes_run
 from app.runs.execution import RunDejaEnCoursError, RunExecutionError, executer_run_complet
+from app.runs.rapport_pdf import generer_rapport_pdf
 from app.security import (
     ROLES,
     AuthError,
@@ -77,7 +80,25 @@ def _construire_parseur() -> argparse.ArgumentParser:
     cmd_contract.add_argument("fichier", help="Chemin du fichier CSV ou XLSX reçu.")
     cmd_contract.add_argument("--json", action="store_true", help="Sortie JSON.")
 
-    cmd_user = sous.add_parser("user", help="Gérer les comptes et rôles (reader, admin).")
+    cmd_report = sous.add_parser("report", help="Exporter le rapport qualité d'un run en PDF.")
+    cmd_report.add_argument("run_id", type=int, help="Identifiant du run.")
+    cmd_report.add_argument(
+        "--output",
+        default=None,
+        help="Fichier PDF de sortie (défaut : rapport_qualite_run_<id>.pdf).",
+    )
+
+    cmd_retention = sous.add_parser(
+        "retention", help="Appliquer la rétention des données anciennes."
+    )
+    cmd_retention.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Afficher ce qui serait supprimé, sans rien supprimer.",
+    )
+    cmd_retention.add_argument("--json", action="store_true", help="Sortie JSON.")
+
+    cmd_user = sous.add_parser("user", help="Gérer les comptes et rôles (reader, operator, admin).")
     user_sub = cmd_user.add_subparsers(dest="action_user", required=True)
     user_create = user_sub.add_parser("create", help="Créer un compte.")
     user_create.add_argument("username", help="Nom d'utilisateur.")
@@ -222,6 +243,73 @@ def commande_contract(args: argparse.Namespace) -> int:
         reset_correlation_id(jeton)
 
 
+def commande_report(args: argparse.Namespace) -> int:
+    """Génère le rapport PDF d'un run et écrit le fichier demandé."""
+    session = get_session_factory()()
+    try:
+        contenu = generer_rapport_pdf(session, args.run_id)
+        if contenu is None:
+            print(f"Erreur : run introuvable : {args.run_id}", file=sys.stderr)
+            return 1
+        destination = Path(args.output or f"rapport_qualite_run_{args.run_id}.pdf")
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(contenu)
+        _imprimer_json(
+            {
+                "run_id": args.run_id,
+                "chemin": str(destination.resolve()),
+                "taille_octets": len(contenu),
+            }
+        )
+        return 0
+    except SQLAlchemyError as exc:
+        session.rollback()
+        print(f"Erreur base de données : {exc}", file=sys.stderr)
+        return 1
+    finally:
+        session.close()
+
+
+def commande_retention(args: argparse.Namespace) -> int:
+    """Applique (ou simule) la purge des données trop anciennes."""
+    settings = get_settings()
+    session = get_session_factory()()
+    try:
+        rapport = purger_retention(
+            session,
+            jours_fichiers=settings.retention_import_files_days,
+            jours_lignes_brutes=settings.retention_raw_records_days,
+            jours_runs=settings.retention_runs_days,
+            appliquer=not bool(args.dry_run),
+        )
+    except SQLAlchemyError as exc:
+        session.rollback()
+        print(f"Erreur base de données : {exc}", file=sys.stderr)
+        return 1
+    finally:
+        session.close()
+    donnees = rapport.to_dict()
+    if args.json:
+        _imprimer_json(donnees)
+        return 0
+    action = "simulation" if args.dry_run else "appliquée"
+    print(
+        f"Rétention {action} (seuils : fichiers {rapport.seuil_fichiers.date()}, "
+        f"lignes brutes {rapport.seuil_lignes_brutes.date()}, "
+        f"runs {rapport.seuil_runs.date()})"
+    )
+    print(
+        f"Runs supprimés : {rapport.runs_supprimes} "
+        f"(gardés pour lignée : {rapport.runs_gardes_pour_lignee})"
+    )
+    print(
+        f"Fichiers supprimés : {rapport.fichiers_supprimes} "
+        f"(gardés pour lignée : {rapport.fichiers_gardes_pour_lignee})"
+    )
+    print(f"Lignes brutes supprimées : {rapport.lignes_brutes_supprimees}")
+    return 0
+
+
 def _mot_de_passe_depuis_args(args: argparse.Namespace) -> str:
     """Lit le mot de passe dans --password ou le demande sans écho."""
     valeur = args.password
@@ -304,6 +392,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         return commande_history(args)
     if args.commande == "contract":
         return commande_contract(args)
+    if args.commande == "report":
+        return commande_report(args)
+    if args.commande == "retention":
+        return commande_retention(args)
     if args.commande == "user":
         return commande_user(args)
     print(f"Commande inconnue : {args.commande}", file=sys.stderr)

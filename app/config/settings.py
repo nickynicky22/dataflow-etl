@@ -72,6 +72,14 @@ class Settings(BaseSettings):
     scheduler_source: str = "source-planifiee"
     scheduler_batch_size: int = Field(default=5000, ge=1)
 
+    # Rétention automatisée (V2, semaine 2) : durées en jours, 0 = immédiat.
+    retention_enabled: bool = True
+    retention_hour: int = Field(default=3, ge=0, le=23)
+    retention_minute: int = Field(default=0, ge=0, le=59)
+    retention_import_files_days: int = Field(default=90, ge=0)
+    retention_raw_records_days: int = Field(default=30, ge=0)
+    retention_runs_days: int = Field(default=180, ge=0)
+
     @field_validator("database_url")
     @classmethod
     def normaliser_url_base(cls, valeur: str) -> str:

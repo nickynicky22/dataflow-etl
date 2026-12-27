@@ -12,10 +12,10 @@ Cas d'usage de démonstration : consolidation des ventes d'une PME à partir de
 plusieurs sources hétérogènes, avec un jeu de 1 000 lignes volontairement sales
 (doublons, dates invalides, quantités négatives, devises inconnues…).
 
-**État : MVP `v1.0` livré, V2 en cours.** Semaine 1 de la V2 terminée :
-exécution quotidienne planifiée (APScheduler), verrou anti-concurrence PostgreSQL,
-origine des runs (`manuel`, `cli`, `planifie`). Suite `pytest`, `ruff` et
-`mypy --strict` verts, CI GitHub Actions.
+**État : MVP `v1.0` livré, V2 en cours.** Semaines 1 et 2 de la V2 terminées :
+exécution quotidienne planifiée avec verrou anti-concurrence, rapport qualité PDF
+lisible par tous, trois rôles (`reader`, `operator`, `admin`) et rétention
+automatisée. Suite `pytest`, `ruff` et `mypy --strict` verts, CI GitHub Actions.
 
 ---
 
@@ -24,9 +24,9 @@ origine des runs (`manuel`, `cli`, `planifie`). Suite `pytest`, `ruff` et
 | Compétence | Preuve dans le dépôt |
 | --- | --- |
 | **Data Engineering** | Pipeline extract → transform → load : zone brute `raw_records` avec checksum SHA-256, typage Pydantic strict, 10 règles qualité modulaires, upsert idempotent par clé métier, lots transactionnels de 5 000, SCD2 clients/produits, reprise ciblée d'un lot en échec |
-| **Data Analyst / qualité** | Indicateurs par run (taux de rejet global, par règle, par champ, avertissements), rejets motivés avec champ et valeur brute, export CSV des erreurs, rapport qualité HTML autonome avec lignée simple vente → brut → run → fichier |
+| **Data Analyst / qualité** | Indicateurs par run (taux de rejet global, par règle, par champ, avertissements), rejets motivés avec champ et valeur brute, export CSV des erreurs, rapport qualité HTML et **rapport PDF** (résumé simple, chiffres expliqués, glossaire, graphiques, lignée, actions) |
 | **Full Stack / API** | API REST versionnée `/api/v1` (runs, logs, CSV, lignée, reprise, identité), 5 écrans web serveur responsive sans build front, CLI `dataflow` native Windows, contrats de données JSON versionnés et détection de dérive |
-| **Fiabilité / exploitation** | Exécution planifiée quotidienne (APScheduler) avec verrou anti-concurrence `pg_try_advisory_lock`, authentification HTTP Basic et rôles lecture/administration, en-têtes de sécurité, limitation de débit, logs JSON avec `correlation_id`, migrations Alembic réversibles (0001→0007), sauvegarde/restauration `pg_dump`/`pg_restore` testées, benchmark 100 000 lignes publié, CI GitHub Actions |
+| **Fiabilité / exploitation** | Exécution planifiée quotidienne (APScheduler) avec verrou anti-concurrence `pg_try_advisory_lock`, rétention automatisée des données anciennes sans casser la lignée, authentification HTTP Basic et rôles lecture/exploitation/administration, en-têtes de sécurité, limitation de débit, logs JSON avec `correlation_id`, migrations Alembic réversibles (0001→0008), sauvegarde/restauration testées, benchmark 100 000 lignes publié, CI GitHub Actions |
 
 ---
 
@@ -56,11 +56,11 @@ API REST paginée ───┘                  │
 - **Application** : `app/main.py` (FastAPI, middlewares corrélation / sécurité /
   débit), `app/api/` (routes), `app/security/` (comptes, rôles, limiteur),
   `app/extractors/`, `app/transform/`, `app/quality/`, `app/loaders/`,
-  `app/runs/` (dont `execution.py`, chemin commun CLI/planificateur),
-  `app/scheduler/`, `app/contracts/`, `app/ui/`, `app/cli.py`, `app/sauvegarde.py`.
-- **Données** : PostgreSQL (`dataflow_etl`), migrations `migrations/versions/0001..0007`.
+  `app/runs/` (dont `execution.py` et `rapport_pdf.py`), `app/scheduler/`,
+  `app/retention.py`, `app/contracts/`, `app/ui/`, `app/cli.py`, `app/sauvegarde.py`.
+- **Données** : PostgreSQL (`dataflow_etl`), migrations `migrations/versions/0001..0008`.
 - **Contrats** : `contracts/{clients,produits,ventes}.v1.json`.
-- **Décisions** : 9 ADR courts dans `docs/adr/`.
+- **Décisions** : 10 ADR courts dans `docs/adr/`.
 
 ---
 
@@ -100,6 +100,7 @@ python -m alembic upgrade head
 
 # 3. Comptes (authentification obligatoire sur /ui et /api/v1)
 dataflow --log-level ERROR user create admin --role admin          # mot de passe masqué
+dataflow --log-level ERROR user create exploitation --role operator
 dataflow --log-level ERROR user create lecteur --role reader
 
 # 4. Lancer l'API et l'interface
@@ -116,8 +117,10 @@ dataflow history --limit 10
 ```
 
 Limites de débit et rôles par défaut : 120 requêtes / 60 s par adresse
-(configurable par `DATAFLOW_RATE_LIMIT_*`). `reader` consulte, `admin` peut aussi
-reprendre un lot (`POST /api/v1/runs/{id}/resume`) et lister les comptes.
+(configurable par `DATAFLOW_RATE_LIMIT_*`). Trois rôles : `reader` consulte les
+écrans et l'API ; `operator` peut en plus lancer un run (`POST /api/v1/runs`) et
+reprendre un lot (`POST /api/v1/runs/{id}/resume`) ; `admin` gère aussi les
+comptes (`GET /api/v1/auth/users`).
 
 Exécution planifiée (V2) : au démarrage du serveur, une tâche APScheduler lance
 un run complet chaque jour à 02:00 UTC sur `data/demo/sales_dirty.csv`. La tâche
@@ -128,6 +131,19 @@ dans `.env` : `DATAFLOW_SCHEDULER_ENABLED`, `DATAFLOW_SCHEDULER_HOUR`,
 `DATAFLOW_SCHEDULER_INPUT_FILE`, `DATAFLOW_SCHEDULER_PIPELINE`,
 `DATAFLOW_SCHEDULER_SOURCE`, `DATAFLOW_SCHEDULER_BATCH_SIZE`. L'origine de chaque
 run (`manuel`, `cli`, `planifie`) est visible dans l'API et sur `/ui/runs`.
+
+Rapport qualité PDF et rétention (V2) :
+
+```bash
+dataflow report 126 --output docs/rapports/rapport_qualite_run_126.pdf
+dataflow retention --dry-run      # montre ce qui serait supprimé
+```
+
+Le rapport PDF contient un résumé en langage simple, les chiffres clés expliqués,
+un glossaire, deux graphiques, les rejets par règle et par champ avec exemples,
+la lignée simple des ventes et des actions concrètes. La rétention tourne chaque
+jour à 03:00 par défaut (`DATAFLOW_RETENTION_*`) et garde toute donnée reliée à
+une vente conservée ; voir [docs/retention.md](docs/retention.md).
 
 Vérifier la qualité :
 
@@ -144,10 +160,12 @@ Vérifier la qualité :
 - Écrans : `/ui`, `/ui/sources`, `/ui/pipeline`, `/ui/runs`, `/ui/runs/{id}` (authentifiés)
 - API runs (authentifiée) : `GET /api/v1/runs`, `GET /api/v1/runs/{id}`,
   `GET /api/v1/runs/{id}/logs`, `GET /api/v1/runs/{id}/errors.csv`,
-  `GET /api/v1/runs/{id}/report.html`, `POST /api/v1/runs/{id}/resume` (admin),
+  `GET /api/v1/runs/{id}/report.html`, `GET /api/v1/runs/{id}/report.pdf`,
+  `POST /api/v1/runs` (operator), `POST /api/v1/runs/{id}/resume` (operator),
   `GET /api/v1/sales/{business_key}/lineage`, `GET /api/v1/auth/me`,
   `GET /api/v1/auth/users` (admin)
-- CLI : `dataflow run`, `validate`, `history`, `contract`, `user`
+- CLI : `dataflow run`, `validate`, `history`, `contract`, `report`, `retention`,
+  `user`
 
 ---
 
@@ -158,23 +176,28 @@ Vérifier la qualité :
   machine, temps par étape, débit, mémoire.
 - [docs/backup_restore.md](docs/backup_restore.md) — procédure `pg_dump` /
   `pg_restore` testée, objectifs **RPO 24 h / RTO 2 h**.
+- [docs/retention.md](docs/retention.md) — ce qui est supprimé et ce qui est
+  gardé par la rétention.
+- [docs/rapports/rapport_qualite_run_126.pdf](docs/rapports/rapport_qualite_run_126.pdf)
+  — exemple réel de rapport PDF sur le run de démonstration (1 000 lignes).
 - [docs/demo_script.md](docs/demo_script.md) — scénario de démo vidéo minuté
   (2 min 45), écrans et texte à dire.
 - [docs/data_dictionary.md](docs/data_dictionary.md) — colonnes, types, clés
   métier et règles Q1 à Q10.
 - [docs/adr/](docs/adr/) — décisions d'architecture, dont
   [0008 — sécurité, rôles, sauvegarde et livraison](docs/adr/0008-securite-sauvegarde-livraison.md)
-  et [0009 — planificateur, verrou et origine des runs](docs/adr/0009-planificateur-verrou-origine.md).
+  [0009 — planificateur, verrou et origine des runs](docs/adr/0009-planificateur-verrou-origine.md)
+  et [0010 — rapport PDF, rôles et rétention](docs/adr/0010-rapport-pdf-roles-retention.md).
 - `contracts/` — contrats de données versionnés (clients, produits, ventes) et
   détection de dérive via `dataflow contract ventes <fichier>`.
 - `data/demo/` — jeu sale `sales_dirty.csv` (1 000 lignes) et sortie propre
   attendue `sales_clean.csv` (890 lignes), génération déterministe.
 
-## Schéma PostgreSQL (migration `0007`, head)
+## Schéma PostgreSQL (migration `0008`, head)
 
 | Table | Rôle |
 | --- | --- |
-| `app_users` | Comptes locaux (`reader`/`admin`), empreinte scrypt, actif/inactif |
+| `app_users` | Comptes locaux (`reader`/`operator`/`admin`), empreinte scrypt, actif/inactif |
 | `data_sources`, `pipelines` | Sources déclarées et pipelines rattachés |
 | `pipeline_runs` | Exécutions, volumes, erreurs, rapports JSON, `correlation_id`, `run_logs`, origine (`trigger_origin`) |
 | `import_files`, `raw_records` | Fichiers importés (checksum SHA-256 unique) et lignes brutes |
@@ -185,7 +208,7 @@ Vérifier la qualité :
 Migrations réversibles (`downgrade base` puis `upgrade head` vérifiés en CI et en
 test) : `0001` socle, `0002` schéma, `0003` transformation/qualité, `0004`
 chargement/SCD2, `0005` suivi/lignée, `0006` authentification, `0007` origine
-des runs.
+des runs, `0008` rôle exploitation.
 
 ## Limites connues du MVP
 
@@ -193,7 +216,9 @@ des runs.
   processus pour la limitation de débit (Redis hors périmètre MVP).
 - Le planificateur est en mémoire : il ne rattrape pas les exécutions manquées
   quand le serveur est arrêté, et un seul processus sert la limitation de débit.
-  Pas de chargement incrémental ni d'alertes : prévus en V2 dans la
+- La rétention ne supprime jamais une vente ; elle garde les fichiers, lignes
+  brutes et runs dont dépend une vente conservée.
+- Pas de chargement incrémental ni d'alertes : prévus en V2 dans la
   [ROADMAP](ROADMAP.md).
 - Les sauvegardes `pg_dump` ne contiennent pas les rôles globaux PostgreSQL.
 

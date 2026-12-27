@@ -13,12 +13,15 @@ from app.db.base import Base
 class AppUser(Base):
     """Compte local : identifiant, empreinte de mot de passe et rôle.
 
-    Rôles : ``reader`` (lecture seule) et ``admin`` (lecture, reprise de lot,
-    gestion des comptes). Les mots de passe ne sont jamais stockés en clair.
+    Rôles : ``reader`` (lecture seule), ``operator`` (lecture, lancement et
+    reprise d'un lot) et ``admin`` (tout, plus la gestion des comptes). Les mots
+    de passe ne sont jamais stockés en clair.
     """
 
     __tablename__ = "app_users"
-    __table_args__ = (CheckConstraint("role IN ('reader', 'admin')", name="ck_app_users_role"),)
+    __table_args__ = (
+        CheckConstraint("role IN ('reader', 'operator', 'admin')", name="ck_app_users_role"),
+    )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
     username: Mapped[str] = mapped_column(String(100), nullable=False, unique=True)

@@ -27,10 +27,12 @@ from app.runs.execution import (
 )
 from app.scheduler import (
     ID_TACHE,
+    ID_TACHE_RETENTION,
     arreter_planificateur,
     construire_planificateur,
     demarrer_planificateur,
     installer_tache,
+    installer_tache_retention,
 )
 from apscheduler.schedulers.background import BackgroundScheduler
 from apscheduler.triggers.cron import CronTrigger
@@ -85,20 +87,25 @@ def test_reinstallation_au_demarrage_sans_doublon() -> None:
     settings = charger_settings()
     installer_tache(planificateur, settings)
     installer_tache(planificateur, settings)
+    installer_tache_retention(planificateur, settings)
+    installer_tache_retention(planificateur, settings)
     # Les ajouts avant démarrage sont fusionnés par identifiant au démarrage.
     planificateur.start(paused=True)
     try:
         jobs = planificateur.get_jobs()
     finally:
         planificateur.shutdown(wait=False)
-    assert len(jobs) == 1
-    assert jobs[0].id == ID_TACHE
+    assert len(jobs) == 2
+    assert {job.id for job in jobs} == {ID_TACHE, ID_TACHE_RETENTION}
 
 
 def test_planificateur_desactivable() -> None:
     assert demarrer_planificateur(charger_settings(scheduler_enabled=False)) is None
     assert demarrer_planificateur(charger_settings(environment="ci")) is None
     arreter_planificateur(None)
+
+    sans_retention = construire_planificateur(charger_settings(retention_enabled=False))
+    assert [job.id for job in sans_retention.get_jobs()] == [ID_TACHE]
 
 
 def test_lifespan_installe_la_tache_au_demarrage_et_l_arrete() -> None:
@@ -108,8 +115,9 @@ def test_lifespan_installe_la_tache_au_demarrage_et_l_arrete() -> None:
             planificateur = application.state.planificateur
             assert isinstance(planificateur, BackgroundScheduler)
             assert planificateur.running
-            assert len(planificateur.get_jobs()) == 1
+            assert len(planificateur.get_jobs()) == 2
             assert planificateur.get_job(ID_TACHE) is not None
+            assert planificateur.get_job(ID_TACHE_RETENTION) is not None
         assert not planificateur.running
 
 

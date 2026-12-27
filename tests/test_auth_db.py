@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import uuid
 from collections.abc import Iterator
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -114,8 +115,9 @@ def client(session_db: Session) -> Iterator[TestClient]:
 
 @pytest.fixture
 def comptes(session_db: Session) -> Iterator[dict[str, dict[str, Any]]]:
-    """Crée un compte lecture, un compte admin et un compte désactivé."""
+    """Crée un compte par rôle, plus un compte désactivé."""
     lecture = creer_utilisateur_test(session_db, role="reader")
+    exploitation = creer_utilisateur_test(session_db, role="operator")
     admin = creer_utilisateur_test(session_db, role="admin")
     inactif = creer_utilisateur_test(session_db, role="reader")
     compte_inactif = session_db.query(AppUser).filter_by(username=inactif[0]).one()
@@ -126,6 +128,11 @@ def comptes(session_db: Session) -> Iterator[dict[str, dict[str, Any]]]:
             "username": lecture[0],
             "password": lecture[1],
             "headers": entetes_basiques(*lecture),
+        },
+        "exploitation": {
+            "username": exploitation[0],
+            "password": exploitation[1],
+            "headers": entetes_basiques(*exploitation),
         },
         "admin": {
             "username": admin[0],
@@ -183,7 +190,47 @@ def test_role_lecture_autorise_la_consultation_mais_pas_l_administration(
     assert client.get("/api/v1/auth/users", headers=entetes).status_code == 403
     refus = client.post("/api/v1/runs/999999999/resume", headers=entetes)
     assert refus.status_code == 403
-    assert "administration" in refus.json()["detail"]
+    assert "exploitation" in refus.json()["detail"]
+    refus_lancement = client.post("/api/v1/runs", headers=entetes)
+    assert refus_lancement.status_code == 403
+    assert "exploitation" in refus_lancement.json()["detail"]
+
+
+def test_role_exploitation_lance_et_reprend_mais_ne_gere_pas_les_comptes(
+    client: TestClient, comptes: dict[str, dict[str, Any]]
+) -> None:
+    entetes = comptes["exploitation"]["headers"]
+    assert client.get("/api/v1/auth/me", headers=entetes).json()["role"] == "operator"
+    assert client.get("/api/v1/runs", headers=entetes).status_code == 200
+    assert client.get("/ui/runs", headers=entetes).status_code == 200
+    # Le contrôle de rôle passe : le run inconnu renvoie 404, pas 403.
+    assert client.post("/api/v1/runs/999999999/resume", headers=entetes).status_code == 404
+    assert client.get("/api/v1/auth/users", headers=entetes).status_code == 403
+
+
+def test_lancement_operator_fichier_absent_renvoie_400(
+    session_db: Session,
+    tmp_path: Path,
+    comptes: dict[str, dict[str, Any]],
+) -> None:
+    application = create_app(
+        charger_settings(
+            environment="ci",
+            scheduler_input_file=tmp_path / "absent.csv",
+        )
+    )
+
+    def _session_test() -> Iterator[Session]:
+        yield session_db
+
+    application.dependency_overrides[get_db] = _session_test
+    try:
+        with TestClient(application) as client:
+            reponse = client.post("/api/v1/runs", headers=comptes["exploitation"]["headers"])
+    finally:
+        application.dependency_overrides.clear()
+    assert reponse.status_code == 400
+    assert "introuvable" in reponse.json()["detail"].lower()
 
 
 def test_role_admin_autorise_l_administration(
@@ -199,6 +246,7 @@ def test_role_admin_autorise_l_administration(
     noms = {compte["username"]: compte["role"] for compte in utilisateurs.json()}
     assert noms[comptes["admin"]["username"]] == "admin"
     assert noms[comptes["lecture"]["username"]] == "reader"
+    assert noms[comptes["exploitation"]["username"]] == "operator"
     assert all("password" not in champ for compte in utilisateurs.json() for champ in compte)
 
     # L'admin passe le contrôle de rôle : le run inconnu renvoie 404, pas 403.

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import uuid
 from collections.abc import Iterator
+from io import BytesIO
 from pathlib import Path
 from typing import Any
 
@@ -29,6 +30,7 @@ from app.models import (
 from app.transform.pipeline import transformer_run
 from app.ui.theme import echapper
 from fastapi.testclient import TestClient
+from pypdf import PdfReader
 from sqlalchemy import delete, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
@@ -255,6 +257,40 @@ def test_export_rapport_qualite_html_avec_indicateurs_et_lignee(
 
 def test_export_rapport_qualite_404(client: TestClient) -> None:
     assert client.get("/api/v1/runs/999999999/report.html").status_code == 404
+    assert client.get("/api/v1/runs/999999999/report.pdf").status_code == 404
+
+
+def test_export_rapport_qualite_pdf_lisible_et_complet(
+    client: TestClient, jeu_run: dict[str, object]
+) -> None:
+    run_id = jeu_run["run_id"]
+    reponse = client.get(f"/api/v1/runs/{run_id}/report.pdf")
+    assert reponse.status_code == 200
+    assert reponse.headers["content-type"].startswith("application/pdf")
+    assert f"rapport_qualite_run_{run_id}.pdf" in reponse.headers["content-disposition"]
+    assert reponse.content.startswith(b"%PDF")
+
+    lecteur = PdfReader(BytesIO(reponse.content))
+    assert len(lecteur.pages) >= 2
+    texte = "\n".join(page.extract_text() or "" for page in lecteur.pages)
+    for attendu in (
+        "Rapport qualité du run",
+        "Résumé en langage simple",
+        "Les chiffres clés, expliqués",
+        "Lignes rejetées",
+        "Taux de rejet",
+        "Glossaire des termes employés",
+        "Ligne brute",
+        "SCD2",
+        "Rejets détaillés par règle",
+        "Exemples de lignes fautives",
+        "Q4",
+        "lignée simple",
+        "Conclusion et actions concrètes",
+        f"Run #{run_id}",
+        "Page 1 /",
+    ):
+        assert attendu in texte, attendu
 
 
 def test_echappement_html() -> None:
