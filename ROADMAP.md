@@ -142,7 +142,25 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 
 ## V2 — 4 semaines
 
-- ⬜ APScheduler + verrou anti-concurrence
+### Semaine 1 — Exécution planifiée (terminée)
+
+- ✅ Planificateur APScheduler intégré : run complet quotidien à 02:00 UTC par
+  défaut, heure/minute/fuseau configurables (`DATAFLOW_SCHEDULER_*`) et
+  désactivable ; réglages dans `.env.example`
+- ✅ Verrou anti-concurrence PostgreSQL (`pg_try_advisory_lock`) commun à la CLI
+  et au planificateur : le second déclenchement est refusé avec un message clair,
+  et le verrou est libéré même si le run plante
+- ✅ Origine du déclenchement (`manuel`, `cli`, `planifie`) sur
+  `pipeline_runs.trigger_origin`, visible dans l'API et sur `/ui/runs` ;
+  migration `0007` réversible testée `downgrade` puis `upgrade`
+- ✅ Réinstallation de la tâche au démarrage sans doublon (identifiant stable,
+  `replace_existing`) et arrêt propre au `shutdown`
+- ✅ Tests : planification par défaut et configurable, refus du second run,
+  libération du verrou après erreur, origine API/UI, réinstallation au démarrage,
+  migration réversible ; `ruff`, `ruff format --check`, `mypy` et `pytest` verts
+- ✅ README, ROADMAP et ADR 0009 à jour
+
+- ✅ APScheduler + verrou anti-concurrence
 - ⬜ Export PDF, rôles et rétention automatisée
 - ⬜ Lignée visuelle et vue impact
 - ⬜ Chargement incrémental et alimentation quotidienne de StockMind-AI

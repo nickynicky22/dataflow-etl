@@ -83,6 +83,7 @@ class PipelineRun(Base):
         BigInteger, ForeignKey("pipelines.id", ondelete="CASCADE"), nullable=False
     )
     status: Mapped[str] = mapped_column(String(20), nullable=False, server_default="pending")
+    trigger_origin: Mapped[str] = mapped_column(String(20), nullable=False, server_default="manuel")
     correlation_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
     run_logs: Mapped[list[dict[str, Any]]] = mapped_column(
         JSONB, nullable=False, server_default=text("'[]'::jsonb")

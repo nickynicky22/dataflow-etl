@@ -8,26 +8,23 @@ import json
 import sys
 import uuid
 from collections.abc import Sequence
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy.orm import Session
 
 from app.contracts import ContractError, charger_contrat, detecter_derive_fichier
 from app.db.session import get_session_factory
-from app.extractors import FileImportError, import_file
-from app.loaders import ChargementError, charger_run
+from app.extractors import FileImportError
 from app.logging_config import (
     configurer_logs,
-    get_correlation_id,
     reset_correlation_id,
     set_correlation_id,
 )
-from app.models import DataSource, Pipeline, PipelineRun
-from app.runs import ajouter_log_run, volumes_run
+from app.models import Pipeline, PipelineRun
+from app.runs import volumes_run
+from app.runs.execution import RunDejaEnCoursError, RunExecutionError, executer_run_complet
 from app.security import (
     ROLES,
     AuthError,
@@ -36,7 +33,6 @@ from app.security import (
     desactiver_utilisateur,
     lister_utilisateurs,
 )
-from app.transform.pipeline import TransformationError, transformer_run
 from app.transform.validation import valider_fichier
 
 STATUTS = ("pending", "running", "success", "partial", "failed")
@@ -102,88 +98,38 @@ def _imprimer_json(charge: dict[str, Any]) -> None:
     print(json.dumps(charge, ensure_ascii=False, indent=2, default=str))
 
 
-def _obtenir_pipeline(session: Session, source_nom: str, pipeline_nom: str) -> Pipeline:
-    source = session.scalar(select(DataSource).where(DataSource.name == source_nom))
-    if source is None:
-        source = DataSource(
-            name=source_nom,
-            source_type="file",
-            description="Source créée par la CLI dataflow",
-        )
-        session.add(source)
-        session.flush()
-    pipeline = session.scalar(select(Pipeline).where(Pipeline.name == pipeline_nom))
-    if pipeline is None:
-        pipeline = Pipeline(name=pipeline_nom, data_source_id=source.id)
-        session.add(pipeline)
-        session.flush()
-    return pipeline
-
-
 def commande_run(args: argparse.Namespace) -> int:
     """Exécute le pipeline complet sur un fichier et affiche le bilan."""
     fichier = Path(args.fichier)
     if not fichier.exists():
         print(f"Erreur : fichier introuvable : {fichier}", file=sys.stderr)
         return 1
-    correlation_id = args.correlation_id or get_correlation_id() or uuid.uuid4().hex
-    jeton = set_correlation_id(correlation_id)
     session = get_session_factory()()
     try:
-        pipeline = _obtenir_pipeline(session, args.source, args.pipeline)
-        run = PipelineRun(
-            pipeline_id=pipeline.id,
-            status="pending",
-            force_reprocess=bool(args.force),
-            correlation_id=correlation_id,
-        )
-        session.add(run)
-        session.commit()
-        ajouter_log_run(
+        resultat = executer_run_complet(
             session,
-            run.id,
-            "run_created",
-            f"Run {run.id} créé par la CLI pour {fichier.name}",
-            details={"fichier": str(fichier), "pipeline": args.pipeline},
+            fichier,
+            pipeline_nom=args.pipeline,
+            source_nom=args.source,
+            origine="cli",
+            correlation_id=args.correlation_id or uuid.uuid4().hex,
+            force_reprocess=bool(args.force),
+            batch_size=args.batch_size,
         )
-        session.commit()
-
-        try:
-            rapport_import = import_file(fichier, session, run_id=run.id)
-            rapport_transform = transformer_run(session, run.id)
-            rapport_charge = charger_run(session, run.id, batch_size=args.batch_size)
-        except (FileImportError, TransformationError, ChargementError) as exc:
-            run_echec = session.get(PipelineRun, run.id)
-            if run_echec is not None:
-                run_echec.status = "failed"
-                run_echec.error_message = str(exc)
-                run_echec.finished_at = datetime.now(UTC)
-                ajouter_log_run(session, run.id, "run_failed", str(exc), level="error")
-                session.commit()
-            print(f"Erreur : {exc}", file=sys.stderr)
-            return 1
-
-        session.refresh(run)
-        _imprimer_json(
-            {
-                "run_id": run.id,
-                "pipeline": pipeline.name,
-                "source": args.source,
-                "status": run.status,
-                "correlation_id": run.correlation_id,
-                "import": rapport_import.to_dict(),
-                "transform": rapport_transform.to_dict(),
-                "load": rapport_charge.to_dict(),
-            }
-        )
-        return 0 if run.status == "success" else 1
+        _imprimer_json(resultat.to_dict())
+        return 0 if resultat.status == "success" else 1
+    except RunDejaEnCoursError as exc:
+        print(f"Refusé : {exc}", file=sys.stderr)
+        return 1
+    except (FileImportError, RunExecutionError) as exc:
+        print(f"Erreur : {exc}", file=sys.stderr)
+        return 1
     except SQLAlchemyError as exc:
         session.rollback()
         print(f"Erreur base de données : {exc}", file=sys.stderr)
         return 1
     finally:
         session.close()
-        reset_correlation_id(jeton)
 
 
 def commande_validate(args: argparse.Namespace) -> int:

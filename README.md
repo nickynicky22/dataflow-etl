@@ -1,4 +1,4 @@
-# DataFlow ETL — v1.0
+# DataFlow ETL
 
 > **Des fichiers et API hétérogènes vers une base fiable, contrôlée et rejouable, avec la preuve de chaque chiffre.**
 
@@ -12,8 +12,10 @@ Cas d'usage de démonstration : consolidation des ventes d'une PME à partir de
 plusieurs sources hétérogènes, avec un jeu de 1 000 lignes volontairement sales
 (doublons, dates invalides, quantités négatives, devises inconnues…).
 
-**État : MVP terminé (phases 0 et semaines 1 à 6), tag `v1.0`.** 147 tests pytest,
-`ruff` et `mypy --strict` verts, CI GitHub Actions.
+**État : MVP `v1.0` livré, V2 en cours.** Semaine 1 de la V2 terminée :
+exécution quotidienne planifiée (APScheduler), verrou anti-concurrence PostgreSQL,
+origine des runs (`manuel`, `cli`, `planifie`). Suite `pytest`, `ruff` et
+`mypy --strict` verts, CI GitHub Actions.
 
 ---
 
@@ -24,7 +26,7 @@ plusieurs sources hétérogènes, avec un jeu de 1 000 lignes volontairement sal
 | **Data Engineering** | Pipeline extract → transform → load : zone brute `raw_records` avec checksum SHA-256, typage Pydantic strict, 10 règles qualité modulaires, upsert idempotent par clé métier, lots transactionnels de 5 000, SCD2 clients/produits, reprise ciblée d'un lot en échec |
 | **Data Analyst / qualité** | Indicateurs par run (taux de rejet global, par règle, par champ, avertissements), rejets motivés avec champ et valeur brute, export CSV des erreurs, rapport qualité HTML autonome avec lignée simple vente → brut → run → fichier |
 | **Full Stack / API** | API REST versionnée `/api/v1` (runs, logs, CSV, lignée, reprise, identité), 5 écrans web serveur responsive sans build front, CLI `dataflow` native Windows, contrats de données JSON versionnés et détection de dérive |
-| **Fiabilité / exploitation** | Authentification HTTP Basic et rôles lecture/administration, en-têtes de sécurité, limitation de débit, logs JSON avec `correlation_id`, migrations Alembic réversibles (0001→0006), sauvegarde/restauration `pg_dump`/`pg_restore` testées, benchmark 100 000 lignes publié, CI GitHub Actions |
+| **Fiabilité / exploitation** | Exécution planifiée quotidienne (APScheduler) avec verrou anti-concurrence `pg_try_advisory_lock`, authentification HTTP Basic et rôles lecture/administration, en-têtes de sécurité, limitation de débit, logs JSON avec `correlation_id`, migrations Alembic réversibles (0001→0007), sauvegarde/restauration `pg_dump`/`pg_restore` testées, benchmark 100 000 lignes publié, CI GitHub Actions |
 
 ---
 
@@ -54,10 +56,11 @@ API REST paginée ───┘                  │
 - **Application** : `app/main.py` (FastAPI, middlewares corrélation / sécurité /
   débit), `app/api/` (routes), `app/security/` (comptes, rôles, limiteur),
   `app/extractors/`, `app/transform/`, `app/quality/`, `app/loaders/`,
-  `app/runs/`, `app/contracts/`, `app/ui/`, `app/cli.py`, `app/sauvegarde.py`.
-- **Données** : PostgreSQL (`dataflow_etl`), migrations `migrations/versions/0001..0006`.
+  `app/runs/` (dont `execution.py`, chemin commun CLI/planificateur),
+  `app/scheduler/`, `app/contracts/`, `app/ui/`, `app/cli.py`, `app/sauvegarde.py`.
+- **Données** : PostgreSQL (`dataflow_etl`), migrations `migrations/versions/0001..0007`.
 - **Contrats** : `contracts/{clients,produits,ventes}.v1.json`.
-- **Décisions** : 8 ADR courts dans `docs/adr/`.
+- **Décisions** : 9 ADR courts dans `docs/adr/`.
 
 ---
 
@@ -116,6 +119,16 @@ Limites de débit et rôles par défaut : 120 requêtes / 60 s par adresse
 (configurable par `DATAFLOW_RATE_LIMIT_*`). `reader` consulte, `admin` peut aussi
 reprendre un lot (`POST /api/v1/runs/{id}/resume`) et lister les comptes.
 
+Exécution planifiée (V2) : au démarrage du serveur, une tâche APScheduler lance
+un run complet chaque jour à 02:00 UTC sur `data/demo/sales_dirty.csv`. La tâche
+se réinstalle sans doublon (identifiant stable) et ne tourne jamais en parallèle
+d'un autre run : un verrou PostgreSQL refuse le second déclenchement. Réglages
+dans `.env` : `DATAFLOW_SCHEDULER_ENABLED`, `DATAFLOW_SCHEDULER_HOUR`,
+`DATAFLOW_SCHEDULER_MINUTE`, `DATAFLOW_SCHEDULER_TIMEZONE`,
+`DATAFLOW_SCHEDULER_INPUT_FILE`, `DATAFLOW_SCHEDULER_PIPELINE`,
+`DATAFLOW_SCHEDULER_SOURCE`, `DATAFLOW_SCHEDULER_BATCH_SIZE`. L'origine de chaque
+run (`manuel`, `cli`, `planifie`) est visible dans l'API et sur `/ui/runs`.
+
 Vérifier la qualité :
 
 ```bash
@@ -140,7 +153,7 @@ Vérifier la qualité :
 
 ## Preuves et documentation
 
-- [ROADMAP.md](ROADMAP.md) — phases et état d'avancement (semaine 6 terminée).
+- [ROADMAP.md](ROADMAP.md) — phases et état d'avancement (V2 semaine 1 terminée).
 - [docs/performance.md](docs/performance.md) — benchmark 100 000 lignes : méthode,
   machine, temps par étape, débit, mémoire.
 - [docs/backup_restore.md](docs/backup_restore.md) — procédure `pg_dump` /
@@ -150,19 +163,20 @@ Vérifier la qualité :
 - [docs/data_dictionary.md](docs/data_dictionary.md) — colonnes, types, clés
   métier et règles Q1 à Q10.
 - [docs/adr/](docs/adr/) — décisions d'architecture, dont
-  [0008 — sécurité, rôles, sauvegarde et livraison](docs/adr/0008-securite-sauvegarde-livraison.md).
+  [0008 — sécurité, rôles, sauvegarde et livraison](docs/adr/0008-securite-sauvegarde-livraison.md)
+  et [0009 — planificateur, verrou et origine des runs](docs/adr/0009-planificateur-verrou-origine.md).
 - `contracts/` — contrats de données versionnés (clients, produits, ventes) et
   détection de dérive via `dataflow contract ventes <fichier>`.
 - `data/demo/` — jeu sale `sales_dirty.csv` (1 000 lignes) et sortie propre
   attendue `sales_clean.csv` (890 lignes), génération déterministe.
 
-## Schéma PostgreSQL (migration `0006`, head)
+## Schéma PostgreSQL (migration `0007`, head)
 
 | Table | Rôle |
 | --- | --- |
 | `app_users` | Comptes locaux (`reader`/`admin`), empreinte scrypt, actif/inactif |
 | `data_sources`, `pipelines` | Sources déclarées et pipelines rattachés |
-| `pipeline_runs` | Exécutions, volumes, erreurs, rapports JSON, `correlation_id`, `run_logs` |
+| `pipeline_runs` | Exécutions, volumes, erreurs, rapports JSON, `correlation_id`, `run_logs`, origine (`trigger_origin`) |
 | `import_files`, `raw_records` | Fichiers importés (checksum SHA-256 unique) et lignes brutes |
 | `staged_records`, `rejected_records` | Lignes valides normalisées et rejets motivés |
 | `customers`, `products` | Référentiels SCD2 (version, `is_current`, `valid_from`/`valid_to`) |
@@ -170,14 +184,17 @@ Vérifier la qualité :
 
 Migrations réversibles (`downgrade base` puis `upgrade head` vérifiés en CI et en
 test) : `0001` socle, `0002` schéma, `0003` transformation/qualité, `0004`
-chargement/SCD2, `0005` suivi/lignée, `0006` authentification.
+chargement/SCD2, `0005` suivi/lignée, `0006` authentification, `0007` origine
+des runs.
 
 ## Limites connues du MVP
 
 - Authentification HTTP Basic : à servir derrière HTTPS en production ; un seul
   processus pour la limitation de débit (Redis hors périmètre MVP).
-- Pas d'ordonnanceur, pas de chargement incrémental ni d'alertes : prévus en V2
-  dans la [ROADMAP](ROADMAP.md).
+- Le planificateur est en mémoire : il ne rattrape pas les exécutions manquées
+  quand le serveur est arrêté, et un seul processus sert la limitation de débit.
+  Pas de chargement incrémental ni d'alertes : prévus en V2 dans la
+  [ROADMAP](ROADMAP.md).
 - Les sauvegardes `pg_dump` ne contiennent pas les rôles globaux PostgreSQL.
 
 ## Licence

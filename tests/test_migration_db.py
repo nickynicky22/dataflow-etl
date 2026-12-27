@@ -62,6 +62,28 @@ def test_migration_0005_reversible_downgrade_puis_upgrade() -> None:
         command.upgrade(config, "head")
 
 
+def test_migration_0007_reversible_downgrade_puis_upgrade() -> None:
+    url = get_settings().database_url
+    moteur = build_engine(url)
+    try:
+        with moteur.connect() as connexion:
+            connexion.execute(text("SELECT trigger_origin FROM pipeline_runs LIMIT 1"))
+    except SQLAlchemyError:
+        moteur.dispose()
+        pytest.skip("PostgreSQL migré (0007) non disponible pour les tests d'intégration")
+    moteur.dispose()
+
+    config = _config_alembic()
+    try:
+        command.downgrade(config, "0006")
+        assert "trigger_origin" not in _colonnes(url, "pipeline_runs")
+
+        command.upgrade(config, "head")
+        assert "trigger_origin" in _colonnes(url, "pipeline_runs")
+    finally:
+        command.upgrade(config, "head")
+
+
 def _tables(url: str) -> set[str]:
     moteur = build_engine(url)
     try:

@@ -62,6 +62,16 @@ class Settings(BaseSettings):
     rate_limit_requests: int = Field(default=120, ge=1)
     rate_limit_window_seconds: int = Field(default=60, ge=1)
 
+    # Planificateur intégré (V2, semaine 1) : un run complet par jour.
+    scheduler_enabled: bool = True
+    scheduler_hour: int = Field(default=2, ge=0, le=23)
+    scheduler_minute: int = Field(default=0, ge=0, le=59)
+    scheduler_timezone: str = "UTC"
+    scheduler_input_file: Path = Field(default=Path("data/demo/sales_dirty.csv"))
+    scheduler_pipeline: str = "pipeline-planifie"
+    scheduler_source: str = "source-planifiee"
+    scheduler_batch_size: int = Field(default=5000, ge=1)
+
     @field_validator("database_url")
     @classmethod
     def normaliser_url_base(cls, valeur: str) -> str:
@@ -88,6 +98,12 @@ class Settings(BaseSettings):
     def demo_data_path(self) -> Path:
         """Chemin absolu du dossier de démonstration."""
         chemin = self.demo_data_dir
+        return chemin if chemin.is_absolute() else PROJECT_ROOT / chemin
+
+    @property
+    def scheduler_input_path(self) -> Path:
+        """Chemin absolu du fichier exécuté par la tâche planifiée."""
+        chemin = self.scheduler_input_file
         return chemin if chemin.is_absolute() else PROJECT_ROOT / chemin
 
 

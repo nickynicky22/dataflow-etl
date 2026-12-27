@@ -47,6 +47,7 @@ class RunSummary(BaseModel):
     pipeline_id: int
     pipeline_name: str | None = None
     status: str
+    trigger_origin: str = Field(description="Origine : manuel, cli ou planifie.")
     started_at: datetime | None = None
     finished_at: datetime | None = None
     correlation_id: str | None = None
@@ -78,6 +79,7 @@ def _resume_run(session: Session, run: PipelineRun, pipeline_name: str | None) -
         pipeline_id=run.pipeline_id,
         pipeline_name=pipeline_name,
         status=run.status,
+        trigger_origin=run.trigger_origin,
         started_at=run.started_at,
         finished_at=run.finished_at,
         correlation_id=run.correlation_id,
@@ -100,6 +102,7 @@ def _detail_run(session: Session, run: PipelineRun, pipeline_name: str | None) -
         pipeline_id=resume.pipeline_id,
         pipeline_name=resume.pipeline_name,
         status=resume.status,
+        trigger_origin=resume.trigger_origin,
         started_at=resume.started_at,
         finished_at=resume.finished_at,
         correlation_id=resume.correlation_id,

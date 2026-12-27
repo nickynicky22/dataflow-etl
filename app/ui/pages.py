@@ -37,6 +37,7 @@ def _tableau_runs(runs: list[RunSummary], *, avec_lien: bool = True) -> str:
             "<tr>"
             f"<td>{lien}</td>"
             f"<td>{nom}</td>"
+            f"<td>{echapper(run.trigger_origin)}</td>"
             f"<td>{badge_statut(run.status)}</td>"
             f'<td class="nombre">{run.volumes.read}</td>'
             f'<td class="nombre">{run.volumes.valid}</td>'
@@ -47,7 +48,7 @@ def _tableau_runs(runs: list[RunSummary], *, avec_lien: bool = True) -> str:
         )
     return (
         "<table><thead><tr>"
-        "<th>Run</th><th>Pipeline</th><th>Statut</th>"
+        "<th>Run</th><th>Pipeline</th><th>Origine</th><th>Statut</th>"
         '<th class="nombre">Lues</th><th class="nombre">Valides</th>'
         '<th class="nombre">Rejetées</th><th class="nombre">Chargées</th>'
         "<th>Début</th>"
@@ -352,6 +353,7 @@ def rendre_detail_run(session: Session, run_id: int) -> str | None:
     meta = (
         '<div class="panneau">'
         f"<p><strong>Pipeline :</strong> {echapper(detail.pipeline_name or '—')} · "
+        f"<strong>Origine :</strong> {echapper(detail.trigger_origin)} · "
         f"<strong>Statut :</strong> {badge_statut(detail.status)}</p>"
         f"<p><strong>Début :</strong> {echapper(format_datetime(detail.started_at))} · "
         f"<strong>Fin :</strong> {echapper(format_datetime(detail.finished_at))} · "

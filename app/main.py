@@ -21,6 +21,7 @@ from app.logging_config import (
     reset_correlation_id,
     set_correlation_id,
 )
+from app.scheduler import arreter_planificateur, demarrer_planificateur
 from app.security.rate_limit import LimiteurDebit
 
 CSP_APPLICATION = (
@@ -55,7 +56,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         app.state.settings = config
-        yield
+        # La tâche planifiée est réinstallée à chaque démarrage (id stable).
+        planificateur = demarrer_planificateur(config)
+        app.state.planificateur = planificateur
+        try:
+            yield
+        finally:
+            arreter_planificateur(planificateur)
 
     application = FastAPI(
         title=config.app_name,

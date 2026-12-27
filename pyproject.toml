@@ -29,6 +29,7 @@ dependencies = [
     "pandas>=2.2",
     "openpyxl>=3.1",
     "httpx2>=2.18",
+    "apscheduler>=3.11,<4",
 ]
 
 [project.scripts]
@@ -94,7 +95,7 @@ show_error_codes = true
 exclude = ["^\\.venv", "^migrations", "^data"]
 
 [[tool.mypy.overrides]]
-module = ["pandas.*", "openpyxl.*"]
+module = ["pandas.*", "openpyxl.*", "apscheduler.*"]
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
