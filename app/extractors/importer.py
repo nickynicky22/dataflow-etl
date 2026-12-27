@@ -23,6 +23,7 @@ from app.extractors.file_reader import (
     lire_fichier,
 )
 from app.models import ImportFile, RawRecord, RejectedRecord
+from app.runs.journal import ajouter_log_run
 
 StatutImport = Literal["imported", "duplicate", "rejected"]
 
@@ -89,6 +90,15 @@ def import_file(
         rejets_existants = session.scalars(
             select(RejectedRecord).where(RejectedRecord.file_id == existant.id)
         ).all()
+        if run_id is not None:
+            ajouter_log_run(
+                session,
+                run_id,
+                "import",
+                f"Fichier déjà importé : {fichier.name} (même empreinte SHA-256)",
+                details={"filename": fichier.name, "status": "duplicate", "file_id": existant.id},
+            )
+            session.commit()
         return ImportReport(
             filename=fichier.name,
             checksum_sha256=checksum,
@@ -141,6 +151,15 @@ def import_file(
                 payload={"colonnes_detectees": parsed.columns},
             )
         )
+        if run_id is not None:
+            ajouter_log_run(
+                session,
+                run_id,
+                "import",
+                f"Fichier rejeté : {fichier.name} ({raison})",
+                level="warning",
+                details={"filename": fichier.name, "status": "rejected"},
+            )
         session.commit()
         return ImportReport(
             filename=fichier.name,
@@ -206,6 +225,22 @@ def import_file(
         )
     if not parsed.rows and parsed.rejected:
         fichier_db.status = "rejected"
+    if run_id is not None:
+        ajouter_log_run(
+            session,
+            run_id,
+            "import",
+            (
+                f"Import de {fichier.name} : {len(parsed.rows)} ligne(s) brute(s), "
+                f"{len(parsed.rejected)} rejet(s) structurel(s)"
+            ),
+            details={
+                "filename": fichier.name,
+                "file_id": fichier_db.id,
+                "rows_inserted": len(parsed.rows),
+                "rows_rejected": len(parsed.rejected),
+            },
+        )
     session.commit()
 
     return ImportReport(

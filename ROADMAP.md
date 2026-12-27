@@ -77,12 +77,25 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
   changement d'attribut puis retour à une valeur antérieure, plusieurs runs
   successifs, `force_reprocess`, rollback d'un lot en échec, 0 doublon
 
-## Semaine 4 — API, suivi et CLI
+## Semaine 4 — API, suivi et CLI (terminée)
 
-- ⬜ Runs : statut, volumes, logs synthétiques, erreurs en CSV (F09)
-- ⬜ Reprise d'un lot en échec, lignée simple (F13)
-- ⬜ CLI `dataflow run`, `dataflow validate`, `dataflow history` (F16)
-- ⬜ Logs JSON avec `correlation_id`
+- ✅ Runs : statut, volumes (lues, valides, rejetées, chargées), logs
+  synthétiques du run et erreurs en CSV (F09) — `GET /api/v1/runs`,
+  `/runs/{id}`, `/runs/{id}/logs`, `/runs/{id}/errors.csv`
+- ✅ Reprise d'un lot en échec (`POST /api/v1/runs/{id}/resume`),
+  rejouant uniquement les lots en erreur sans doublon ; lignée simple d'une
+  vente vers son brut, son run et son fichier source (F13) —
+  `GET /api/v1/sales/{business_key}/lineage`
+- ✅ CLI `dataflow run`, `dataflow validate`, `dataflow history` (F16),
+  utilisable sur Windows sans `make` (point d'entrée installé par le paquet)
+- ✅ Logs applicatifs JSON avec `correlation_id` propagé de la requête HTTP
+  (ou de la CLI) au run (`X-Correlation-ID`, `pipeline_runs.correlation_id`,
+  `run_logs`)
+- ✅ Migration `0005` réversible : `pipeline_runs.correlation_id`,
+  `pipeline_runs.run_logs`, `sales.staged_record_id` (test downgrade/upgrade)
+- ✅ ADR 0006 — API de suivi, reprise ciblée, lignée et CLI
+- ✅ Tests : API runs/CSV/lignée, reprise de lot (service et API), CLI run/
+  validate/history, logs JSON et corrélation, migration réversible
 
 ## Semaine 5 — Interface et contrats de données
 

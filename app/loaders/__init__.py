@@ -6,6 +6,7 @@ from app.loaders.chargement import (
     ChargementReport,
     charger_run,
     extraire_vente,
+    reprendre_lots,
 )
 from app.loaders.scd2 import AttributsClient, AttributsProduit, GestionnaireSCD2, HorlogeSCD2
 
@@ -19,4 +20,5 @@ __all__ = [
     "HorlogeSCD2",
     "charger_run",
     "extraire_vente",
+    "reprendre_lots",
 ]

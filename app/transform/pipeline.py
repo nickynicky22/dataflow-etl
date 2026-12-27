@@ -15,9 +15,11 @@ from pydantic import ValidationError
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.logging_config import get_correlation_id
 from app.models import ImportFile, PipelineRun, RawRecord, RejectedRecord, StagedRecord
 from app.quality.indicateurs import QualityIndicators, calculer_indicateurs
 from app.quality.rules import ContexteQualite, Regle, ResultatRegle, evaluer_ligne
+from app.runs.journal import ajouter_log_run
 from app.transform.models import ClientNormalise, ProduitNormalise, SaleNormalise
 
 
@@ -212,6 +214,8 @@ def transformer_run(session: Session, run_id: int) -> TransformationReport:
 
     session.flush()
     indicateurs = calculer_indicateurs(session, run_id)
+    if run.correlation_id is None:
+        run.correlation_id = get_correlation_id()
     run.rows_read = indicateurs.rows_read
     run.rows_inserted = indicateurs.rows_valid
     run.rows_rejected = indicateurs.rows_rejected
@@ -221,6 +225,21 @@ def transformer_run(session: Session, run_id: int) -> TransformationReport:
     run.finished_at = datetime.now(UTC)
     if run.status in {"pending", "running"}:
         run.status = "success"
+    ajouter_log_run(
+        session,
+        run_id,
+        "transform",
+        (
+            f"Transformation terminée : {indicateurs.rows_valid} valide(s), "
+            f"{indicateurs.rows_rejected} rejetée(s), {rapport.rows_skipped} ignorée(s)"
+        ),
+        details={
+            "rows_read": indicateurs.rows_read,
+            "rows_valid": indicateurs.rows_valid,
+            "rows_rejected": indicateurs.rows_rejected,
+            "warnings_count": indicateurs.warnings_count,
+        },
+    )
     session.commit()
     rapport.indicators = indicateurs
     return rapport

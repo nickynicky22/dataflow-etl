@@ -2,14 +2,23 @@
 
 from __future__ import annotations
 
+import logging
+import uuid
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from starlette.middleware.base import RequestResponseEndpoint
+from starlette.responses import Response
 
 from app import __version__
 from app.api.router import api_router
 from app.config import Settings, get_settings
+from app.logging_config import (
+    configurer_logs,
+    reset_correlation_id,
+    set_correlation_id,
+)
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -37,6 +46,40 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         lifespan=lifespan,
     )
     application.state.settings = config
+    configurer_logs(config.log_level)
+    logger_api = logging.getLogger("app.api")
+
+    @application.middleware("http")
+    async def correlation_middleware(
+        request: Request, call_next: RequestResponseEndpoint
+    ) -> Response:
+        """Lit ou génère un correlation_id, l'expose en en-tête et dans les logs."""
+        entete = request.headers.get("X-Correlation-ID")
+        correlation_id = entete.strip() if entete and entete.strip() else uuid.uuid4().hex
+        token = set_correlation_id(correlation_id)
+        try:
+            logger_api.info(
+                "Requête reçue",
+                extra={
+                    "event": "request",
+                    "method": request.method,
+                    "path": request.url.path,
+                },
+            )
+            response = await call_next(request)
+            response.headers["X-Correlation-ID"] = correlation_id
+            logger_api.info(
+                "Réponse envoyée",
+                extra={
+                    "event": "response",
+                    "method": request.method,
+                    "path": request.url.path,
+                    "status_code": response.status_code,
+                },
+            )
+            return response
+        finally:
+            reset_correlation_id(token)
 
     # Santé exposée à la racine et sous le préfixe versionné.
     application.include_router(api_router)

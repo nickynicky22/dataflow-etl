@@ -14,14 +14,14 @@ plusieurs sources hétérogènes, avec un jeu de données volontairement sale.
 
 ## État du projet
 
-**Phases 0, semaines 1, 2 et 3 terminées (schéma, import, extraction API, transformation typée et qualité, chargement idempotent et SCD2).**
+**Phases 0, semaines 1, 2, 3 et 4 terminées (schéma, import, extraction API, transformation typée et qualité, chargement idempotent et SCD2, API de suivi, reprise de lot, lignée, logs JSON et CLI).**
 
 | Élément | État |
 | --- | --- |
 | Dépôt Git, licence MIT, `.gitignore`, `.env.example` | ✅ |
 | Squelette FastAPI + endpoint de santé (avec statut PostgreSQL) | ✅ |
 | Configuration typée (Pydantic Settings) | ✅ |
-| SQLAlchemy 2 + Alembic (migrations `0001` à `0004`) | ✅ |
+| SQLAlchemy 2 + Alembic (migrations `0001` à `0005`) | ✅ |
 | Docker Compose (PostgreSQL 16, service applicatif optionnel) | ✅ |
 | CI GitHub Actions (ruff, mypy, pytest, Alembic) | ✅ |
 | Jeu de démonstration `sales_dirty.csv` + fichier propre attendu | ✅ |
@@ -34,7 +34,11 @@ plusieurs sources hétérogènes, avec un jeu de données volontairement sale.
 | Indicateurs qualité par run dans `pipeline_runs.quality_report`, transformation idempotente | ✅ |
 | Chargement idempotent par clé métier, lots de 5 000, transaction par lot, `force_reprocess` | ✅ |
 | Référentiels clients/produits en SCD2, rapport de chargement dans `pipeline_runs.load_report` | ✅ |
-| Tests : santé, configuration, CSV, extraction CSV/XLSX/API, import, règles, transformation et chargement PostgreSQL | ✅ |
+| API de suivi des runs : statut, volumes, logs synthétiques, erreurs CSV | ✅ |
+| Reprise ciblée d'un lot en échec (sans doublon) et lignée simple vente → brut → run → fichier | ✅ |
+| CLI `dataflow run`, `dataflow validate`, `dataflow history` (Windows sans `make`) | ✅ |
+| Logs applicatifs JSON avec `correlation_id` propagé de la requête au run | ✅ |
+| Tests : santé, configuration, CSV, extraction CSV/XLSX/API, import, règles, transformation, chargement, API runs, reprise, lignée, CLI, logs et migration | ✅ |
 
 Voir [ROADMAP.md](ROADMAP.md).
 
@@ -49,16 +53,19 @@ dataflow-etl/
 │   ├── config/              # Settings Pydantic (env + .env, préfixe DATAFLOW_)
 │   ├── db/                  # Base déclarative, moteur et sessions SQLAlchemy
 │   ├── models/              # Modèles SQLAlchemy (système + schéma métier complet)
-│   ├── api/                 # Routeur versionné et routes HTTP
+│   ├── api/                 # Routeur versionné et routes HTTP (dont runs, CSV, lignée)
 │   ├── extractors/          # Lecture CSV/XLSX et import vers la zone brute
 │   ├── transform/           # Typage Pydantic, normalisation, transformation typée (semaine 2)
 │   ├── quality/             # Règles Q1 à Q10, rejets motivés, indicateurs (semaine 2)
-│   └── loaders/             # Chargement idempotent et SCD2 (semaine 3)
-├── migrations/              # Environnement et versions Alembic (0001 à 0004)
+│   ├── loaders/             # Chargement idempotent, SCD2 et reprise de lot (semaines 3-4)
+│   ├── runs/                # Volumes, logs synthétiques, export CSV, lignée (semaine 4)
+│   ├── cli.py               # CLI dataflow run / validate / history (semaine 4)
+│   └── logging_config.py    # Logs JSON et correlation_id (semaine 4)
+├── migrations/              # Environnement et versions Alembic (0001 à 0005)
 ├── data/demo/               # Jeu de démonstration versionné (1 000 lignes)
 ├── docs/
 │   ├── data_dictionary.md   # Dictionnaire de données et règles qualité
-│   └── adr/                 # ADR 0001 à 0005 (architecture, import, API, qualité, chargement)
+│   └── adr/                 # ADR 0001 à 0006 (architecture, import, API, qualité, chargement, suivi/lignée/CLI)
 ├── scripts/                 # Génération et audit du jeu de démonstration
 ├── tests/                   # pytest (santé, config, CSV, extraction, règles, transformation, chargement DB)
 ├── tests/fixtures/          # Petits fichiers d'exemple CSV et XLSX
@@ -170,9 +177,11 @@ curl http://127.0.0.1:8000/api/v1/health
 ```
 
 Les tests d'intégration PostgreSQL sont dans `tests/test_import_db.py`,
-`tests/test_api_extractor_db.py`, `tests/test_transform_pipeline_db.py` et
-`tests/test_loader_db.py`. Ils utilisent la base de `.env` et sont ignorés si
-la base n'est pas joignable ou pas migrée.
+`tests/test_api_extractor_db.py`, `tests/test_transform_pipeline_db.py`,
+`tests/test_loader_db.py`, `tests/test_runs_api_db.py`, `tests/test_resume_db.py`
+et `tests/test_cli.py`, ainsi que `tests/test_migration_db.py` (réversibilité
+`downgrade 0004` puis `upgrade head`). Ils utilisent la base de `.env` et sont
+ignorés si la base n'est pas joignable ou pas migrée.
 Après un `downgrade base`, relancer `alembic upgrade head` avant pytest.
 
 Couverture des transformations et règles qualité :
@@ -201,19 +210,19 @@ docker compose --profile app up --build
 
 ---
 
-## Schéma PostgreSQL (migrations `0002` à `0004`)
+## Schéma PostgreSQL (migrations `0002` à `0005`)
 
 | Table | Rôle |
 | --- | --- |
 | `data_sources` | Sources déclarées (nom unique) |
 | `pipelines` | Pipelines rattachés à une source |
-| `pipeline_runs` | Exécutions, volumes, erreurs, rapport qualité `quality_report` et rapport de chargement `load_report` (`jsonb`) |
+| `pipeline_runs` | Exécutions, volumes, erreurs, rapport qualité `quality_report`, rapport de chargement `load_report` (avec `failed_batches`), `correlation_id` et logs synthétiques `run_logs` (`jsonb`) |
 | `import_files` | Fichiers importés, checksum SHA-256 unique, volumes du rapport |
 | `raw_records` | Lignes brutes `jsonb` + checksum ligne, uniques par `(file_id, row_number)` |
 | `rejected_records` | Rejets motivés : `rule_code`, `field_name`, `raw_value`, `reason`, `payload`, liens `run_id` et `raw_record_id` |
 | `staged_records` | Lignes valides normalisées : `payload`, `entity_type`, `quality_warnings`, `run_id` |
 | `customers`, `products` | Référentiels SCD2 (`version`, `is_current`, `valid_from`, `valid_to`), une seule version courante par clé |
-| `sales` | Ventes consolidées, clé métier `business_key` unique, empreinte `row_checksum`, index obligatoires |
+| `sales` | Ventes consolidées, clé métier `business_key` unique, empreinte `row_checksum`, lien de lignée `staged_record_id`, index obligatoires |
 
 ---
 
@@ -394,6 +403,68 @@ session.close()
 
 ---
 
+## Suivi des runs, reprise, lignée, logs JSON et CLI (semaine 4)
+
+### API de suivi (préfixe `/api/v1`)
+
+| Méthode | Route | Rôle |
+| --- | --- | --- |
+| `GET` | `/runs` | Liste des runs (filtre `status`, `limit`), statut et volumes |
+| `GET` | `/runs/{run_id}` | Détail : volumes (lues, valides, rejetées, chargées), rapports, lots en échec, logs synthétiques |
+| `GET` | `/runs/{run_id}/logs` | Logs synthétiques horodatés du run |
+| `GET` | `/runs/{run_id}/errors.csv` | Export CSV des rejets (règle, champ, valeur brute, motif, payload) |
+| `POST` | `/runs/{run_id}/resume` | Reprend uniquement les lots en échec ; `409` s'il n'y en a aucun |
+| `GET` | `/sales/{business_key}/lineage` | Lignée : vente → ligne stagée → brut → run → fichier source |
+
+### Reprise ciblée d'un lot en échec
+
+`charger_run` enregistre les lots en échec dans `load_report.failed_batches`
+(numéro de lot, identifiants de lignes stagées, erreur). `reprendre_lots`
+(ou `POST /api/v1/runs/{id}/resume`) rejoue **seulement** ces lots, chacun dans
+sa transaction, avec l'upsert idempotent : aucun doublon, aucun rejeu des lots
+déjà validés. Le rapport de chargement est cumulatif.
+
+### Logs JSON et `correlation_id`
+
+- Chaque requête HTTP lit l'en-tête `X-Correlation-ID` (ou en génère un) et le
+  renvoie dans la réponse. Le même identifiant est posé dans une `ContextVar`
+  et apparaît dans chaque ligne de log JSON (`timestamp`, `level`, `logger`,
+  `message`, `correlation_id`, champs utiles).
+- Le `correlation_id` est enregistré sur le run (`pipeline_runs.correlation_id`)
+  et repris dans chaque entrée de `run_logs` (création, import, extraction,
+  transformation, chargement par lot, reprise).
+- La CLI pose un `correlation_id` (option `--correlation-id` ou généré) et écrit
+  ses logs JSON sur `stderr` pour garder une sortie standard exploitable.
+
+### CLI `dataflow` (Windows sans `make`)
+
+Le point d'entrée est installé avec le paquet (`pip install -e ".[dev]"`) :
+
+```bash
+.venv/Scripts/dataflow.exe validate data/demo/sales_dirty.csv
+.venv/Scripts/dataflow.exe run data/demo/sales_dirty.csv --pipeline demo --source demo-source --correlation-id demo-1
+.venv/Scripts/dataflow.exe history --limit 20
+.venv/Scripts/dataflow.exe --log-level WARNING history --status success --json
+```
+
+Équivalent sans script installé : `.venv/Scripts/python.exe -m app.cli ...`.
+
+- `validate` lit un CSV/XLSX et applique les règles Q1 à Q10 et la validation
+  typée sans écrire en base (sur le jeu de démonstration : 1 000 lues,
+  890 valides, 110 rejetées, 110 avertissements).
+- `run` crée source/pipeline/run si besoin, importe, transforme et charge, puis
+  affiche un bilan JSON. Code de sortie `0` si succès, `1` sinon.
+- `history` affine l'historique des runs en tableau lisible ou en JSON.
+
+### Migration `0005`
+
+Ajoute `pipeline_runs.correlation_id` et `pipeline_runs.run_logs` (`jsonb`),
+ainsi que `sales.staged_record_id` (clé étrangère vers `staged_records`,
+`ON DELETE SET NULL`) et les index associés. Elle est réversible et testée en
+`downgrade 0004` puis `upgrade head` (`tests/test_migration_db.py`).
+
+---
+
 ## Jeu de démonstration
 
 `data/demo/sales_dirty.csv` contient **1 000 lignes** de ventes réalistes avec
@@ -427,6 +498,9 @@ dates ISO 8601, devises normalisées, doublons et lignes critiques retirés.
 - [docs/adr/0005-chargement-idempotent-scd2.md](docs/adr/0005-chargement-idempotent-scd2.md) —
   chargement idempotent par clé métier + empreinte, lots transactionnels et
   historisation SCD2 des référentiels.
+- [docs/adr/0006-api-suivi-cli-lignee.md](docs/adr/0006-api-suivi-cli-lignee.md) —
+  API de suivi des runs, reprise ciblée des lots en échec, lignée simple, logs
+  JSON avec `correlation_id` et CLI `dataflow`.
 
 ---
 

@@ -26,6 +26,7 @@ from sqlalchemy.orm import Session
 from app.config import Settings
 from app.extractors.file_reader import checksum_ligne
 from app.models import ImportFile, PipelineRun, RawRecord
+from app.runs.journal import ajouter_log_run
 
 logger = logging.getLogger("app.extractors.api")
 
@@ -602,6 +603,22 @@ def extract_api(
             run.rows_rejected = 0
             run.finished_at = datetime.now(UTC)
             run.error_message = None
+            ajouter_log_run(
+                session,
+                run.id,
+                "extract",
+                (
+                    f"Extraction API terminée : {rapport.pages_read} page(s), "
+                    f"{rapport.rows_inserted} ligne(s) insérée(s)"
+                ),
+                details={
+                    "pages_read": rapport.pages_read,
+                    "pages_new": rapport.pages_new,
+                    "pages_duplicate": rapport.pages_duplicate,
+                    "rows_inserted": rapport.rows_inserted,
+                    "stop_reason": rapport.stop_reason,
+                },
+            )
             session.commit()
         return rapport
     except ApiExtractionError as exc:
@@ -613,6 +630,13 @@ def extract_api(
                 run.status = "failed"
                 run.error_message = str(exc)
                 run.finished_at = datetime.now(UTC)
+                ajouter_log_run(
+                    session,
+                    run.id,
+                    "extract_failed",
+                    str(exc),
+                    level="error",
+                )
                 session.commit()
         raise
     finally:

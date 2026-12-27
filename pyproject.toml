@@ -31,6 +31,9 @@ dependencies = [
     "httpx2>=2.18",
 ]
 
+[project.scripts]
+dataflow = "app.cli:main"
+
 [project.optional-dependencies]
 dev = [
     "pytest>=8.3",

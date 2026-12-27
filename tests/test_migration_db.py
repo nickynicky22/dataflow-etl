@@ -1,0 +1,62 @@
+"""Test de réversibilité de la migration 0005 : downgrade vers 0004 puis upgrade head."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+from alembic import command
+from alembic.config import Config
+from app.config import get_settings
+from app.db.session import build_engine
+from sqlalchemy import inspect, text
+from sqlalchemy.exc import SQLAlchemyError
+
+pytestmark = pytest.mark.integration
+
+RACINE = Path(__file__).resolve().parents[1]
+
+
+def _config_alembic() -> Config:
+    config = Config(str(RACINE / "alembic.ini"))
+    config.set_main_option("script_location", str(RACINE / "migrations"))
+    config.set_main_option("sqlalchemy.url", get_settings().database_url.replace("%", "%%"))
+    return config
+
+
+def _colonnes(url: str, table: str) -> set[str]:
+    moteur = build_engine(url)
+    try:
+        return {colonne["name"] for colonne in inspect(moteur).get_columns(table)}
+    finally:
+        moteur.dispose()
+
+
+def test_migration_0005_reversible_downgrade_puis_upgrade() -> None:
+    url = get_settings().database_url
+    moteur = build_engine(url)
+    try:
+        with moteur.connect() as connexion:
+            connexion.execute(text("SELECT correlation_id, run_logs FROM pipeline_runs LIMIT 1"))
+            connexion.execute(text("SELECT staged_record_id FROM sales LIMIT 1"))
+    except SQLAlchemyError:
+        moteur.dispose()
+        pytest.skip("PostgreSQL migré (0005) non disponible pour les tests d'intégration")
+    moteur.dispose()
+
+    config = _config_alembic()
+    try:
+        command.downgrade(config, "0004")
+        colonnes_runs = _colonnes(url, "pipeline_runs")
+        colonnes_sales = _colonnes(url, "sales")
+        assert "correlation_id" not in colonnes_runs
+        assert "run_logs" not in colonnes_runs
+        assert "staged_record_id" not in colonnes_sales
+
+        command.upgrade(config, "head")
+        colonnes_runs = _colonnes(url, "pipeline_runs")
+        colonnes_sales = _colonnes(url, "sales")
+        assert {"correlation_id", "run_logs"} <= colonnes_runs
+        assert "staged_record_id" in colonnes_sales
+    finally:
+        command.upgrade(config, "head")

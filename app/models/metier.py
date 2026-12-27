@@ -75,6 +75,7 @@ class PipelineRun(Base):
             name="ck_pipeline_runs_status",
         ),
         Index("ix_pipeline_runs_pipeline_id", "pipeline_id"),
+        Index("ix_pipeline_runs_correlation_id", "correlation_id"),
     )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
@@ -82,6 +83,10 @@ class PipelineRun(Base):
         BigInteger, ForeignKey("pipelines.id", ondelete="CASCADE"), nullable=False
     )
     status: Mapped[str] = mapped_column(String(20), nullable=False, server_default="pending")
+    correlation_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    run_logs: Mapped[list[dict[str, Any]]] = mapped_column(
+        JSONB, nullable=False, server_default=text("'[]'::jsonb")
+    )
     force_reprocess: Mapped[bool] = mapped_column(
         Boolean, nullable=False, server_default=text("false")
     )
@@ -300,6 +305,7 @@ class Sale(Base):
         Index("ix_sales_product_key", "product_key"),
         Index("ix_sales_run_id", "run_id"),
         Index("ix_sales_source_id", "source_id"),
+        Index("ix_sales_staged_record_id", "staged_record_id"),
     )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
@@ -310,6 +316,9 @@ class Sale(Base):
     )
     run_id: Mapped[int | None] = mapped_column(
         BigInteger, ForeignKey("pipeline_runs.id", ondelete="SET NULL"), nullable=True
+    )
+    staged_record_id: Mapped[int | None] = mapped_column(
+        BigInteger, ForeignKey("staged_records.id", ondelete="SET NULL"), nullable=True
     )
     sale_date: Mapped[date] = mapped_column(Date, nullable=False)
     quantity: Mapped[int] = mapped_column(Integer, nullable=False)
