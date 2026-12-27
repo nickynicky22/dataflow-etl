@@ -1,5 +1,24 @@
-"""Règles qualité et table de rejets.
+"""Règles qualité et Indicateurs."""
 
-Phase 0 : package vide, volontairement sans logique. Les règles arrivent en
-semaine 2 (F06 du cahier des charges v2.0).
-"""
+from app.quality.indicateurs import QualityIndicators, calculer_indicateurs
+from app.quality.rules import (
+    REGLES,
+    REGLES_PAR_CODE,
+    ContexteQualite,
+    Regle,
+    ResultatRegle,
+    evaluer_ligne,
+    get_regle,
+)
+
+__all__ = [
+    "REGLES",
+    "REGLES_PAR_CODE",
+    "ContexteQualite",
+    "QualityIndicators",
+    "Regle",
+    "ResultatRegle",
+    "calculer_indicateurs",
+    "evaluer_ligne",
+    "get_regle",
+]

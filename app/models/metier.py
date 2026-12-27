@@ -91,6 +91,7 @@ class PipelineRun(Base):
     rows_inserted: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
     rows_rejected: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
     error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
+    quality_report: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )
@@ -155,17 +156,31 @@ class RawRecord(Base):
 
 
 class RejectedRecord(Base):
-    """Ligne ou fichier rejeté, avec un motif lisible."""
+    """Ligne ou fichier rejeté, avec code règle, champ, valeur brute et motif."""
 
     __tablename__ = "rejected_records"
-    __table_args__ = (Index("ix_rejected_records_file_id", "file_id"),)
+    __table_args__ = (
+        Index("ix_rejected_records_file_id", "file_id"),
+        Index("ix_rejected_records_run_id", "run_id"),
+        Index("ix_rejected_records_rule_code", "rule_code"),
+        Index("ix_rejected_records_raw_record_id", "raw_record_id"),
+        UniqueConstraint("raw_record_id", "rule_code", name="uq_rejected_records_raw_rule"),
+    )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
     file_id: Mapped[int] = mapped_column(
         BigInteger, ForeignKey("import_files.id", ondelete="CASCADE"), nullable=False
     )
+    run_id: Mapped[int | None] = mapped_column(
+        BigInteger, ForeignKey("pipeline_runs.id", ondelete="SET NULL"), nullable=True
+    )
+    raw_record_id: Mapped[int | None] = mapped_column(
+        BigInteger, ForeignKey("raw_records.id", ondelete="SET NULL"), nullable=True
+    )
     row_number: Mapped[int | None] = mapped_column(Integer, nullable=True)
     rule_code: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    field_name: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    raw_value: Mapped[str | None] = mapped_column(Text, nullable=True)
     reason: Mapped[str] = mapped_column(Text, nullable=False)
     payload: Mapped[dict[str, Any]] = mapped_column(
         JSONB, nullable=False, server_default=text("'{}'::jsonb")
@@ -182,6 +197,7 @@ class StagedRecord(Base):
     __table_args__ = (
         UniqueConstraint("raw_record_id", name="uq_staged_records_raw_record"),
         Index("ix_staged_records_file_id", "file_id"),
+        Index("ix_staged_records_run_id", "run_id"),
     )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
@@ -191,9 +207,16 @@ class StagedRecord(Base):
     file_id: Mapped[int] = mapped_column(
         BigInteger, ForeignKey("import_files.id", ondelete="CASCADE"), nullable=False
     )
+    run_id: Mapped[int | None] = mapped_column(
+        BigInteger, ForeignKey("pipeline_runs.id", ondelete="SET NULL"), nullable=True
+    )
     row_number: Mapped[int] = mapped_column(Integer, nullable=False)
+    entity_type: Mapped[str] = mapped_column(String(20), nullable=False, server_default="sale")
     payload: Mapped[dict[str, Any]] = mapped_column(
         JSONB, nullable=False, server_default=text("'{}'::jsonb")
+    )
+    quality_warnings: Mapped[list[dict[str, Any]]] = mapped_column(
+        JSONB, nullable=False, server_default=text("'[]'::jsonb")
     )
     is_valid: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("false"))
     created_at: Mapped[datetime] = mapped_column(

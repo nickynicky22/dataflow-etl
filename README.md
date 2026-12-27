@@ -14,14 +14,14 @@ plusieurs sources hétérogènes, avec un jeu de données volontairement sale.
 
 ## État du projet
 
-**Phase 0 terminée et semaine 1 en cours (schéma + import CSV/XLSX + zone brute).**
+**Phases 0, semaines 1 et 2 terminées (schéma, import, extraction API, transformation typée et qualité).**
 
 | Élément | État |
 | --- | --- |
 | Dépôt Git, licence MIT, `.gitignore`, `.env.example` | ✅ |
 | Squelette FastAPI + endpoint de santé (avec statut PostgreSQL) | ✅ |
 | Configuration typée (Pydantic Settings) | ✅ |
-| SQLAlchemy 2 + Alembic (migrations `0001` et `0002`) | ✅ |
+| SQLAlchemy 2 + Alembic (migrations `0001` à `0003`) | ✅ |
 | Docker Compose (PostgreSQL 16, service applicatif optionnel) | ✅ |
 | CI GitHub Actions (ruff, mypy, pytest, Alembic) | ✅ |
 | Jeu de démonstration `sales_dirty.csv` + fichier propre attendu | ✅ |
@@ -29,7 +29,10 @@ plusieurs sources hétérogènes, avec un jeu de données volontairement sale.
 | Schéma PostgreSQL complet (sources, pipelines, runs, imports, raw, staging, rejets, clients/produits SCD2, ventes) | ✅ |
 | Import CSV/XLSX : contrôles, détection colonnes/encodage/séparateur/feuille, rapport, checksum SHA-256 anti-doublon | ✅ |
 | Extraction API REST paginée (page ou curseur), retry borné, `Retry-After`, checksum par page | ✅ |
-| Tests : santé, configuration, CSV, extraction CSV/XLSX/API, import PostgreSQL | ✅ |
+| Transformation typée Pydantic (clients, produits, ventes), normalisation avant validation | ✅ |
+| Règles qualité Q1 à Q10 (un module par règle), rejets motivés, avertissements | ✅ |
+| Indicateurs qualité par run dans `pipeline_runs.quality_report`, transformation idempotente | ✅ |
+| Tests : santé, configuration, CSV, extraction CSV/XLSX/API, import, règles, transformation PostgreSQL | ✅ |
 
 Voir [ROADMAP.md](ROADMAP.md).
 
@@ -46,16 +49,16 @@ dataflow-etl/
 │   ├── models/              # Modèles SQLAlchemy (système + schéma métier complet)
 │   ├── api/                 # Routeur versionné et routes HTTP
 │   ├── extractors/          # Lecture CSV/XLSX et import vers la zone brute
-│   ├── transform/           # Squelette — typage et normalisation (semaine 2)
-│   ├── quality/             # Squelette — règles et rejets (semaine 2)
+│   ├── transform/           # Typage Pydantic, normalisation, transformation typée (semaine 2)
+│   ├── quality/             # Règles Q1 à Q10, rejets motivés, indicateurs (semaine 2)
 │   └── loaders/             # Squelette — chargement idempotent (semaine 3)
-├── migrations/              # Environnement et versions Alembic (0001, 0002)
+├── migrations/              # Environnement et versions Alembic (0001, 0002, 0003)
 ├── data/demo/               # Jeu de démonstration versionné (1 000 lignes)
 ├── docs/
 │   ├── data_dictionary.md   # Dictionnaire de données et règles qualité
-│   └── adr/                 # ADR 0001 (architecture), 0002 (schéma et import)
+│   └── adr/                 # ADR 0001 (architecture), 0002, 0003, 0004 (transformation et qualité)
 ├── scripts/                 # Génération et audit du jeu de démonstration
-├── tests/                   # pytest (santé, config, CSV, extraction, import DB)
+├── tests/                   # pytest (santé, config, CSV, extraction, règles, transformation DB)
 ├── tests/fixtures/          # Petits fichiers d'exemple CSV et XLSX
 ├── .github/workflows/ci.yml # CI : lint, typage, migration, tests
 ├── docker-compose.yml       # PostgreSQL 16 + service applicatif optionnel
@@ -164,9 +167,17 @@ curl http://127.0.0.1:8000/api/v1/health
 .venv/Scripts/python.exe -m pytest
 ```
 
-Les tests d'intégration PostgreSQL sont dans `tests/test_import_db.py`. Ils
+Les tests d'intégration PostgreSQL sont dans `tests/test_import_db.py`,
+`tests/test_api_extractor_db.py` et `tests/test_transform_pipeline_db.py`. Ils
 utilisent la base de `.env` et sont ignorés si la base n'est pas joignable.
 Après un `downgrade base`, relancer `alembic upgrade head` avant pytest.
+
+Couverture des transformations et règles qualité :
+
+```bash
+.venv/Scripts/python.exe -m pytest -q --cov=app.transform --cov=app.quality --cov-report=term-missing
+# 90 % sur app.transform et app.quality (objectif ≥ 85 %)
+```
 
 ### 7. Docker Compose (base alternative sur 5433)
 
@@ -187,17 +198,17 @@ docker compose --profile app up --build
 
 ---
 
-## Schéma PostgreSQL (migration `0002`)
+## Schéma PostgreSQL (migrations `0002` et `0003`)
 
 | Table | Rôle |
 | --- | --- |
 | `data_sources` | Sources déclarées (nom unique) |
 | `pipelines` | Pipelines rattachés à une source |
-| `pipeline_runs` | Exécutions, volumes et erreurs |
+| `pipeline_runs` | Exécutions, volumes, erreurs et rapport qualité `quality_report` (`jsonb`) |
 | `import_files` | Fichiers importés, checksum SHA-256 unique, volumes du rapport |
 | `raw_records` | Lignes brutes `jsonb` + checksum ligne, uniques par `(file_id, row_number)` |
-| `rejected_records` | Rejets motivés (code règle, raison, payload) |
-| `staged_records` | Zone de staging pour la semaine 2 |
+| `rejected_records` | Rejets motivés : `rule_code`, `field_name`, `raw_value`, `reason`, `payload`, liens `run_id` et `raw_record_id` |
+| `staged_records` | Lignes valides normalisées : `payload`, `entity_type`, `quality_warnings`, `run_id` |
 | `customers`, `products` | Référentiels SCD2 (`is_current`, `valid_from`, `valid_to`) |
 | `sales` | Ventes consolidées, clé métier unique, index obligatoires |
 
@@ -282,6 +293,63 @@ session.close()
 
 ---
 
+## Transformation typée et qualité (semaine 2)
+
+```python
+from app.db.session import get_session_factory
+from app.transform.pipeline import transformer_run
+
+session = get_session_factory()()
+rapport = transformer_run(session, run_id=mon_run_id)
+print(rapport.to_dict())
+# rows_read, rows_valid, rows_rejected, rows_skipped, indicators, errors
+print(rapport.indicators.to_dict())
+session.close()
+```
+
+- **Modèles Pydantic stricts** (`app/transform/models.py`) : `ClientNormalise`,
+  `ProduitNormalise`, `SaleNormalise` (types, dates, `Decimal`, longueurs,
+  énumérations, champs supplémentaires interdits, `amount` calculé).
+- **Normalisation avant validation** (`app/transform/normalisation.py`) :
+  espaces et espaces insécables, casse des e-mails + empreinte SHA-256, dates
+  ISO et FR (`AAAA-MM-JJ`, `JJ/MM/AAAA`), séparateurs de milliers et virgule
+  décimale, devises en majuscules.
+- **Flux** : une ligne brute valide crée un `staged_records` (`entity_type="sale"`,
+  payload normalisé avec client et produit dérivés) ; une ligne invalide crée un
+  `rejected_records` par règle bloquante en échec, avec `rule_code`, `field_name`,
+  `raw_value` et `reason`. Les avertissements restent sur la ligne stagée dans
+  `quality_warnings`.
+- **Règles Q1 à Q10** (`app/quality/rules/`, un module par règle) :
+
+| Code | Règle | Sévérité | Champ |
+| --- | --- | --- | --- |
+| Q1 | `transaction_id` renseigné et unique par source | bloquante | `transaction_id` |
+| Q2 | `sale_date` renseignée | bloquante | `sale_date` |
+| Q3 | `sale_date` analysable et réelle | bloquante | `sale_date` |
+| Q4 | `quantity` entier strictement positif | bloquante | `quantity` |
+| Q5 | `unit_price` positif ou nul | bloquante | `unit_price` |
+| Q6 | `currency` dans le référentiel | bloquante | `currency` |
+| Q7 | `customer_key` dans le référentiel | bloquante | `customer_key` |
+| Q8 | `product_key` dans le référentiel | bloquante | `product_key` |
+| Q9 | format de date non ISO (normalisé, ligne conservée) | avertissement | `sale_date` |
+| Q10 | devise non normalisée (casse, espaces) | avertissement | `currency` |
+
+- **Indicateurs qualité** (`app/quality/indicateurs.py`) : lignes lues, valides,
+  rejetées, taux de rejet global, par règle et par champ, décompte des
+  avertissements. Ils sont enregistrés dans `pipeline_runs.quality_report` ;
+  aucun nouvel endpoint public n'est ajouté.
+- **Rejouabilité** : relancer `transformer_run` sur le même run ignore les
+  lignes déjà stagées ou rejetées (`rows_skipped`) et ne crée aucun doublon.
+- **Migration `0003`** : ajoute `field_name`, `raw_value`, `run_id`,
+  `raw_record_id` à `rejected_records`, `run_id`, `entity_type`,
+  `quality_warnings` à `staged_records`, et `quality_report` à `pipeline_runs`.
+  Migration réversible (`downgrade base` puis `upgrade head` vérifiés).
+- **Jeu de démonstration** : la transformation de `sales_dirty.csv` produit
+  890 lignes stagées, 110 lignes rejetées (Q1 : 27, Q2 : 15, Q3 : 12,
+  Q4 : 18, Q5 : 6, Q6 : 14, Q7 : 18) et 110 avertissements (Q9 : 70, Q10 : 40).
+
+---
+
 ## Jeu de démonstration
 
 `data/demo/sales_dirty.csv` contient **1 000 lignes** de ventes réalistes avec
@@ -310,6 +378,8 @@ dates ISO 8601, devises normalisées, doublons et lignes critiques retirés.
   schéma complet et import fichier.
 - [docs/adr/0003-extracteur-api.md](docs/adr/0003-extracteur-api.md) —
   extracteur API REST paginée.
+- [docs/adr/0004-transformation-et-qualite.md](docs/adr/0004-transformation-et-qualite.md) —
+  transformation typée, règles Q1 à Q10, rejets motivés et indicateurs.
 
 ---
 

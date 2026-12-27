@@ -36,13 +36,29 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 - ✅ Helper de test : base PostgreSQL de test et fixtures (`tests/test_import_db.py`)
 - ✅ Premiers tests unitaires d'extraction (CSV/XLSX, fichiers d'exemple)
 
-## Semaine 2 — Transformation et qualité
+## Semaine 2 — Transformation et qualité (terminée)
 
-- ⬜ Transformation typée Pydantic : dates ISO, nombres, devises, nuls, `amount` (F05)
-- ⬜ Catalogue de règles qualité, sévérités, table de rejets motivés (F06)
-- ⬜ Indicateurs complétude / unicité / validité / cohérence
-- ⬜ Tests unitaires par transformation et par règle
-- ⬜ Couverture ≥ 85 % sur transformations et règles
+- ✅ Transformation typée Pydantic : clients, produits et ventes (dates ISO/FR,
+  nombres et montants `Decimal`, devises, longueurs, énumérations, `amount`
+  calculé, champs supplémentaires interdits) avec normalisation avant validation
+  (espaces, casse des e-mails, séparateurs de milliers, devises) (F05)
+- ✅ Règles qualité Q1 à Q10 : un module par règle, code stable, libellé court,
+  sévérité (bloquante ou avertissement), motif lisible ; une ligne valide passe
+  vers `staged_records`, une ligne invalide va dans `rejected_records` avec
+  code règle, champ, valeur brute et message (F06)
+- ✅ Migration `0003` réversible : champs de rejet motivé (`field_name`,
+  `raw_value`, `run_id`, `raw_record_id`), staging (`run_id`, `entity_type`,
+  `quality_warnings`) et rapport du run (`quality_report`)
+- ✅ Indicateurs qualité par `pipeline_run` : lignes lues, valides, rejetées,
+  taux de rejet par règle et par champ, avertissements, exposés dans le rapport
+  du run (sans nouveau endpoint public)
+- ✅ Rejouabilité : relancer la transformation d'un run ne crée aucun doublon
+  (`rows_skipped`, lignes déjà stagées ou rejetées ignorées)
+- ✅ Tests : rejet et passage pour chaque règle Q1 à Q10, modèles et
+  normalisation, jeu de démonstration multi-règles (890 stagées, 110 rejetées),
+  idempotence, intégration PostgreSQL sur base migrée, migration réversible
+- ✅ Couverture ≥ 85 % sur transformations et règles : 90 % mesurée sur
+  `app.transform` et `app.quality`
 
 ## Semaine 3 — Chargement idempotent et SCD2
 
