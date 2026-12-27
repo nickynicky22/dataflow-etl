@@ -11,6 +11,7 @@ from collections.abc import Iterator
 from io import BytesIO
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 import pytest
 from app.api.deps import get_db
@@ -25,13 +26,15 @@ from app.models import (
     Pipeline,
     PipelineRun,
     Product,
+    RejectedRecord,
     Sale,
 )
+from app.runs.impact import impact_fichier, impact_regle
 from app.transform.pipeline import transformer_run
 from app.ui.theme import echapper
 from fastapi.testclient import TestClient
 from pypdf import PdfReader
-from sqlalchemy import delete, text
+from sqlalchemy import delete, select, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
@@ -136,8 +139,13 @@ def jeu_run(session_db: Session, tmp_path: Path) -> Iterator[dict[str, Any]]:
     rapport_import = import_file(fichier, session_db, run_id=run.id)
     transformer_run(session_db, run.id)
     charger_run(session_db, run.id)
+    rejet = session_db.scalar(
+        select(RejectedRecord).where(RejectedRecord.run_id == run.id).order_by(RejectedRecord.id)
+    )
     donnees: dict[str, Any] = {
         "run_id": run.id,
+        "file_id": rapport_import.file_id,
+        "raw_rejete_id": rejet.raw_record_id if rejet is not None else None,
         "fichier": fichier.name,
         "checksum": rapport_import.checksum_sha256,
         "business_key": f"SRC-POS-01:TXN-{annee}-000001",
@@ -258,6 +266,122 @@ def test_export_rapport_qualite_html_avec_indicateurs_et_lignee(
 def test_export_rapport_qualite_404(client: TestClient) -> None:
     assert client.get("/api/v1/runs/999999999/report.html").status_code == 404
     assert client.get("/api/v1/runs/999999999/report.pdf").status_code == 404
+
+
+def test_parcours_visuel_vente_depuis_le_detail_du_run(
+    client: TestClient, jeu_run: dict[str, object]
+) -> None:
+    run_id = jeu_run["run_id"]
+    detail = client.get(f"/ui/runs/{run_id}")
+    assert detail.status_code == 200
+    assert "Lignée visuelle" in detail.text
+    lien = f"/ui/sales/{quote(str(jeu_run['business_key']), safe='')}/lineage"
+    assert lien.replace("&", "&amp;") in detail.text
+
+    reponse = client.get(lien)
+    assert reponse.status_code == 200
+    corps = reponse.text
+    for attendu in (
+        "Parcours d&#x27;une donnée",
+        "Fichier source",
+        "Enregistrement brut",
+        "Ligne validée",
+        "Table métier — vente",
+        "Versions SCD2",
+        "parcours-fleche",
+        "↓",
+        "SCD2",
+        str(jeu_run["fichier"]),
+        str(jeu_run["pipeline_nom"]),
+        f'Run :</strong> <a href="/ui/runs/{run_id}">#{run_id}</a>',
+        "courante",
+    ):
+        assert attendu in corps, attendu
+
+
+def test_parcours_visuel_ligne_rejetee(client: TestClient, jeu_run: dict[str, object]) -> None:
+    raw_id = jeu_run["raw_rejete_id"]
+    assert raw_id is not None
+    reponse = client.get(f"/ui/raw/{raw_id}/lineage")
+    assert reponse.status_code == 200
+    corps = reponse.text
+    assert "Ligne rejetée" in corps
+    assert "Q4" in corps
+    assert "quantity" in corps
+    assert "strictement positive" in corps
+    assert "Aucune vente n'est issue de cette donnée" in corps
+
+
+def test_parcours_et_impact_cas_introuvable(client: TestClient) -> None:
+    introuvable = client.get("/ui/sales/INCONNU%3ATXN/lineage")
+    assert introuvable.status_code == 404
+    assert "n&#x27;existe pas" in introuvable.text
+    assert client.get("/ui/raw/999999999/lineage").status_code == 404
+
+    fichier = client.get("/ui/impact", params={"file_id": 999999999})
+    assert fichier.status_code == 404
+    assert "Aucune donnée" in fichier.text
+    assert client.get("/ui/impact", params={"rule": "Q99"}).status_code == 404
+    assert client.get("/ui/impact", params={"contract": "inconnu"}).status_code == 404
+
+
+def test_vue_impact_fichier_regle_et_contrat(
+    client: TestClient, session_db: Session, jeu_run: dict[str, object]
+) -> None:
+    file_id = int(str(jeu_run["file_id"]))
+    calcul = impact_fichier(session_db, file_id)
+    assert calcul is not None
+    assert calcul.nb_bruts == 3
+    assert calcul.nb_valides == 2
+    assert calcul.nb_ventes == 2
+    assert dict(calcul.rejets_par_regle)["Q4"] == 1
+
+    impact = impact_regle(session_db, "Q4")
+    assert impact is not None
+    assert impact.nb_rejets >= 1
+    assert all(rejet.rule_code == "Q4" for rejet in impact.rejets)
+
+    page = client.get("/ui/impact", params={"file_id": file_id})
+    assert page.status_code == 200
+    corps = page.text
+    assert f"Impact du fichier — {jeu_run['fichier']}" in corps
+    assert f"#{jeu_run['run_id']}" in corps
+    assert str(jeu_run["business_key"]) in corps
+    assert "Q4" in corps
+    assert "Si je rejoue ce fichier" in corps
+    assert f"/ui/sales/{quote(str(jeu_run['business_key']), safe='')}/lineage" in corps
+
+    page_regle = client.get("/ui/impact", params={"rule": "Q4"})
+    assert page_regle.status_code == 200
+    corps_regle = page_regle.text
+    assert "Impact de la règle Q4" in corps_regle
+    assert "Fichiers touchés" in corps_regle
+    assert "Exemples de lignes rejetées" in corps_regle
+    assert "quantity" in corps_regle
+    assert "Si je corrige cette règle" in corps_regle
+
+    page_contrat = client.get("/ui/impact", params={"contract": "ventes"})
+    assert page_contrat.status_code == 200
+    corps_contrat = page_contrat.text
+    assert "Impact du contrat ventes" in corps_contrat
+    assert "Écarts de dérive observés" in corps_contrat
+    assert "Règles qualité liées au contrat" in corps_contrat
+    assert "borne_invalide" in corps_contrat
+    assert "quantité" in corps_contrat.lower() or "quantity" in corps_contrat
+
+
+def test_vue_impact_accueil_liste_fichiers_regles_et_contrats(
+    client: TestClient, jeu_run: dict[str, object]
+) -> None:
+    reponse = client.get("/ui/impact")
+    assert reponse.status_code == 200
+    corps = reponse.text
+    assert "Par fichier importé" in corps
+    assert "Par règle qualité" in corps
+    assert "Par contrat de données" in corps
+    assert str(jeu_run["fichier"]) in corps
+    assert "Q1" in corps and "Q10" in corps
+    assert "ventes" in corps and "clients" in corps and "produits" in corps
 
 
 def test_export_rapport_qualite_pdf_lisible_et_complet(

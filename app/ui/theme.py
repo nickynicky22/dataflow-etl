@@ -139,6 +139,42 @@ a:hover { color: var(--accent-fonce); }
 .logs li:last-child { border-bottom: none; }
 .logs .meta { color: var(--texte-doux); font-size: 0.78rem; }
 .vide { color: var(--texte-doux); font-style: italic; }
+.liste-liens { margin: 0; padding-left: 1.1rem; }
+.liste-liens li { margin: 0.15rem 0; }
+.petit-texte { color: var(--texte-doux); font-size: 0.82rem; margin: 0.35rem 0 0; }
+.parcours { display: flex; flex-direction: column; gap: 0; max-width: 780px; }
+.parcours-etape { display: flex; gap: 0.8rem; align-items: flex-start; }
+.parcours-puce {
+  flex: 0 0 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.9rem;
+}
+.parcours-carte {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--bord);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+}
+.parcours-titre { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.35rem; }
+.parcours-details { margin: 0; display: grid; grid-template-columns: minmax(120px, 180px) 1fr; gap: 0.2rem 0.8rem; font-size: 0.88rem; }
+.parcours-details dt { color: var(--texte-doux); font-weight: 600; }
+.parcours-details dd { margin: 0; word-break: break-word; }
+.parcours-fleche { display: flex; align-items: center; gap: 0.4rem; color: var(--texte-doux); padding: 0.25rem 0 0.25rem 0.55rem; font-size: 0.8rem; }
+.parcours-fleche span { color: var(--accent); font-size: 1.2rem; line-height: 0.8; }
+@media (max-width: 640px) {
+  .parcours-details { grid-template-columns: 1fr; }
+  .parcours-details dt { margin-top: 0.3rem; }
+  .parcours-puce { flex-basis: 1.6rem; height: 1.6rem; font-size: 0.85rem; }
+}
 footer.pied { max-width: 1100px; margin: 0 auto; padding: 0 1rem 2rem; color: var(--texte-doux); font-size: 0.8rem; }
 @media (max-width: 640px) {
   body { font-size: 14px; }

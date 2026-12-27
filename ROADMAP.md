@@ -185,7 +185,28 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
   `0008` `downgrade` puis `upgrade` ; `ruff`, `ruff format --check`, `mypy`,
   `pytest` verts, `git status` propre
 - ✅ README, ROADMAP et ADR 0010 à jour
-- ⬜ Lignée visuelle et vue impact
+### Semaine 3 — Lignée visuelle et vue d'impact (terminée)
+
+- ✅ Parcours visuel d'une vente (`/ui/sales/{business_key}/lineage`) : fichier
+  source → enregistrement brut → ligne validée ou rejetée → table métier →
+  versions SCD2, avec dates, run, statut, règles et sens du flux ; HTML/CSS
+  simple, sans JavaScript, lisible sur mobile
+- ✅ Parcours d'une ligne rejetée (`/ui/raw/{id}/lineage`) avec motif et règle
+- ✅ Vue d'impact (`/ui/impact`) : par fichier (`?file_id=`) les runs, rejets par
+  règle et ventes liées ; par règle (`?rule=Q4`) les rejets, fichiers touchés et
+  ventes des runs concernés ; par contrat (`?contract=ventes`) les écarts de
+  dérive observés (structure + valeurs des lignes brutes) et les règles liées
+- ✅ Accès depuis le détail d'un run (liste des ventes, bouton d'impact) et
+  depuis la navigation ; pages protégées par le rôle lecture existant, messages
+  clairs si la donnée, la règle, le contrat ou le fichier n'existe pas
+- ✅ Réutilisation de `lignee_vente`, `detecter_derive`, `get_regle` et des
+  modèles existants ; aucun changement de schéma, donc aucune migration
+- ✅ Tests : contenu des deux vues, exactitude des liens pour le jeu de
+  démonstration, cas vides et introuvables, accès par rôle ; `ruff`,
+  `ruff format --check`, `mypy`, `pytest` verts, `git status` propre
+- ✅ README, ROADMAP et ADR 0011 à jour
+
+- ✅ Lignée visuelle et vue impact
 - ⬜ Chargement incrémental et alimentation quotidienne de StockMind-AI
 - ⬜ Alertes e-mail/Slack, métriques Prometheus `/metrics`
 

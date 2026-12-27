@@ -10,6 +10,7 @@ ONGLETS: tuple[tuple[str, str], ...] = (
     ("/ui/sources", "Sources"),
     ("/ui/pipeline", "Pipeline"),
     ("/ui/runs", "Historique des runs"),
+    ("/ui/impact", "Impact"),
 )
 
 

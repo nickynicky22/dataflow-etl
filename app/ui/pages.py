@@ -3,14 +3,32 @@
 from __future__ import annotations
 
 from typing import Any
+from urllib.parse import quote
 
 from fastapi import HTTPException
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.api.routes.runs import RunDetail, RunSummary, detail_run, lister_runs
-from app.models import DataSource, ImportFile, Pipeline, PipelineRun, Sale
-from app.quality.rules import REGLES
+from app.contracts import lister_contrats
+from app.models import (
+    DataSource,
+    ImportFile,
+    Pipeline,
+    PipelineRun,
+    RejectedRecord,
+    Sale,
+)
+from app.quality.rules import REGLES, get_regle
+from app.runs.impact import (
+    ImpactContrat,
+    ImpactFichier,
+    ImpactRegle,
+    impact_contrat,
+    impact_fichier,
+    impact_regle,
+)
+from app.runs.parcours import ParcoursDonnee
 from app.ui.layout import page
 from app.ui.theme import (
     badge_statut,
@@ -401,6 +419,34 @@ def rendre_detail_run(session: Session, run_id: int) -> str | None:
         else '<p class="vide">Aucun log pour ce run.</p>'
     )
 
+    fichier = session.scalar(
+        select(ImportFile).where(ImportFile.run_id == detail.id).order_by(ImportFile.id)
+    )
+    ventes = session.scalars(
+        select(Sale).where(Sale.run_id == detail.id).order_by(Sale.id).limit(10)
+    ).all()
+    lien_impact = (
+        f'<a class="bouton secondaire" href="/ui/impact?file_id={fichier.id}">'
+        "Vue d'impact du fichier</a>"
+        if fichier is not None
+        else ""
+    )
+    liens_parcours = "".join(
+        "<li>"
+        f'<a href="/ui/sales/{quote(vente.business_key, safe="")}/lineage">'
+        f"{echapper(vente.business_key)}</a>"
+        f" — {echapper(vente.amount)} {echapper(vente.currency)}"
+        "</li>"
+        for vente in ventes
+    )
+    bloc_parcours = (
+        f'<h2>Lignée visuelle d\'une donnée</h2><div class="panneau">'
+        f'<ul class="liste-liens">{liens_parcours}</ul>'
+        f'<p class="petit-texte">Choisissez une vente pour suivre son parcours complet : '
+        f"fichier source → brut → validation → vente → versions SCD2.</p></div>"
+        if liens_parcours
+        else ""
+    )
     contenu = (
         f'<div class="cartes">{cartes}</div>'
         f"{meta}"
@@ -408,8 +454,10 @@ def rendre_detail_run(session: Session, run_id: int) -> str | None:
         f'<a class="bouton" href="/api/v1/runs/{detail.id}/report.pdf">Rapport qualité (PDF)</a>'
         f'<a class="bouton secondaire" href="/api/v1/runs/{detail.id}/report.html">Rapport qualité (HTML)</a>'
         f'<a class="bouton secondaire" href="/api/v1/runs/{detail.id}/errors.csv">Erreurs (CSV)</a>'
+        f"{lien_impact}"
         '<a class="bouton secondaire" href="/ui/runs">Retour à l\'historique</a>'
         "</div>"
+        f"{bloc_parcours}"
         f'<h2>Qualité</h2><div class="panneau">{resume_qualite}</div>'
         f"{_tableau_qualite(detail)}"
         "<h2>Chargement</h2>"
@@ -424,3 +472,555 @@ def rendre_detail_run(session: Session, run_id: int) -> str | None:
         actif="/ui/runs",
         sous_titre="Détail complet : volumes, indicateurs qualité, chargement et journal.",
     )
+
+
+def _etape_parcours(
+    numero: int, titre: str, badge: str, details: list[tuple[str, str]], note: str = ""
+) -> str:
+    lignes = "".join(f"<dt>{echapper(cle)}</dt><dd>{valeur}</dd>" for cle, valeur in details)
+    bloc_note = f'<p class="petit-texte">{note}</p>' if note else ""
+    return (
+        f'<div class="parcours-etape"><div class="parcours-puce">{numero}</div>'
+        f'<div class="parcours-carte"><div class="parcours-titre">'
+        f"<strong>{echapper(titre)}</strong>{badge}</div>"
+        f'<dl class="parcours-details">{lignes}</dl>{bloc_note}</div></div>'
+    )
+
+
+def _fleche(label: str) -> str:
+    return (
+        '<div class="parcours-fleche" aria-hidden="true">'
+        f"<span>↓</span><small>{echapper(label)}</small></div>"
+    )
+
+
+def _details_rejets(parcours: ParcoursDonnee) -> list[tuple[str, str]]:
+    details: list[tuple[str, str]] = []
+    for rejet in parcours.rejets:
+        regle = get_regle(rejet.rule_code or "")
+        libelle = regle.libelle if regle is not None else rejet.rule_code or "règle inconnue"
+        details.append(
+            (
+                f"{rejet.rule_code or 'INCONNU'} — {libelle}",
+                f"champ {rejet.field_name or '—'}, valeur « {rejet.raw_value or 'vide'} » : "
+                f"{rejet.reason}",
+            )
+        )
+    return details or [("Rejet", "Aucun motif enregistré")]
+
+
+def _etapes_scd2(parcours: ParcoursDonnee) -> tuple[str, str]:
+    clients = "".join(
+        "<li>"
+        f"<strong>{echapper(version.customer_key)}</strong> v{version.version} — "
+        f"{echapper(version.name or '—')}, {echapper(version.country or '—')} · "
+        f"du {echapper(format_datetime(version.valid_from))} au "
+        f"{echapper(format_datetime(version.valid_to))} "
+        f"{'<span class="badge success">courante</span>' if version.is_current else ''}"
+        "</li>"
+        for version in parcours.client_versions
+    )
+    produits = "".join(
+        "<li>"
+        f"<strong>{echapper(version.product_key)}</strong> v{version.version} — "
+        f"{echapper(version.name or '—')}, {echapper(version.category or '—')} · "
+        f"du {echapper(format_datetime(version.valid_from))} au "
+        f"{echapper(format_datetime(version.valid_to))} "
+        f"{'<span class="badge success">courante</span>' if version.is_current else ''}"
+        "</li>"
+        for version in parcours.produit_versions
+    )
+    return (
+        clients or '<li class="vide">Aucune version client.</li>',
+        produits or '<li class="vide">Aucune version produit.</li>',
+    )
+
+
+def rendre_parcours(session: Session, parcours: ParcoursDonnee) -> str:
+    """Écran de lignée visuelle : source → brut → validation → vente → SCD2."""
+    del session
+    titre_donnee = parcours.business_key or (
+        f"ligne brute #{parcours.brut.id}" if parcours.brut is not None else "donnée inconnue"
+    )
+    etapes: list[str] = []
+
+    if parcours.fichier is not None:
+        fichier = parcours.fichier
+        details = [
+            ("Fichier", echapper(fichier.filename)),
+            ("Importé le", echapper(format_datetime(fichier.imported_at))),
+            ("Empreinte SHA-256", f"<code>{echapper(fichier.checksum_sha256[:16])}…</code>"),
+            ("Statut d'import", badge_statut(fichier.status)),
+            ("Lignes lues", _nombre_html(fichier.rows_read)),
+        ]
+        etapes.append(_etape_parcours(1, "Fichier source", "", details))
+    else:
+        etapes.append(
+            _etape_parcours(
+                1,
+                "Fichier source",
+                "",
+                [("Fichier", "Non disponible")],
+                "Le fichier d'origine n'est plus stocké (rétention ou lignée incomplète).",
+            )
+        )
+
+    if parcours.brut is not None:
+        brut = parcours.brut
+        etapes.append(_fleche("import"))
+        etapes.append(
+            _etape_parcours(
+                2,
+                "Enregistrement brut",
+                "",
+                [
+                    ("Identifiant", f"#{brut.id}"),
+                    ("Ligne du fichier", str(brut.row_number)),
+                    ("Empreinte de ligne", f"<code>{echapper(brut.row_checksum[:16])}…</code>"),
+                    ("Reçu le", echapper(format_datetime(brut.created_at))),
+                ],
+            )
+        )
+    else:
+        etapes.append(_fleche("import"))
+        etapes.append(
+            _etape_parcours(
+                2,
+                "Enregistrement brut",
+                "",
+                [("Enregistrement", "Supprimé")],
+                "La ligne brute a été supprimée par la rétention.",
+            )
+        )
+
+    etapes.append(_fleche("contrôle qualité"))
+    if parcours.staged is not None:
+        stage = parcours.staged
+        avertissements = "".join(
+            f"<li>{echapper(alerte.get('code', ''))} — {echapper(alerte.get('message', ''))}</li>"
+            for alerte in stage.quality_warnings
+        )
+        details_stage = [
+            ("Statut", '<span class="badge success">validée</span>'),
+            ("Ligne", str(stage.row_number)),
+            ("Type", echapper(stage.entity_type)),
+            (
+                "Run",
+                f'<a href="/ui/runs/{stage.run_id}">#{stage.run_id}</a>'
+                if stage.run_id is not None
+                else "—",
+            ),
+        ]
+        etapes.append(
+            _etape_parcours(
+                3,
+                "Ligne validée",
+                "",
+                details_stage,
+                f"Avertissements : {avertissements}" if avertissements else "",
+            )
+        )
+    elif parcours.rejets:
+        etapes.append(
+            _etape_parcours(
+                3,
+                "Ligne rejetée",
+                '<span class="badge failed">rejetée</span>',
+                _details_rejets(parcours),
+                "Cette ligne n'est pas chargée dans la table métier. "
+                "Corriger la source puis rejouer le fichier.",
+            )
+        )
+    else:
+        etapes.append(
+            _etape_parcours(
+                3,
+                "Ligne transformée",
+                "",
+                [("Statut", "Donnée absente")],
+                "Aucune ligne validée ni rejetée n'est enregistrée pour ce brut.",
+            )
+        )
+
+    etapes.append(_fleche("chargement"))
+    if parcours.sale is not None:
+        vente = parcours.sale
+        etapes.append(
+            _etape_parcours(
+                4,
+                "Table métier — vente",
+                '<span class="badge success">chargée</span>',
+                [
+                    ("Clé métier", f"<code>{echapper(vente.business_key)}</code>"),
+                    ("Date de vente", vente.sale_date.isoformat()),
+                    ("Quantité", str(vente.quantity)),
+                    ("Prix unitaire", f"{echapper(vente.unit_price)} {echapper(vente.currency)}"),
+                    ("Montant", f"{echapper(vente.amount)} {echapper(vente.currency)}"),
+                    ("Chargé le", echapper(format_datetime(vente.loaded_at))),
+                    (
+                        "Run d'origine",
+                        f'<a href="/ui/runs/{vente.run_id}">#{vente.run_id}</a>'
+                        if vente.run_id is not None
+                        else "—",
+                    ),
+                ],
+            )
+        )
+    else:
+        etapes.append(
+            _etape_parcours(
+                4,
+                "Table métier — vente",
+                "",
+                [("Vente", "Aucune")],
+                "Aucune vente n'est issue de cette donnée.",
+            )
+        )
+
+    clients, produits = _etapes_scd2(parcours)
+    etapes.append(_fleche("référentiels versionnés"))
+    etapes.append(
+        _etape_parcours(
+            5,
+            "Versions SCD2",
+            "",
+            [
+                ("Clients", f'<ul class="liste-liens">{clients}</ul>'),
+                ("Produits", f'<ul class="liste-liens">{produits}</ul>'),
+            ],
+        )
+    )
+
+    if parcours.run is not None:
+        run = parcours.run
+        pipeline_nom = parcours.pipeline.name if parcours.pipeline is not None else "—"
+        bandeau = (
+            '<div class="panneau">'
+            f'<p><strong>Run :</strong> <a href="/ui/runs/{run.id}">#{run.id}</a> · '
+            f"<strong>Pipeline :</strong> {echapper(pipeline_nom)} · "
+            f"<strong>Statut :</strong> {badge_statut(run.status)} · "
+            f"<strong>Origine :</strong> {echapper(run.trigger_origin)}</p>"
+            f"<p><strong>Début :</strong> {echapper(format_datetime(run.started_at))} · "
+            f"<strong>Fin :</strong> {echapper(format_datetime(run.finished_at))}</p>"
+            "</div>"
+        )
+    else:
+        bandeau = (
+            '<div class="panneau"><p class="vide">Run introuvable pour cette donnée.</p></div>'
+        )
+
+    contenu = (
+        f'<div class="panneau"><p><strong>Donnée suivie :</strong> '
+        f"<code>{echapper(titre_donnee)}</code></p></div>"
+        f"{bandeau}"
+        f'<div class="parcours">{"".join(etapes)}</div>'
+        '<div class="boutons">'
+        '<a class="bouton secondaire" href="/ui/runs">Historique des runs</a>'
+        '<a class="bouton secondaire" href="/ui/impact">Vue d\'impact</a>'
+        "</div>"
+    )
+    return page(
+        "Parcours d'une donnée",
+        contenu,
+        actif="/ui/impact",
+        sous_titre="Du fichier source à la version SCD2, avec le sens du flux et les informations utiles.",
+    )
+
+
+def _nombre_html(valeur: int) -> str:
+    return f"{valeur:,}".replace(",", " ")
+
+
+def _tableau_fichiers_impact(session: Session) -> str:
+    fichiers = session.scalars(
+        select(ImportFile).order_by(ImportFile.imported_at.desc()).limit(20)
+    ).all()
+    if not fichiers:
+        return '<p class="vide">Aucun fichier importé. Lancez un run pour commencer.</p>'
+    lignes = "".join(
+        "<tr>"
+        f'<td><a href="/ui/impact?file_id={fichier.id}">{echapper(fichier.filename)}</a></td>'
+        f"<td>{echapper(format_datetime(fichier.imported_at))}</td>"
+        f'<td class="nombre">{_nombre_html(fichier.rows_read)}</td>'
+        f'<td class="nombre">{_nombre_html(fichier.rows_inserted)}</td>'
+        f"<td>{badge_statut(fichier.status)}</td>"
+        "</tr>"
+        for fichier in fichiers
+    )
+    return (
+        "<table><thead><tr><th>Fichier</th><th>Importé le</th>"
+        '<th class="nombre">Lues</th><th class="nombre">Brutes</th>'
+        "<th>Statut</th></tr></thead><tbody>" + lignes + "</tbody></table>"
+    )
+
+
+def _tableau_regles_impact(session: Session) -> str:
+    comptes = dict(
+        session.execute(
+            select(RejectedRecord.rule_code, func.count(RejectedRecord.id)).group_by(
+                RejectedRecord.rule_code
+            )
+        ).all()
+    )
+    lignes = "".join(
+        "<tr>"
+        f'<td><a href="/ui/impact?rule={quote(regle.code, safe="")}">{echapper(regle.code)}</a></td>'
+        f"<td>{echapper(regle.libelle)}</td>"
+        f"<td>{echapper('bloquante' if regle.bloquante else 'avertissement')}</td>"
+        f'<td class="nombre">{_nombre_html(int(comptes.get(regle.code, 0) or 0))}</td>'
+        "</tr>"
+        for regle in REGLES
+    )
+    return (
+        "<table><thead><tr><th>Code</th><th>Règle</th><th>Sévérité</th>"
+        '<th class="nombre">Rejets observés</th></tr></thead><tbody>' + lignes + "</tbody></table>"
+    )
+
+
+def _tableau_contrats_impact() -> str:
+    contrats = lister_contrats()
+    if not contrats:
+        return '<p class="vide">Aucun contrat de données déclaré.</p>'
+    lignes = "".join(
+        "<tr>"
+        f'<td><a href="/ui/impact?contract={quote(entite, safe="")}">{echapper(entite)}</a></td>'
+        f'<td class="nombre">{len(versions)}</td>'
+        f"<td>v{versions[-1][0]}</td>"
+        "</tr>"
+        for entite, versions in sorted(contrats.items())
+    )
+    return (
+        '<table><thead><tr><th>Contrat</th><th class="nombre">Versions</th>'
+        "<th>Dernière</th></tr></thead><tbody>" + lignes + "</tbody></table>"
+    )
+
+
+def _impact_fichier_html(session: Session, impact: ImpactFichier) -> str:
+    fichier = impact.fichier
+    runs = "".join(
+        "<tr>"
+        f'<td><a href="/ui/runs/{run.id}">#{run.id}</a></td>'
+        f"<td>{echapper(run.status)}</td>"
+        f"<td>{echapper(run.trigger_origin)}</td>"
+        f"<td>{echapper(format_datetime(run.started_at))}</td>"
+        "</tr>"
+        for run in impact.runs
+    )
+    tableau_runs = (
+        "<table><thead><tr><th>Run</th><th>Statut</th><th>Origine</th>"
+        "<th>Début</th></tr></thead><tbody>" + runs + "</tbody></table>"
+        if impact.runs
+        else '<p class="vide">Aucun run lié à ce fichier.</p>'
+    )
+    rejets = "".join(
+        "<tr>"
+        f'<td><a href="/ui/impact?rule={quote(code, safe="")}">{echapper(code)}</a></td>'
+        f"<td>{echapper(nom_regle(code))}</td>"
+        f'<td class="nombre">{_nombre_html(nombre)}</td>'
+        "</tr>"
+        for code, nombre in impact.rejets_par_regle
+    )
+    tableau_rejets = (
+        "<table><thead><tr><th>Règle</th><th>Libellé</th>"
+        '<th class="nombre">Lignes rejetées</th></tr></thead><tbody>' + rejets + "</tbody></table>"
+        if impact.rejets_par_regle
+        else '<p class="vide">Aucune ligne rejetée pour ce fichier.</p>'
+    )
+    ventes = "".join(
+        "<tr>"
+        f'<td><a href="/ui/sales/{quote(vente.business_key, safe="")}/lineage">'
+        f"{echapper(vente.business_key)}</a></td>"
+        f'<td class="nombre">{echapper(vente.amount)} {echapper(vente.currency)}</td>'
+        f"<td>{vente.sale_date.isoformat()}</td>"
+        "</tr>"
+        for vente in impact.ventes
+    )
+    tableau_ventes = (
+        '<table><thead><tr><th>Vente</th><th class="nombre">Montant</th>'
+        "<th>Date</th></tr></thead><tbody>" + ventes + "</tbody></table>"
+        if impact.ventes
+        else '<p class="vide">Aucune vente issue de ce fichier.</p>'
+    )
+    note = (
+        f'<p class="petit-texte">Affichage limité à {MAX_VENTES_AFFICHEES} ventes '
+        f"({_nombre_html(impact.nb_ventes)} au total).</p>"
+        if impact.nb_ventes > MAX_VENTES_AFFICHEES
+        else ""
+    )
+    return (
+        f'<div class="panneau"><p><strong>Fichier :</strong> {echapper(fichier.filename)} · '
+        f"<strong>Empreinte :</strong> <code>{echapper(fichier.checksum_sha256[:16])}…</code> · "
+        f"<strong>Importé le :</strong> {echapper(format_datetime(fichier.imported_at))}</p>"
+        f"<p><strong>Lignes brutes :</strong> {_nombre_html(impact.nb_bruts)} · "
+        f"<strong>Lignes validées :</strong> {_nombre_html(impact.nb_valides)} · "
+        f"<strong>Ventes liées :</strong> {_nombre_html(impact.nb_ventes)}</p></div>"
+        "<h2>Runs concernés</h2>"
+        f'<div class="panneau">{tableau_runs}</div>'
+        "<h2>Lignes rejetées par règle</h2>"
+        f'<div class="panneau">{tableau_rejets}</div>'
+        f"<h2>Ventes issues de ce fichier ({_nombre_html(impact.nb_ventes)})</h2>"
+        f'<div class="panneau">{tableau_ventes}{note}</div>'
+        '<div class="panneau"><p><strong>Si je rejoue ce fichier :</strong> les ventes '
+        "déjà chargées ne sont pas dupliquées (clé métier + empreinte). Les lignes "
+        "rejetées restent à corriger dans la source.</p></div>"
+    )
+
+
+MAX_VENTES_AFFICHEES = 50
+
+
+def nom_regle(code: str) -> str:
+    """Libellé lisible d'une règle, ou son code."""
+    regle = get_regle(code)
+    return regle.libelle if regle is not None else code
+
+
+def _impact_regle_html(session: Session, impact: ImpactRegle) -> str:
+    del session
+    fichiers = "".join(
+        "<tr>"
+        f'<td><a href="/ui/impact?file_id={fichier.id}">{echapper(fichier.filename)}</a></td>'
+        f"<td>{echapper(format_datetime(fichier.imported_at))}</td>"
+        f'<td class="nombre">{_nombre_html(nombre)}</td>'
+        "</tr>"
+        for fichier, nombre in impact.fichiers
+    )
+    tableau_fichiers = (
+        "<table><thead><tr><th>Fichier</th><th>Importé le</th>"
+        '<th class="nombre">Rejets</th></tr></thead><tbody>' + fichiers + "</tbody></table>"
+        if impact.fichiers
+        else '<p class="vide">Aucun fichier touché.</p>'
+    )
+    exemples = "".join(
+        "<tr>"
+        f"<td>#{rejet.id}</td>"
+        f'<td class="nombre">{rejet.row_number if rejet.row_number is not None else "—"}</td>'
+        f"<td>{echapper(rejet.field_name or '—')}</td>"
+        f"<td>{echapper(rejet.raw_value or 'vide')}</td>"
+        f"<td>{echapper(rejet.reason)}</td>"
+        f"<td>{'(lignée disponible)' if rejet.raw_record_id else '(brut supprimé)'}</td>"
+        "</tr>"
+        for rejet in impact.rejets
+    )
+    tableau_rejets = (
+        '<table><thead><tr><th>Rejet</th><th class="nombre">Ligne</th>'
+        "<th>Champ</th><th>Valeur</th><th>Motif</th><th>Lignée</th></tr></thead>"
+        f"<tbody>{exemples}</tbody></table>"
+        if impact.rejets
+        else '<p class="vide">Aucun rejet enregistré pour cette règle.</p>'
+    )
+    return (
+        f'<div class="panneau"><p><strong>Règle :</strong> {echapper(impact.code)} — '
+        f"{echapper(impact.libelle)} · <strong>Sévérité :</strong> {echapper(impact.severite)}</p>"
+        f"<p><strong>Rejets :</strong> {_nombre_html(impact.nb_rejets)} · "
+        f"<strong>Fichiers touchés :</strong> {len(impact.fichiers)} · "
+        f"<strong>Runs :</strong> {_nombre_html(impact.nb_runs)} · "
+        f"<strong>Ventes des runs concernés :</strong> {_nombre_html(impact.nb_ventes)}</p></div>"
+        "<h2>Fichiers touchés</h2>"
+        f'<div class="panneau">{tableau_fichiers}</div>'
+        "<h2>Exemples de lignes rejetées</h2>"
+        f'<div class="panneau">{tableau_rejets}</div>'
+        '<div class="panneau"><p><strong>Si je corrige cette règle :</strong> seules les '
+        "lignes rejetées par cette règle changent de sort. Les ventes déjà chargées "
+        "restent identiques tant que la source n'est pas rejouée.</p></div>"
+    )
+
+
+def _impact_contrat_html(impact: ImpactContrat) -> str:
+    contrat = impact.contrat
+    ecarts = "".join(
+        "<tr>"
+        f"<td>{echapper(ecart.categorie)}</td>"
+        f"<td>{echapper(ecart.champ)}</td>"
+        f"<td>{echapper(ecart.gravite)}</td>"
+        f'<td class="nombre">{_nombre_html(ecart.nombre)}</td>'
+        f"<td>{echapper(ecart.message)}</td>"
+        f"<td>{echapper(', '.join(ecart.fichiers[:3]))}</td>"
+        "</tr>"
+        for ecart in impact.ecarts
+    )
+    tableau_ecarts = (
+        "<table><thead><tr><th>Catégorie</th><th>Champ</th><th>Gravité</th>"
+        '<th class="nombre">Nombre</th><th>Message</th><th>Fichiers</th></tr></thead>'
+        f"<tbody>{ecarts}</tbody></table>"
+        if impact.ecarts
+        else f'<p class="vide">Aucun écart observé sur les {impact.fichiers_analyses} '
+        "fichier(s) analysé(s).</p>"
+    )
+    regles = "".join(
+        "<tr>"
+        f'<td><a href="/ui/impact?rule={quote(code, safe="")}">{echapper(code)}</a></td>'
+        f"<td>{echapper(libelle)}</td>"
+        f'<td class="nombre">{_nombre_html(nombre)}</td>'
+        "</tr>"
+        for code, libelle, nombre in impact.regles_liees
+    )
+    tableau_regles = (
+        "<table><thead><tr><th>Règle</th><th>Libellé</th>"
+        '<th class="nombre">Rejets observés</th></tr></thead><tbody>' + regles + "</tbody></table>"
+        if impact.regles_liees
+        else '<p class="vide">Aucune règle qualité liée à ce contrat.</p>'
+    )
+    return (
+        f'<div class="panneau"><p><strong>Contrat :</strong> {echapper(contrat.contract)} '
+        f"v{echapper(contrat.version)} ({echapper(contrat.entity)})</p>"
+        f"<p>{echapper(contrat.description or '')}</p>"
+        f"<p><strong>Fichiers analysés :</strong> {impact.fichiers_analyses} · "
+        f"<strong>Lignes analysées :</strong> {_nombre_html(impact.lignes_analysees)} · "
+        f"<strong>Écarts distincts :</strong> {len(impact.ecarts)}</p></div>"
+        "<h2>Écarts de dérive observés</h2>"
+        f'<div class="panneau">{tableau_ecarts}</div>'
+        "<h2>Règles qualité liées au contrat</h2>"
+        f'<div class="panneau">{tableau_regles}</div>'
+        '<div class="panneau"><p><strong>Si je change ce contrat :</strong> les fichiers '
+        "dont les colonnes ou les valeurs ne respectent plus les règles du contrat "
+        "seront signalés en dérive. Les ventes déjà chargées ne sont pas modifiées ; "
+        "un rejeu est nécessaire pour appliquer un nouveau contrat.</p></div>"
+    )
+
+
+def rendre_impact(
+    session: Session,
+    *,
+    file_id: int | None = None,
+    rule: str | None = None,
+    contract: str | None = None,
+) -> str | None:
+    """Vue d'impact d'un fichier, d'une règle ou d'un contrat."""
+    if file_id is not None:
+        impact = impact_fichier(session, file_id)
+        if impact is None:
+            return None
+        contenu = _impact_fichier_html(session, impact)
+        titre = f"Impact du fichier — {impact.fichier.filename}"
+        sous_titre = "Runs, rejets et ventes concernés par ce fichier importé."
+    elif rule is not None:
+        impact_regle_donnees = impact_regle(session, rule.strip().upper())
+        if impact_regle_donnees is None:
+            return None
+        contenu = _impact_regle_html(session, impact_regle_donnees)
+        titre = f"Impact de la règle {impact_regle_donnees.code}"
+        sous_titre = "Lignes rejetées, fichiers touchés et ventes des runs concernés."
+    elif contract is not None:
+        impact_contrat_donnees = impact_contrat(session, contract.strip())
+        if impact_contrat_donnees is None:
+            return None
+        contenu = _impact_contrat_html(impact_contrat_donnees)
+        titre = f"Impact du contrat {impact_contrat_donnees.contrat.contract}"
+        sous_titre = "Écarts de dérive observés et règles qualité liées."
+    else:
+        contenu = (
+            '<div class="panneau"><p>Cette page répond à trois questions : '
+            "<strong>si je rejoue un fichier</strong>, <strong>si je corrige une règle</strong> "
+            "ou <strong>si je change un contrat</strong>, quelles données ou quelles ventes "
+            "sont concernées ?</p></div>"
+            "<h2>Par fichier importé</h2>"
+            f'<div class="panneau">{_tableau_fichiers_impact(session)}</div>'
+            "<h2>Par règle qualité</h2>"
+            f'<div class="panneau">{_tableau_regles_impact(session)}</div>'
+            "<h2>Par contrat de données</h2>"
+            f'<div class="panneau">{_tableau_contrats_impact()}</div>'
+        )
+        titre = "Vue d'impact"
+        sous_titre = "Fichiers, règles et contrats : voir ce qui serait touché avant d'agir."
+    return page(titre, contenu, actif="/ui/impact", sous_titre=sous_titre)

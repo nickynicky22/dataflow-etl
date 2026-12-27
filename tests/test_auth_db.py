@@ -156,7 +156,13 @@ def test_endpoints_publics_et_protection_sans_identifiants(client: TestClient) -
     assert client.get("/").status_code == 200
     assert client.get("/health").status_code == 200
 
-    for chemin in ("/ui", "/ui/runs", "/api/v1/runs", "/api/v1/auth/me"):
+    for chemin in (
+        "/ui",
+        "/ui/runs",
+        "/ui/impact",
+        "/api/v1/runs",
+        "/api/v1/auth/me",
+    ):
         reponse = client.get(chemin)
         assert reponse.status_code == 401, chemin
         assert reponse.headers["www-authenticate"].startswith("Basic")
@@ -186,6 +192,8 @@ def test_role_lecture_autorise_la_consultation_mais_pas_l_administration(
     assert client.get("/ui/sources", headers=entetes).status_code == 200
     assert client.get("/ui/pipeline", headers=entetes).status_code == 200
     assert client.get("/ui/runs", headers=entetes).status_code == 200
+    assert client.get("/ui/impact", headers=entetes).status_code == 200
+    assert client.get("/ui/sales/INCONNU%3ATXN/lineage", headers=entetes).status_code == 404
 
     assert client.get("/api/v1/auth/users", headers=entetes).status_code == 403
     refus = client.post("/api/v1/runs/999999999/resume", headers=entetes)
@@ -203,6 +211,7 @@ def test_role_exploitation_lance_et_reprend_mais_ne_gere_pas_les_comptes(
     assert client.get("/api/v1/auth/me", headers=entetes).json()["role"] == "operator"
     assert client.get("/api/v1/runs", headers=entetes).status_code == 200
     assert client.get("/ui/runs", headers=entetes).status_code == 200
+    assert client.get("/ui/impact", headers=entetes).status_code == 200
     # Le contrôle de rôle passe : le run inconnu renvoie 404, pas 403.
     assert client.post("/api/v1/runs/999999999/resume", headers=entetes).status_code == 404
     assert client.get("/api/v1/auth/users", headers=entetes).status_code == 403

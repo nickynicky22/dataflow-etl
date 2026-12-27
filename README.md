@@ -12,10 +12,10 @@ Cas d'usage de démonstration : consolidation des ventes d'une PME à partir de
 plusieurs sources hétérogènes, avec un jeu de 1 000 lignes volontairement sales
 (doublons, dates invalides, quantités négatives, devises inconnues…).
 
-**État : MVP `v1.0` livré, V2 en cours.** Semaines 1 et 2 de la V2 terminées :
-exécution quotidienne planifiée avec verrou anti-concurrence, rapport qualité PDF
-lisible par tous, trois rôles (`reader`, `operator`, `admin`) et rétention
-automatisée. Suite `pytest`, `ruff` et `mypy --strict` verts, CI GitHub Actions.
+**État : MVP `v1.0` livré, V2 en cours.** Semaines 1 à 3 de la V2 terminées :
+exécution planifiée avec verrou anti-concurrence, rapport qualité PDF, trois rôles
+(`reader`, `operator`, `admin`), rétention automatisée, lignée visuelle et vue
+d'impact. Suite `pytest`, `ruff` et `mypy --strict` verts, CI GitHub Actions.
 
 ---
 
@@ -25,7 +25,7 @@ automatisée. Suite `pytest`, `ruff` et `mypy --strict` verts, CI GitHub Actions
 | --- | --- |
 | **Data Engineering** | Pipeline extract → transform → load : zone brute `raw_records` avec checksum SHA-256, typage Pydantic strict, 10 règles qualité modulaires, upsert idempotent par clé métier, lots transactionnels de 5 000, SCD2 clients/produits, reprise ciblée d'un lot en échec |
 | **Data Analyst / qualité** | Indicateurs par run (taux de rejet global, par règle, par champ, avertissements), rejets motivés avec champ et valeur brute, export CSV des erreurs, rapport qualité HTML et **rapport PDF** (résumé simple, chiffres expliqués, glossaire, graphiques, lignée, actions) |
-| **Full Stack / API** | API REST versionnée `/api/v1` (runs, logs, CSV, lignée, reprise, identité), 5 écrans web serveur responsive sans build front, CLI `dataflow` native Windows, contrats de données JSON versionnés et détection de dérive |
+| **Full Stack / API** | API REST versionnée `/api/v1` (runs, logs, CSV, lignée, reprise, identité), écrans web serveur responsive sans build front (dont **lignée visuelle** et **vue d'impact**), CLI `dataflow` native Windows, contrats de données JSON versionnés et détection de dérive |
 | **Fiabilité / exploitation** | Exécution planifiée quotidienne (APScheduler) avec verrou anti-concurrence `pg_try_advisory_lock`, rétention automatisée des données anciennes sans casser la lignée, authentification HTTP Basic et rôles lecture/exploitation/administration, en-têtes de sécurité, limitation de débit, logs JSON avec `correlation_id`, migrations Alembic réversibles (0001→0008), sauvegarde/restauration testées, benchmark 100 000 lignes publié, CI GitHub Actions |
 
 ---
@@ -56,15 +56,16 @@ API REST paginée ───┘                  │
 - **Application** : `app/main.py` (FastAPI, middlewares corrélation / sécurité /
   débit), `app/api/` (routes), `app/security/` (comptes, rôles, limiteur),
   `app/extractors/`, `app/transform/`, `app/quality/`, `app/loaders/`,
-  `app/runs/` (dont `execution.py` et `rapport_pdf.py`), `app/scheduler/`,
-  `app/retention.py`, `app/contracts/`, `app/ui/`, `app/cli.py`, `app/sauvegarde.py`.
+  `app/runs/` (dont `execution.py`, `rapport_pdf.py`, `parcours.py`, `impact.py`),
+  `app/scheduler/`, `app/retention.py`, `app/contracts/`, `app/ui/`, `app/cli.py`,
+  `app/sauvegarde.py`.
 - **Données** : PostgreSQL (`dataflow_etl`), migrations `migrations/versions/0001..0008`.
 - **Contrats** : `contracts/{clients,produits,ventes}.v1.json`.
-- **Décisions** : 10 ADR courts dans `docs/adr/`.
+- **Décisions** : 11 ADR courts dans `docs/adr/`.
 
 ---
 
-## Captures des 5 écrans
+## Captures des 5 écrans du MVP
 
 Captures réelles produites sur ce PC (Chrome 1366×900, données du run de démonstration).
 
@@ -145,6 +146,18 @@ la lignée simple des ventes et des actions concrètes. La rétention tourne cha
 jour à 03:00 par défaut (`DATAFLOW_RETENTION_*`) et garde toute donnée reliée à
 une vente conservée ; voir [docs/retention.md](docs/retention.md).
 
+Lignée visuelle et vue d'impact (V2, semaine 3) :
+
+- `/ui/sales/{business_key}/lineage` — parcours d'une vente : fichier source →
+  enregistrement brut → ligne validée → table métier → versions SCD2, avec dates,
+  run, statut et règles appliquées. Un lien part de chaque vente listée sur le
+  détail d'un run.
+- `/ui/raw/{id}/lineage` — même parcours pour une ligne rejetée.
+- `/ui/impact` — catalogue des fichiers, règles et contrats ; puis
+  `?file_id=`, `?rule=Q4` ou `?contract=ventes` pour voir les runs, rejets,
+  ventes et écarts de dérive concernés. Aucun schéma modifié, donc aucune
+  migration pour cette semaine.
+
 Vérifier la qualité :
 
 ```bash
@@ -157,7 +170,9 @@ Vérifier la qualité :
 
 - Santé (publique) : `GET /health`, `GET /api/v1/health`
 - Documentation interactive : `http://127.0.0.1:8000/docs`
-- Écrans : `/ui`, `/ui/sources`, `/ui/pipeline`, `/ui/runs`, `/ui/runs/{id}` (authentifiés)
+- Écrans : `/ui`, `/ui/sources`, `/ui/pipeline`, `/ui/runs`, `/ui/runs/{id}`,
+  `/ui/impact`, `/ui/sales/{business_key}/lineage`, `/ui/raw/{id}/lineage`
+  (authentifiés)
 - API runs (authentifiée) : `GET /api/v1/runs`, `GET /api/v1/runs/{id}`,
   `GET /api/v1/runs/{id}/logs`, `GET /api/v1/runs/{id}/errors.csv`,
   `GET /api/v1/runs/{id}/report.html`, `GET /api/v1/runs/{id}/report.pdf`,
@@ -186,8 +201,9 @@ Vérifier la qualité :
   métier et règles Q1 à Q10.
 - [docs/adr/](docs/adr/) — décisions d'architecture, dont
   [0008 — sécurité, rôles, sauvegarde et livraison](docs/adr/0008-securite-sauvegarde-livraison.md)
-  [0009 — planificateur, verrou et origine des runs](docs/adr/0009-planificateur-verrou-origine.md)
-  et [0010 — rapport PDF, rôles et rétention](docs/adr/0010-rapport-pdf-roles-retention.md).
+  [0009 — planificateur, verrou et origine des runs](docs/adr/0009-planificateur-verrou-origine.md),
+  [0010 — rapport PDF, rôles et rétention](docs/adr/0010-rapport-pdf-roles-retention.md)
+  et [0011 — lignée visuelle et vue d'impact](docs/adr/0011-lignee-visuelle-vue-impact.md).
 - `contracts/` — contrats de données versionnés (clients, produits, ventes) et
   détection de dérive via `dataflow contract ventes <fichier>`.
 - `data/demo/` — jeu sale `sales_dirty.csv` (1 000 lignes) et sortie propre
@@ -200,6 +216,7 @@ Vérifier la qualité :
 | `app_users` | Comptes locaux (`reader`/`operator`/`admin`), empreinte scrypt, actif/inactif |
 | `data_sources`, `pipelines` | Sources déclarées et pipelines rattachés |
 | `pipeline_runs` | Exécutions, volumes, erreurs, rapports JSON, `correlation_id`, `run_logs`, origine (`trigger_origin`) |
+| `rejected_records` | Rejets motivés, reliés au fichier, au run et à la ligne brute (source des vues d'impact) |
 | `import_files`, `raw_records` | Fichiers importés (checksum SHA-256 unique) et lignes brutes |
 | `staged_records`, `rejected_records` | Lignes valides normalisées et rejets motivés |
 | `customers`, `products` | Référentiels SCD2 (version, `is_current`, `valid_from`/`valid_to`) |

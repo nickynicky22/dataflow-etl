@@ -9,6 +9,7 @@ from fastapi.responses import HTMLResponse
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_db
+from app.runs.parcours import construire_parcours_brut, construire_parcours_vente
 from app.security.auth import exiger_lecture
 from app.ui import pages
 from app.ui.layout import page
@@ -48,6 +49,68 @@ def ecran_runs(
 ) -> HTMLResponse:
     """Écran de l'historique des runs."""
     return HTMLResponse(pages.rendre_runs(db, status))
+
+
+@router.get("/impact", response_class=HTMLResponse, summary="Vue d'impact")
+def ecran_impact(
+    db: DbSession,
+    file_id: Annotated[int | None, Query(description="Fichier importé.")] = None,
+    rule: Annotated[str | None, Query(description="Code de règle qualité.")] = None,
+    contract: Annotated[str | None, Query(description="Entité du contrat.")] = None,
+) -> HTMLResponse:
+    """Impact d'un fichier, d'une règle ou d'un contrat (ou catalogue par défaut)."""
+    contenu = pages.rendre_impact(db, file_id=file_id, rule=rule, contract=contract)
+    if contenu is None:
+        cible = f"fichier #{file_id}" if file_id is not None else (rule or contract or "")
+        message = page(
+            "Impact introuvable",
+            f'<div class="panneau"><p>Aucune donnée pour {echapper(cible)}.</p>'
+            '<div class="boutons"><a class="bouton" href="/ui/impact">'
+            "Retour à la vue d'impact</a></div></div>",
+            actif="/ui/impact",
+        )
+        return HTMLResponse(message, status_code=404)
+    return HTMLResponse(contenu)
+
+
+@router.get(
+    "/sales/{business_key}/lineage",
+    response_class=HTMLResponse,
+    summary="Parcours visuel d'une vente",
+)
+def ecran_parcours_vente(business_key: str, db: DbSession) -> HTMLResponse:
+    """Parcours complet d'une vente : fichier → brut → validation → vente → SCD2."""
+    parcours = construire_parcours_vente(db, business_key)
+    if parcours is None:
+        return _page_introuvable("Vente introuvable", f"La vente « {business_key} » n'existe pas.")
+    return HTMLResponse(pages.rendre_parcours(db, parcours))
+
+
+@router.get(
+    "/raw/{raw_id}/lineage",
+    response_class=HTMLResponse,
+    summary="Parcours visuel d'une ligne brute",
+)
+def ecran_parcours_brut(raw_id: int, db: DbSession) -> HTMLResponse:
+    """Parcours d'une ligne brute, validée ou rejetée."""
+    parcours = construire_parcours_brut(db, raw_id)
+    if parcours is None:
+        return _page_introuvable(
+            "Ligne brute introuvable", f"La ligne brute #{raw_id} n'existe pas."
+        )
+    return HTMLResponse(pages.rendre_parcours(db, parcours))
+
+
+def _page_introuvable(titre: str, texte: str) -> HTMLResponse:
+    message = page(
+        titre,
+        f'<div class="panneau"><p>{echapper(texte)}</p>'
+        '<div class="boutons"><a class="bouton" href="/ui/impact">'
+        'Vue d\'impact</a><a class="bouton secondaire" href="/ui/runs">'
+        "Historique des runs</a></div></div>",
+        actif="/ui/impact",
+    )
+    return HTMLResponse(message, status_code=404)
 
 
 @router.get("/runs/{run_id}", response_class=HTMLResponse, summary="Détail d'un run")
