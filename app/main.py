@@ -6,9 +6,11 @@ import logging
 import uuid
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from starlette.middleware.base import RequestResponseEndpoint
 from starlette.responses import Response
 
@@ -163,6 +165,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # Santé exposée à la racine et sous le préfixe versionné.
     application.include_router(api_router)
     application.include_router(api_router, prefix=config.api_prefix)
+    # Ressources statiques de l'interface (CSS, JS, polices système) : aucun CDN.
+    dossier_static = Path(__file__).resolve().parent / "ui" / "static"
+    application.mount("/ui/static", StaticFiles(directory=str(dossier_static)), name="ui-static")
     # Écrans HTML du MVP (semaine 5), protégés par l'authentification (semaine 6).
     application.include_router(ui_routes.router)
 

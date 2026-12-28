@@ -63,25 +63,31 @@ API REST paginée ───┘                  │
 - **Données** : PostgreSQL (`dataflow_etl`), migrations `migrations/versions/0001..0009`.
 - **Contrats** : `contracts/{clients,produits,ventes}.v1.json` et
   `docs/stockmind_export.md` pour StockMind-AI.
-- **Décisions** : 12 ADR courts dans `docs/adr/`.
+- **Décisions** : 13 ADR courts dans `docs/adr/`.
 
 ---
 
-## Captures des 5 écrans du MVP
+## Captures de l'interface
 
-Captures réelles produites sur ce PC (Chrome 1366×900, données du run de démonstration).
+Captures réelles produites sur ce PC (1440×1000 sur bureau, 390×844 sur mobile,
+thème sombre, données de démonstration). Le détail du design system, les
+références et les maquettes sont dans `docs/design/` (ADR 0013).
 
 | Vue d'ensemble — `/ui` | Sources — `/ui/sources` |
 | --- | --- |
-| ![Vue d'ensemble](docs/screenshots/01-vue-ensemble.png) | ![Sources](docs/screenshots/02-sources.png) |
+| ![Vue d'ensemble](docs/screenshots/ui/01-vue-ensemble-bureau.png) | ![Sources](docs/screenshots/ui/02-sources-bureau.png) |
 
 | Pipeline et règles qualité — `/ui/pipeline` | Historique des runs — `/ui/runs` |
 | --- | --- |
-| ![Pipeline](docs/screenshots/03-pipeline.png) | ![Historique des runs](docs/screenshots/04-historique-runs.png) |
+| ![Pipeline](docs/screenshots/ui/03-pipeline-bureau.png) | ![Historique des runs](docs/screenshots/ui/04-historique-runs-bureau.png) |
 
-| Détail d'un run — `/ui/runs/{id}` |
-| --- |
-| ![Détail d'un run](docs/screenshots/05-detail-run.png) |
+| Détail d'un run — `/ui/runs/{id}` | Vue d'impact — `/ui/impact` |
+| --- | --- |
+| ![Détail d'un run](docs/screenshots/ui/05-detail-run-bureau.png) | ![Vue d'impact](docs/screenshots/ui/06-impact-bureau.png) |
+
+| Vue d'ensemble mobile (390 px) | Historique des runs mobile | Détail d'un run mobile |
+| --- | --- | --- |
+| ![Vue d'ensemble mobile](docs/screenshots/ui/01-vue-ensemble-mobile.png) | ![Historique mobile](docs/screenshots/ui/04-historique-runs-mobile.png) | ![Détail mobile](docs/screenshots/ui/05-detail-run-mobile.png) |
 
 ---
 

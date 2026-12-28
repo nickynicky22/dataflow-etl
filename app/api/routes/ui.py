@@ -65,9 +65,10 @@ def ecran_impact(
         message = page(
             "Impact introuvable",
             f'<div class="panneau"><p>Aucune donnée pour {echapper(cible)}.</p>'
-            '<div class="boutons"><a class="bouton" href="/ui/impact">'
-            "Retour à la vue d'impact</a></div></div>",
+            '<div class="boutons" style="margin-top:1rem"><a class="btn btn--primaire" '
+            'href="/ui/impact">Retour à la vue d\'impact</a></div></div>',
             actif="/ui/impact",
+            surtitre="Impact",
         )
         return HTMLResponse(message, status_code=404)
     return HTMLResponse(contenu)
@@ -105,10 +106,11 @@ def _page_introuvable(titre: str, texte: str) -> HTMLResponse:
     message = page(
         titre,
         f'<div class="panneau"><p>{echapper(texte)}</p>'
-        '<div class="boutons"><a class="bouton" href="/ui/impact">'
-        'Vue d\'impact</a><a class="bouton secondaire" href="/ui/runs">'
-        "Historique des runs</a></div></div>",
+        '<div class="boutons" style="margin-top:1rem"><a class="btn btn--primaire" '
+        'href="/ui/impact">Vue d\'impact</a><a class="btn btn--secondaire" '
+        'href="/ui/runs">Historique des runs</a></div></div>',
         actif="/ui/impact",
+        surtitre="Lignée",
     )
     return HTMLResponse(message, status_code=404)
 
@@ -121,9 +123,10 @@ def ecran_detail_run(run_id: int, db: DbSession) -> HTMLResponse:
         message = page(
             "Run introuvable",
             f'<div class="panneau"><p>Le run #{echapper(run_id)} n\'existe pas.</p>'
-            '<div class="boutons"><a class="bouton" href="/ui/runs">'
-            "Retour à l'historique</a></div></div>",
+            '<div class="boutons" style="margin-top:1rem"><a class="btn btn--primaire" '
+            'href="/ui/runs">Retour à l\'historique</a></div></div>',
             actif="/ui/runs",
+            surtitre="Détail du run",
         )
         return HTMLResponse(message, status_code=404)
     return HTMLResponse(contenu)

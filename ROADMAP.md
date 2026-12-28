@@ -236,6 +236,29 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
 - ✅ Chargement incrémental et alimentation quotidienne de StockMind-AI
 - ⬜ Alertes e-mail/Slack, métriques Prometheus `/metrics` (semaine 5)
 
+### Refonte de l'interface (terminée)
+
+- ✅ Design system sombre et technique : `app/ui/static/tokens.css` (couleurs,
+  typographie, espacements, durées), `app/ui/static/app.css`, un accent orange
+  `#ff7a2f`, statuts lisibles en français, chiffres en `tabular-nums`
+- ✅ Composants réutilisables (`app/ui/composants.py`) : bouton, badge de
+  statut, carte KPI, jauge, tableau, onglets accessibles, alerte, état vide,
+  squelette, graphique de débit en SVG fait main
+- ✅ Cinq écrans réécrits en pages découpées (`layout.py`, `pages.py`,
+  `pages_detail.py`, `pages_impact.py`) ; mêmes routes, mêmes textes et mêmes
+  liens ; aucune dépendance nouvelle, aucun CDN, polices système
+- ✅ Motion utile et parcimonieuse (`app/ui/static/app.js`, JS natif) : compteurs,
+  jauges, tracé du graphique, transitions d'onglets, frise Extraction → Staging
+  → Validation → Chargement → Export liée au défilement ;
+  `prefers-reduced-motion` neutralise tout
+- ✅ Accessibilité : contraste AA, focus visible, lien d'évitement, onglets au
+  clavier (flèches, Home, Fin), responsive jusqu'à 390 px, thème d'impression
+- ✅ Références, maquettes bureau/mobile dans `docs/design/`, captures réelles
+  bureau/mobile dans `docs/screenshots/ui/`, ADR 0013 ; aucun changement de
+  schéma, aucune migration
+- ✅ Tests : contraintes `/ui` existantes inchangées (`ruff`, `ruff format
+  --check`, `mypy`, `pytest` verts)
+
 ## V3 — évolution
 
 - ⬜ Détection statistique d'anomalies (z-score, IQR, dérive)

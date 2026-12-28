@@ -1,0 +1,95 @@
+/* ==========================================================================
+   DataFlow ETL — jetons de design (source unique de vérité)
+   Direction : sombre, technique, très contrasté, un seul accent (orange signal).
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* --- Fonds et surfaces --- */
+  --fond-0: #07090c;
+  --fond-1: #0b0e13;
+  --fond-2: #10141b;
+  --fond-3: #151b24;
+  --fond-survol: #1b2330;
+
+  /* --- Bordures --- */
+  --bord: #1f2733;
+  --bord-fort: #2c3746;
+  --bord-accent: rgba(255, 122, 47, 0.45);
+
+  /* --- Texte --- */
+  --texte: #eef2f7;
+  --texte-doux: #a7b2c2;
+  --texte-faible: #748091;
+  --texte-inverse: #0b0e13;
+
+  /* --- Accent unique --- */
+  --accent: #ff7a2f;
+  --accent-clair: #ffa066;
+  --accent-fonce: #c85616;
+  --accent-voile: rgba(255, 122, 47, 0.12);
+  --accent-voile-fort: rgba(255, 122, 47, 0.22);
+
+  /* --- Statuts --- */
+  --succes: #42d392;
+  --succes-voile: rgba(66, 211, 146, 0.12);
+  --echec: #ff5d6c;
+  --echec-voile: rgba(255, 93, 108, 0.12);
+  --avertissement: #ffd166;
+  --avertissement-voile: rgba(255, 209, 102, 0.12);
+  --info: #6cb6ff;
+  --info-voile: rgba(108, 182, 255, 0.12);
+  --neutre: #9aa6b8;
+  --neutre-voile: rgba(154, 166, 184, 0.12);
+
+  /* --- Typographie --- */
+  --police:
+    "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial,
+    sans-serif;
+  --police-mono: "Cascadia Code", "Cascadia Mono", Consolas, "SFMono-Regular", ui-monospace, monospace;
+  --taille-xs: 0.6875rem;
+  --taille-sm: 0.8125rem;
+  --taille-md: 0.9375rem;
+  --taille-lg: 1.125rem;
+  --taille-xl: 1.5rem;
+  --taille-2xl: clamp(2rem, 1.4rem + 2vw, 3rem);
+  --taille-3xl: clamp(2.5rem, 1.7rem + 3.4vw, 4.25rem);
+  --interlettre-titre: -0.03em;
+  --interlettre-caps: 0.12em;
+  --interligne: 1.55;
+
+  /* --- Espacements --- */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-5: 1.5rem;
+  --esp-6: 2rem;
+  --esp-7: 3rem;
+  --esp-8: 4rem;
+
+  /* --- Rayons --- */
+  --rayon-xs: 4px;
+  --rayon-sm: 6px;
+  --rayon-md: 10px;
+  --rayon-lg: 16px;
+  --rayon-plein: 999px;
+
+  /* --- Ombres (rares et discrètes) --- */
+  --ombre-1: 0 8px 24px -18px rgba(0, 0, 0, 0.85);
+  --ombre-2: 0 28px 64px -32px rgba(0, 0, 0, 0.95);
+
+  /* --- Durées et courbes --- */
+  --duree-rapide: 140ms;
+  --duree-normale: 240ms;
+  --duree-lente: 560ms;
+  --duree-compteur: 900ms;
+  --courbe: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --courbe-sortie: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* --- Mise en page --- */
+  --largeur-rail: 232px;
+  --largeur-contenu: 1240px;
+  --hauteur-frise: 76px;
+}
