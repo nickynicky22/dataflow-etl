@@ -80,6 +80,10 @@ class Settings(BaseSettings):
     retention_raw_records_days: int = Field(default=30, ge=0)
     retention_runs_days: int = Field(default=180, ge=0)
 
+    # Export StockMind-AI (V2, semaine 4) : dossier daté à la fin d'un run planifié.
+    stockmind_export_enabled: bool = True
+    stockmind_export_dir: Path = Field(default=Path("exports/stockmind"))
+
     @field_validator("database_url")
     @classmethod
     def normaliser_url_base(cls, valeur: str) -> str:
@@ -112,6 +116,12 @@ class Settings(BaseSettings):
     def scheduler_input_path(self) -> Path:
         """Chemin absolu du fichier exécuté par la tâche planifiée."""
         chemin = self.scheduler_input_file
+        return chemin if chemin.is_absolute() else PROJECT_ROOT / chemin
+
+    @property
+    def stockmind_export_path(self) -> Path:
+        """Chemin absolu du dossier racine des exports StockMind-AI."""
+        chemin = self.stockmind_export_dir
         return chemin if chemin.is_absolute() else PROJECT_ROOT / chemin
 
 

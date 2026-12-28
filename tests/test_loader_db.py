@@ -26,6 +26,7 @@ from app.models import (
     Product,
     RawRecord,
     Sale,
+    SaleVersion,
     StagedRecord,
 )
 from app.transform.pipeline import transformer_run
@@ -498,6 +499,7 @@ def test_plusieurs_runs_successifs_et_force_reprocess(tmp_path: Path, session_db
         assert rapport1.rows_inserted == 2
         assert rapport1.rows_updated == 0
         assert rapport1.rows_unchanged == 0
+        assert rapport1.sale_versions_created == 2
 
         # Run 2 : transaction 1 identique (même clé + même empreinte) et transaction 3 nouvelle.
         run2 = _creer_run(session_db, f"{marque}-2")
@@ -513,6 +515,7 @@ def test_plusieurs_runs_successifs_et_force_reprocess(tmp_path: Path, session_db
         assert rapport2.rows_inserted == 1
         assert rapport2.rows_updated == 0
         assert rapport2.rows_unchanged == 1
+        assert rapport2.sale_versions_created == 1  # seule la nouvelle vente crée une version
         assert rapport2.scd2_versions_created == 0
         assert (
             session_db.scalar(select(func.count(Sale.id)).where(Sale.business_key.in_(keys))) == 3
@@ -529,6 +532,19 @@ def test_plusieurs_runs_successifs_et_force_reprocess(tmp_path: Path, session_db
         assert rapport3.rows_inserted == 0
         assert rapport3.rows_updated == 1
         assert rapport3.rows_unchanged == 0
+        assert rapport3.sale_versions_created == 1
+        versions = session_db.scalars(
+            select(SaleVersion)
+            .where(SaleVersion.business_key == keys[1])
+            .order_by(SaleVersion.version)
+        ).all()
+        assert [version.version for version in versions] == [1, 2]
+        assert [version.is_current for version in versions] == [False, True]
+        assert versions[0].quantity == 2
+        assert versions[1].quantity == 5
+        assert versions[0].valid_to is not None
+        assert versions[1].valid_to is None
+        assert versions[0].sale_id == versions[1].sale_id
         assert (
             session_db.scalar(select(func.count(Sale.id)).where(Sale.business_key.in_(keys))) == 3
         )
@@ -546,7 +562,14 @@ def test_plusieurs_runs_successifs_et_force_reprocess(tmp_path: Path, session_db
         assert rapport_force.rows_inserted == 0
         assert rapport_force.rows_updated == 2
         assert rapport_force.rows_unchanged == 0
+        assert rapport_force.sale_versions_created == 0
         assert rapport_force.scd2_versions_created == 0
+        assert (
+            session_db.scalar(
+                select(func.count(SaleVersion.id)).where(SaleVersion.business_key.in_(keys[:2]))
+            )
+            == 3
+        )
         assert (
             session_db.scalar(select(func.count(Sale.id)).where(Sale.business_key.in_(keys))) == 3
         )

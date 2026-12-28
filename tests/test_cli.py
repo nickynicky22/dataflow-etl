@@ -73,6 +73,17 @@ def test_run_fichier_introuvable(tmp_path: Path, capsys: pytest.CaptureFixture[s
     assert "introuvable" in capsys.readouterr().err.lower()
 
 
+def test_run_option_full_et_alias_force_acceptes(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    for option in ("--full", "--force"):
+        code = main(["run", str(tmp_path / "absent.csv"), option])
+        assert code == 1
+        capture = capsys.readouterr()
+        assert "introuvable" in capture.err.lower()
+        assert "unrecognized" not in capture.err.lower()
+
+
 @pytest.fixture
 def session_db() -> Iterator[Session]:
     moteur = build_engine()

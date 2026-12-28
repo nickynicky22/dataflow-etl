@@ -331,3 +331,58 @@ class Sale(Base):
     loaded_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )
+
+
+class SaleVersion(Base):
+    """Historique SCD2 du contenu d'une vente (une version courante par vente).
+
+    ``sales`` garde la version courante, lue par l'API et l'export. Chaque
+    changement de contenu (checksum différent) ferme la version courante et en
+    crée une nouvelle. Une ligne identique ne crée aucune version.
+    """
+
+    __tablename__ = "sale_versions"
+    __table_args__ = (
+        UniqueConstraint("sale_id", "version", name="uq_sale_versions_sale_version"),
+        Index("ix_sale_versions_business_key", "business_key"),
+        Index("ix_sale_versions_run_id", "run_id"),
+        Index(
+            "uq_sale_versions_current_sale",
+            "sale_id",
+            unique=True,
+            postgresql_where=text("is_current"),
+        ),
+        CheckConstraint(
+            "valid_to IS NULL OR valid_to > valid_from", name="ck_sale_versions_valid_period"
+        ),
+        CheckConstraint("version >= 1", name="ck_sale_versions_version"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    sale_id: Mapped[int] = mapped_column(
+        BigInteger, ForeignKey("sales.id", ondelete="CASCADE"), nullable=False
+    )
+    business_key: Mapped[str] = mapped_column(Text, nullable=False)
+    version: Mapped[int] = mapped_column(Integer, nullable=False, server_default="1")
+    row_checksum: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    sale_date: Mapped[date] = mapped_column(Date, nullable=False)
+    quantity: Mapped[int] = mapped_column(Integer, nullable=False)
+    unit_price: Mapped[Decimal] = mapped_column(Numeric(12, 2), nullable=False)
+    amount: Mapped[Decimal] = mapped_column(Numeric(14, 2), nullable=False)
+    currency: Mapped[str] = mapped_column(CHAR(3), nullable=False)
+    customer_key: Mapped[str] = mapped_column(String(20), nullable=False)
+    product_key: Mapped[str] = mapped_column(String(20), nullable=False)
+    run_id: Mapped[int | None] = mapped_column(
+        BigInteger, ForeignKey("pipeline_runs.id", ondelete="SET NULL"), nullable=True
+    )
+    staged_record_id: Mapped[int | None] = mapped_column(
+        BigInteger, ForeignKey("staged_records.id", ondelete="SET NULL"), nullable=True
+    )
+    is_current: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"))
+    valid_from: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+    valid_to: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )

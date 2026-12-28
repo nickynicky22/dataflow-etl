@@ -5,6 +5,7 @@ from __future__ import annotations
 import uuid
 from collections.abc import Iterator
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from app.api.deps import get_db
@@ -34,6 +35,7 @@ from app.scheduler import (
     installer_tache,
     installer_tache_retention,
 )
+from app.scheduler import planificateur as module_planificateur
 from apscheduler.schedulers.background import BackgroundScheduler
 from apscheduler.triggers.cron import CronTrigger
 from fastapi.testclient import TestClient
@@ -106,6 +108,36 @@ def test_planificateur_desactivable() -> None:
 
     sans_retention = construire_planificateur(charger_settings(retention_enabled=False))
     assert [job.id for job in sans_retention.get_jobs()] == [ID_TACHE]
+
+
+def test_run_planifie_reussi_declenche_l_export_stockmind(monkeypatch: pytest.MonkeyPatch) -> None:
+    appels: dict[str, object] = {}
+
+    def faux_run(*_: object, **__: object) -> SimpleNamespace:
+        return SimpleNamespace(status="success", run_id=42)
+
+    def faux_export(session: Session, run_id: int, *, racine: Path) -> SimpleNamespace:
+        appels.update(session=session, run_id=run_id, racine=racine)
+        return SimpleNamespace(dossier=racine / "2026-12-28", total_lignes=8)
+
+    monkeypatch.setattr(module_planificateur, "executer_run_complet", faux_run)
+    monkeypatch.setattr(module_planificateur, "exporter_stockmind", faux_export)
+    module_planificateur.executer_run_planifie()
+
+    assert appels["run_id"] == 42
+    assert appels["racine"] == charger_settings().stockmind_export_path
+
+
+def test_run_planifie_en_echec_n_ecrit_pas_d_export(monkeypatch: pytest.MonkeyPatch) -> None:
+    def faux_run(*_: object, **__: object) -> SimpleNamespace:
+        raise RunExecutionError("fichier refusé", run_id=43)
+
+    def faux_export(*_: object, **__: object) -> None:
+        raise AssertionError("aucun export ne doit être écrit pour un run raté")
+
+    monkeypatch.setattr(module_planificateur, "executer_run_complet", faux_run)
+    monkeypatch.setattr(module_planificateur, "exporter_stockmind", faux_export)
+    module_planificateur.executer_run_planifie()
 
 
 def test_lifespan_installe_la_tache_au_demarrage_et_l_arrete() -> None:

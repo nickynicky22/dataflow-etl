@@ -124,6 +124,53 @@ def test_migration_0008_reversible_downgrade_puis_upgrade() -> None:
         command.upgrade(config, "head")
 
 
+def test_migration_0009_reversible_downgrade_puis_upgrade() -> None:
+    url = get_settings().database_url
+    moteur = build_engine(url)
+    try:
+        with moteur.connect() as connexion:
+            connexion.execute(text("SELECT 1 FROM sale_versions LIMIT 1"))
+    except SQLAlchemyError:
+        moteur.dispose()
+        pytest.skip("PostgreSQL migré (0009) non disponible pour les tests d'intégration")
+    moteur.dispose()
+
+    config = _config_alembic()
+    try:
+        command.downgrade(config, "0008")
+        assert "sale_versions" not in _tables(url)
+
+        command.upgrade(config, "head")
+        assert "sale_versions" in _tables(url)
+        colonnes = _colonnes(url, "sale_versions")
+        assert {
+            "sale_id",
+            "business_key",
+            "version",
+            "row_checksum",
+            "is_current",
+            "valid_from",
+            "valid_to",
+            "run_id",
+            "staged_record_id",
+        } <= colonnes
+
+        moteur = build_engine(url)
+        try:
+            with moteur.connect() as connexion:
+                ventes = connexion.execute(text("SELECT count(*) FROM sales")).scalar()
+                versions = connexion.execute(text("SELECT count(*) FROM sale_versions")).scalar()
+                courantes = connexion.execute(
+                    text("SELECT count(*) FROM sale_versions WHERE is_current")
+                ).scalar()
+            assert versions == ventes
+            assert courantes == ventes
+        finally:
+            moteur.dispose()
+    finally:
+        command.upgrade(config, "head")
+
+
 def _tables(url: str) -> set[str]:
     moteur = build_engine(url)
     try:

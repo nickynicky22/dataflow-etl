@@ -23,7 +23,7 @@ from sqlalchemy.orm import Session
 
 from app.loaders.scd2 import GestionnaireSCD2, HorlogeSCD2
 from app.logging_config import get_correlation_id
-from app.models import DataSource, PipelineRun, Sale, StagedRecord
+from app.models import DataSource, PipelineRun, Sale, SaleVersion, StagedRecord
 from app.runs.journal import ajouter_log_run
 
 TAILLE_LOT_PAR_DEFAUT = 5000
@@ -42,6 +42,7 @@ class ChargementReport:
     rows_inserted: int = 0
     rows_updated: int = 0
     rows_unchanged: int = 0
+    sale_versions_created: int = 0
     customer_versions_created: int = 0
     product_versions_created: int = 0
     batches_processed: int = 0
@@ -60,6 +61,7 @@ class ChargementReport:
             "rows_inserted": self.rows_inserted,
             "rows_updated": self.rows_updated,
             "rows_unchanged": self.rows_unchanged,
+            "sale_versions_created": self.sale_versions_created,
             "customer_versions_created": self.customer_versions_created,
             "product_versions_created": self.product_versions_created,
             "scd2_versions_created": self.scd2_versions_created,
@@ -78,6 +80,7 @@ class ChargementReport:
             rows_inserted=int(donnees.get("rows_inserted", 0) or 0),
             rows_updated=int(donnees.get("rows_updated", 0) or 0),
             rows_unchanged=int(donnees.get("rows_unchanged", 0) or 0),
+            sale_versions_created=int(donnees.get("sale_versions_created", 0) or 0),
             customer_versions_created=int(donnees.get("customer_versions_created", 0) or 0),
             product_versions_created=int(donnees.get("product_versions_created", 0) or 0),
             batches_processed=int(donnees.get("batches_processed", 0) or 0),
@@ -255,6 +258,51 @@ def _mettre_a_jour_vente(
     existante.loaded_at = datetime.now(UTC)
 
 
+def _ajouter_version_vente(
+    session: Session,
+    sale: Sale,
+    run_id: int,
+    staged_record_id: int,
+    *,
+    instant: datetime | None = None,
+) -> SaleVersion:
+    """Ferme la version courante et crée la version suivante d'une vente."""
+    horodatage = instant or datetime.now(UTC)
+    courante = session.scalar(
+        select(SaleVersion).where(
+            SaleVersion.sale_id == sale.id,
+            SaleVersion.is_current.is_(True),
+        )
+    )
+    prochaine = 1
+    if courante is not None:
+        prochaine = courante.version + 1
+        courante.is_current = False
+        courante.valid_to = horodatage
+        session.flush()
+    version = SaleVersion(
+        sale_id=sale.id,
+        business_key=sale.business_key,
+        version=prochaine,
+        row_checksum=sale.row_checksum,
+        sale_date=sale.sale_date,
+        quantity=sale.quantity,
+        unit_price=sale.unit_price,
+        amount=sale.amount,
+        currency=sale.currency,
+        customer_key=sale.customer_key,
+        product_key=sale.product_key,
+        run_id=run_id,
+        staged_record_id=staged_record_id,
+        is_current=True,
+        valid_from=horodatage,
+        valid_to=None,
+    )
+    session.add(version)
+    session.flush()
+    return version
+
+
 def _finaliser_run(session: Session, run_id: int, rapport: ChargementReport) -> None:
     run = session.get(PipelineRun, run_id)
     if run is None:  # pragma: no cover - le run a déjà été vérifié
@@ -281,6 +329,7 @@ def _finaliser_run(session: Session, run_id: int, rapport: ChargementReport) -> 
             "rows_inserted": rapport.rows_inserted,
             "rows_updated": rapport.rows_updated,
             "rows_unchanged": rapport.rows_unchanged,
+            "sale_versions_created": rapport.sale_versions_created,
             "batches_processed": rapport.batches_processed,
         },
     )
@@ -329,6 +378,7 @@ def _traiter_lot(
         rapport.rows_inserted,
         rapport.rows_updated,
         rapport.rows_unchanged,
+        rapport.sale_versions_created,
         rapport.customer_versions_created,
         rapport.product_versions_created,
     )
@@ -365,12 +415,19 @@ def _traiter_lot(
                     loaded_at=datetime.now(UTC),
                 )
                 session.add(nouvelle)
+                session.flush()
                 existantes[vente.business_key] = nouvelle
+                _ajouter_version_vente(session, nouvelle, run_id, stage.id)
+                rapport.sale_versions_created += 1
                 rapport.rows_inserted += 1
             elif existante.row_checksum == vente.row_checksum and not rapport.force_reprocess:
                 rapport.rows_unchanged += 1
             else:
+                contenu_change = existante.row_checksum != vente.row_checksum
                 _mettre_a_jour_vente(existante, vente, run_id, stage.id)
+                if contenu_change:
+                    _ajouter_version_vente(session, existante, run_id, stage.id)
+                    rapport.sale_versions_created += 1
                 rapport.rows_updated += 1
             rapport.rows_loaded += 1
         session.commit()
@@ -383,6 +440,7 @@ def _traiter_lot(
             rapport.rows_inserted,
             rapport.rows_updated,
             rapport.rows_unchanged,
+            rapport.sale_versions_created,
             rapport.customer_versions_created,
             rapport.product_versions_created,
         ) = avant

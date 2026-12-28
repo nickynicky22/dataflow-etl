@@ -206,9 +206,35 @@ Légende : ✅ terminé · 🚧 en cours · ⬜ à faire
   `ruff format --check`, `mypy`, `pytest` verts, `git status` propre
 - ✅ README, ROADMAP et ADR 0011 à jour
 
-- ✅ Lignée visuelle et vue impact
-- ⬜ Chargement incrémental et alimentation quotidienne de StockMind-AI
-- ⬜ Alertes e-mail/Slack, métriques Prometheus `/metrics`
+
+### Semaine 4 — Chargement incrémental et export StockMind-AI (terminée)
+
+- ✅ Reconnaissance d'une vente par clé métier + empreinte SHA-256 du contenu :
+  ligne identique ignorée, ligne modifiée mise à jour et versionnée, ligne
+  nouvelle insérée, aucun doublon
+- ✅ Historique SCD2 des ventes (`sale_versions`) : une version courante par
+  vente, ancienne version fermée (`valid_to`), migration `0009` réversible
+  testée `downgrade` puis `upgrade`, reprise des 890 ventes existantes
+- ✅ Option `--full` (alias `--force`) pour réappliquer toutes les lignes
+  stagées ; aucun doublon et aucune version créés pour un contenu inchangé
+- ✅ Export quotidien StockMind-AI dans `exports/stockmind/AAAA-MM-JJ/` :
+  `produits.csv`, `clients.csv`, `ventes.csv`, `synthese_produits.csv` en CSV
+  UTF-8, plus `manifest.json` (nom, nombre de lignes, empreinte SHA-256)
+- ✅ Déclenchement automatique à la fin d'un run planifié réussi et commande
+  manuelle `dataflow export-stockmind <run_id>` ; run raté ou introuvable =
+  aucun export ; export en lecture seule, dossier remplacé en entier
+- ✅ Contrat d'export `docs/stockmind_export.md` : colonnes, types, règles
+  (une ligne par produit, par client et par vente) et rôle du manifeste
+- ✅ Export de démonstration réel sur le run 126 :
+  `exports/stockmind/2026-12-27/` (12 produits, 40 clients, 890 ventes,
+  12 synthèses, 954 lignes de données)
+- ✅ Tests : ligne nouvelle/modifiée/inchangée, doublon, `--full`, contenu et
+  manifeste de l'export, fichier inchangé, run raté, CLI, planificateur,
+  migration `0009` ; `ruff`, `ruff format --check`, `mypy`, `pytest` verts
+- ✅ README, ROADMAP et ADR 0012 à jour
+
+- ✅ Chargement incrémental et alimentation quotidienne de StockMind-AI
+- ⬜ Alertes e-mail/Slack, métriques Prometheus `/metrics` (semaine 5)
 
 ## V3 — évolution
 

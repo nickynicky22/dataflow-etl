@@ -18,6 +18,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.config import Settings, get_settings
 from app.db.session import get_session_factory
+from app.exports import ExportError, exporter_stockmind
 from app.retention import purger_retention
 from app.runs.execution import RunDejaEnCoursError, RunExecutionError, executer_run_complet
 
@@ -43,6 +44,30 @@ def executer_run_planifie() -> None:
             "Run planifié terminé",
             extra={"event": "scheduled_run", "run_id": resultat.run_id},
         )
+        if settings.stockmind_export_enabled:
+            try:
+                export = exporter_stockmind(
+                    session,
+                    resultat.run_id,
+                    racine=settings.stockmind_export_path,
+                )
+                logger.info(
+                    "Export StockMind-AI écrit : %s (%d ligne(s))",
+                    export.dossier,
+                    export.total_lignes,
+                    extra={
+                        "event": "stockmind_export",
+                        "run_id": resultat.run_id,
+                        "path": str(export.dossier),
+                    },
+                )
+            except (ExportError, OSError, SQLAlchemyError) as exc:
+                logger.error(
+                    "Export StockMind-AI en échec pour le run %s : %s",
+                    resultat.run_id,
+                    exc,
+                    extra={"event": "stockmind_export_failed", "run_id": resultat.run_id},
+                )
     except RunDejaEnCoursError as exc:
         logger.warning("Run planifié refusé : %s", exc, extra={"event": "scheduled_run_refused"})
     except RunExecutionError as exc:

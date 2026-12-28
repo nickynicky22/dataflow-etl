@@ -11,6 +11,7 @@ from app.models.metier import (
     RawRecord,
     RejectedRecord,
     Sale,
+    SaleVersion,
     StagedRecord,
 )
 from app.models.system import AppMetadata
@@ -27,5 +28,6 @@ __all__ = [
     "RawRecord",
     "RejectedRecord",
     "Sale",
+    "SaleVersion",
     "StagedRecord",
 ]

@@ -12,10 +12,11 @@ Cas d'usage de démonstration : consolidation des ventes d'une PME à partir de
 plusieurs sources hétérogènes, avec un jeu de 1 000 lignes volontairement sales
 (doublons, dates invalides, quantités négatives, devises inconnues…).
 
-**État : MVP `v1.0` livré, V2 en cours.** Semaines 1 à 3 de la V2 terminées :
+**État : MVP `v1.0` livré, V2 en cours.** Semaines 1 à 4 de la V2 terminées :
 exécution planifiée avec verrou anti-concurrence, rapport qualité PDF, trois rôles
-(`reader`, `operator`, `admin`), rétention automatisée, lignée visuelle et vue
-d'impact. Suite `pytest`, `ruff` et `mypy --strict` verts, CI GitHub Actions.
+(`reader`, `operator`, `admin`), rétention automatisée, lignée visuelle, vue
+d'impact, chargement incrémental versionné et export quotidien pour StockMind-AI.
+Suite `pytest`, `ruff` et `mypy --strict` verts, CI GitHub Actions.
 
 ---
 
@@ -23,10 +24,10 @@ d'impact. Suite `pytest`, `ruff` et `mypy --strict` verts, CI GitHub Actions.
 
 | Compétence | Preuve dans le dépôt |
 | --- | --- |
-| **Data Engineering** | Pipeline extract → transform → load : zone brute `raw_records` avec checksum SHA-256, typage Pydantic strict, 10 règles qualité modulaires, upsert idempotent par clé métier, lots transactionnels de 5 000, SCD2 clients/produits, reprise ciblée d'un lot en échec |
+| **Data Engineering** | Pipeline extract → transform → load : zone brute `raw_records` avec checksum SHA-256, typage Pydantic strict, 10 règles qualité modulaires, chargement incrémental par clé métier + empreinte, historique SCD2 des ventes et des référentiels, lots transactionnels de 5 000, reprise ciblée d'un lot en échec, export CSV quotidien vers StockMind-AI |
 | **Data Analyst / qualité** | Indicateurs par run (taux de rejet global, par règle, par champ, avertissements), rejets motivés avec champ et valeur brute, export CSV des erreurs, rapport qualité HTML et **rapport PDF** (résumé simple, chiffres expliqués, glossaire, graphiques, lignée, actions) |
 | **Full Stack / API** | API REST versionnée `/api/v1` (runs, logs, CSV, lignée, reprise, identité), écrans web serveur responsive sans build front (dont **lignée visuelle** et **vue d'impact**), CLI `dataflow` native Windows, contrats de données JSON versionnés et détection de dérive |
-| **Fiabilité / exploitation** | Exécution planifiée quotidienne (APScheduler) avec verrou anti-concurrence `pg_try_advisory_lock`, rétention automatisée des données anciennes sans casser la lignée, authentification HTTP Basic et rôles lecture/exploitation/administration, en-têtes de sécurité, limitation de débit, logs JSON avec `correlation_id`, migrations Alembic réversibles (0001→0008), sauvegarde/restauration testées, benchmark 100 000 lignes publié, CI GitHub Actions |
+| **Fiabilité / exploitation** | Exécution planifiée quotidienne (APScheduler) avec verrou anti-concurrence `pg_try_advisory_lock`,   rétention automatisée des données anciennes sans casser la lignée, export quotidien avec manifeste et empreintes, authentification HTTP Basic et rôles lecture/exploitation/administration, en-têtes de sécurité, limitation de débit, logs JSON avec `correlation_id`, migrations Alembic réversibles (0001→0009), sauvegarde/restauration testées, benchmark 100 000 lignes publié, CI GitHub Actions |
 
 ---
 
@@ -47,21 +48,22 @@ API REST paginée ───┘                  │
                        LOAD (lots 5 000, transaction par lot)
                          │ upsert idempotent (clé métier + checksum)
                          ▼
-              sales + customers/products (SCD2)
+       sales (courant) + sale_versions (SCD2) + customers/products (SCD2)
                          │
-                         ▼
-        SUIVI : API /api/v1, 5 écrans /ui, rapport HTML, lignée, CLI dataflow
+                         ├─► SUIVI : API /api/v1, écrans /ui, rapports, lignée
+                         └─► EXPORT : exports/stockmind/<date>/ (CSV + manifeste)
 ```
 
 - **Application** : `app/main.py` (FastAPI, middlewares corrélation / sécurité /
   débit), `app/api/` (routes), `app/security/` (comptes, rôles, limiteur),
   `app/extractors/`, `app/transform/`, `app/quality/`, `app/loaders/`,
   `app/runs/` (dont `execution.py`, `rapport_pdf.py`, `parcours.py`, `impact.py`),
-  `app/scheduler/`, `app/retention.py`, `app/contracts/`, `app/ui/`, `app/cli.py`,
-  `app/sauvegarde.py`.
-- **Données** : PostgreSQL (`dataflow_etl`), migrations `migrations/versions/0001..0008`.
-- **Contrats** : `contracts/{clients,produits,ventes}.v1.json`.
-- **Décisions** : 11 ADR courts dans `docs/adr/`.
+  `app/scheduler/`, `app/retention.py`, `app/exports/stockmind.py`, `app/contracts/`,
+  `app/ui/`, `app/cli.py`, `app/sauvegarde.py`.
+- **Données** : PostgreSQL (`dataflow_etl`), migrations `migrations/versions/0001..0009`.
+- **Contrats** : `contracts/{clients,produits,ventes}.v1.json` et
+  `docs/stockmind_export.md` pour StockMind-AI.
+- **Décisions** : 12 ADR courts dans `docs/adr/`.
 
 ---
 
@@ -146,6 +148,24 @@ la lignée simple des ventes et des actions concrètes. La rétention tourne cha
 jour à 03:00 par défaut (`DATAFLOW_RETENTION_*`) et garde toute donnée reliée à
 une vente conservée ; voir [docs/retention.md](docs/retention.md).
 
+Chargement incrémental et export StockMind-AI (V2, semaine 4) :
+
+```bash
+dataflow run data/demo/sales_dirty.csv --full   # réapplique les lignes stagées
+dataflow export-stockmind 126                  # écrit exports/stockmind/AAAA-MM-JJ/
+```
+
+Une vente est reconnue par sa clé métier et l'empreinte SHA-256 de son contenu.
+Une ligne identique est ignorée ; une ligne modifiée met à jour `sales` et crée
+une version dans `sale_versions` ; les référentiels clients/produits restent en
+SCD2. `--full` force le retraitement des lignes déjà stagées, sans créer de
+version pour un contenu inchangé. L'export contient `produits.csv`,
+`clients.csv`, `ventes.csv`, `synthese_produits.csv` et `manifest.json` (noms,
+nombres de lignes, empreintes). Le contrat complet est dans
+[docs/stockmind_export.md](docs/stockmind_export.md). Il part automatiquement à
+la fin d'un run planifié réussi, et un run raté n'écrit rien. Réglages :
+`DATAFLOW_STOCKMIND_EXPORT_ENABLED`, `DATAFLOW_STOCKMIND_EXPORT_DIR`.
+
 Lignée visuelle et vue d'impact (V2, semaine 3) :
 
 - `/ui/sales/{business_key}/lineage` — parcours d'une vente : fichier source →
@@ -220,12 +240,13 @@ Vérifier la qualité :
 | `import_files`, `raw_records` | Fichiers importés (checksum SHA-256 unique) et lignes brutes |
 | `staged_records`, `rejected_records` | Lignes valides normalisées et rejets motivés |
 | `customers`, `products` | Référentiels SCD2 (version, `is_current`, `valid_from`/`valid_to`) |
-| `sales` | Ventes consolidées, clé métier unique, checksum ligne, lien de lignée |
+| `sales` | Ventes consolidées (version courante), clé métier unique, checksum ligne, lien de lignée |
+| `sale_versions` | Historique SCD2 du contenu des ventes (version, `is_current`, `valid_from`/`valid_to`, run d'origine) |
 
 Migrations réversibles (`downgrade base` puis `upgrade head` vérifiés en CI et en
 test) : `0001` socle, `0002` schéma, `0003` transformation/qualité, `0004`
 chargement/SCD2, `0005` suivi/lignée, `0006` authentification, `0007` origine
-des runs, `0008` rôle exploitation.
+des runs, `0008` rôle exploitation, `0009` historique des ventes.
 
 ## Limites connues du MVP
 
@@ -235,8 +256,10 @@ des runs, `0008` rôle exploitation.
   quand le serveur est arrêté, et un seul processus sert la limitation de débit.
 - La rétention ne supprime jamais une vente ; elle garde les fichiers, lignes
   brutes et runs dont dépend une vente conservée.
-- Pas de chargement incrémental ni d'alertes : prévus en V2 dans la
-  [ROADMAP](ROADMAP.md).
+- Pas encore d'alertes e-mail/Slack ni de métriques Prometheus : prévues dans
+  la suite de la V2 ([ROADMAP](ROADMAP.md)).
+- L'export StockMind-AI est une photographie complète : il n'est pas limité aux
+  ventes du run qui le déclenche.
 - Les sauvegardes `pg_dump` ne contiennent pas les rôles globaux PostgreSQL.
 
 ## Licence

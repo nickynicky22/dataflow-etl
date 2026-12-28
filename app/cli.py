@@ -1,4 +1,4 @@
-"""CLI ``dataflow`` : ``run``, ``validate`` et ``history`` (Windows sans make)."""
+"""CLI ``dataflow`` : run, validation, historique, export et administration."""
 
 from __future__ import annotations
 
@@ -17,6 +17,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.config import get_settings
 from app.contracts import ContractError, charger_contrat, detecter_derive_fichier
 from app.db.session import get_session_factory
+from app.exports import ExportError, exporter_stockmind
 from app.extractors import FileImportError
 from app.logging_config import (
     configurer_logs,
@@ -53,7 +54,13 @@ def _construire_parseur() -> argparse.ArgumentParser:
     cmd_run.add_argument("fichier", help="Chemin du fichier CSV ou XLSX.")
     cmd_run.add_argument("--pipeline", default="cli-pipeline", help="Nom du pipeline.")
     cmd_run.add_argument("--source", default="cli-source", help="Nom de la source.")
-    cmd_run.add_argument("--force", action="store_true", help="Forcer le rechargement.")
+    cmd_run.add_argument(
+        "--full",
+        "--force",
+        dest="full",
+        action="store_true",
+        help="Forcer le retraitement complet des lignes stagées (alias --force).",
+    )
     cmd_run.add_argument(
         "--batch-size", type=int, default=5000, help="Taille des lots de chargement."
     )
@@ -86,6 +93,17 @@ def _construire_parseur() -> argparse.ArgumentParser:
         "--output",
         default=None,
         help="Fichier PDF de sortie (défaut : rapport_qualite_run_<id>.pdf).",
+    )
+
+    cmd_export = sous.add_parser(
+        "export-stockmind",
+        help="Exporter produits, clients, ventes et synthèse pour StockMind-AI.",
+    )
+    cmd_export.add_argument("run_id", type=int, help="Run réussi qui date l'export.")
+    cmd_export.add_argument(
+        "--output-dir",
+        default=None,
+        help="Dossier racine de l'export (défaut : exports/stockmind).",
     )
 
     cmd_retention = sous.add_parser(
@@ -134,7 +152,7 @@ def commande_run(args: argparse.Namespace) -> int:
             source_nom=args.source,
             origine="cli",
             correlation_id=args.correlation_id or uuid.uuid4().hex,
-            force_reprocess=bool(args.force),
+            force_reprocess=bool(args.full),
             batch_size=args.batch_size,
         )
         _imprimer_json(resultat.to_dict())
@@ -241,6 +259,31 @@ def commande_contract(args: argparse.Namespace) -> int:
         return 1 if rapport.en_derive else 0
     finally:
         reset_correlation_id(jeton)
+
+
+def commande_export_stockmind(args: argparse.Namespace) -> int:
+    """Écrit l'export StockMind-AI d'un run réussi et affiche son bilan."""
+    session = get_session_factory()()
+    try:
+        rapport = exporter_stockmind(
+            session,
+            args.run_id,
+            racine=Path(args.output_dir) if args.output_dir else None,
+        )
+        _imprimer_json(rapport.to_dict())
+        return 0
+    except ExportError as exc:
+        print(f"Erreur : {exc}", file=sys.stderr)
+        return 1
+    except OSError as exc:
+        print(f"Erreur d'écriture de l'export : {exc}", file=sys.stderr)
+        return 1
+    except SQLAlchemyError as exc:
+        session.rollback()
+        print(f"Erreur base de données : {exc}", file=sys.stderr)
+        return 1
+    finally:
+        session.close()
 
 
 def commande_report(args: argparse.Namespace) -> int:
@@ -394,6 +437,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return commande_contract(args)
     if args.commande == "report":
         return commande_report(args)
+    if args.commande == "export-stockmind":
+        return commande_export_stockmind(args)
     if args.commande == "retention":
         return commande_retention(args)
     if args.commande == "user":

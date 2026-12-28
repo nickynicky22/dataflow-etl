@@ -58,6 +58,9 @@ data/*.sqlite*
 *.log
 logs/
 
+# Exports locaux vers StockMind-AI (régénérés à la demande)
+exports/
+
 # Sauvegardes PostgreSQL
 backups/
 *.dump
