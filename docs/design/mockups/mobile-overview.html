@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Maquette mobile — Vue d'ensemble</title>
+<style>
+  :root{
+    --bg:#0B1220; --panel:#111A2C; --panel-2:#0E1728; --line:#1E2A41;
+    --text:#F3F6FC; --muted:#8A97B0; --accent:#F97316; --accent-soft:rgba(249,115,22,.14);
+    --ok:#34D399; --ok-soft:rgba(52,211,153,.14); --bad:#F87171; --bad-soft:rgba(248,113,113,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);font-family:Inter,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+  .phone{width:390px;height:844px;padding:22px 18px 0;display:flex;flex-direction:column;gap:16px;background:
+    radial-gradient(520px 260px at 88% -6%,rgba(249,115,22,.13),transparent 62%),
+    radial-gradient(420px 240px at -10% 20%,rgba(14,165,233,.07),transparent 60%),
+    var(--bg);overflow:hidden}
+  .top{display:flex;justify-content:space-between;align-items:center}
+  .brand{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .live{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(52,211,153,.15)}
+  h1{font-size:26px;letter-spacing:-.02em;font-weight:650;line-height:1.1}
+  .sub{font-size:12px;color:var(--muted);margin-top:4px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .kpi{background:linear-gradient(180deg,var(--panel) 0%,var(--panel-2) 100%);border:1px solid var(--line);border-radius:14px;padding:12px 12px 11px;position:relative;overflow:hidden}
+  .kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--line)}
+  .kpi.hot:before{background:var(--accent)}
+  .kpi .lbl{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .kpi .val{font-size:25px;font-weight:700;letter-spacing:-.02em;margin-top:7px;font-variant-numeric:tabular-nums}
+  .kpi .val small{font-size:13px;font-weight:600;color:var(--muted);margin-left:2px}
+  .kpi.hot .val{color:var(--accent)}
+  .kpi .delta{font-size:10.5px;margin-top:5px;color:var(--ok);font-variant-numeric:tabular-nums}
+  .kpi .delta.warn{color:var(--bad)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px}
+  .card-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .card-head h2{font-size:12px;font-weight:600;letter-spacing:.02em}
+  .card-head span{font-size:10px;color:var(--muted)}
+  .chart{display:block;width:100%;height:96px}
+  .card h2{font-size:12px;font-weight:600;margin-bottom:8px}
+  .run{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+  .run:first-of-type{border-top:0}
+  .run .id{font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+  .run .meta{font-size:10.5px;color:var(--muted);margin-top:2px}
+  .badge{font-size:10px;font-weight:700;letter-spacing:.04em;padding:4px 8px;border-radius:999px;white-space:nowrap}
+  .badge.ok{color:var(--ok);background:var(--ok-soft)}
+  .badge.bad{color:var(--bad);background:var(--bad-soft)}
+  .badge.run{color:var(--accent);background:var(--accent-soft)}
+  .nav{position:sticky;bottom:0;margin-top:auto;display:flex;justify-content:space-around;padding:10px 6px 18px;background:linear-gradient(180deg,rgba(11,18,32,0),rgba(11,18,32,.96) 34%);border-top:1px solid var(--line)}
+  .nav a{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;font-weight:600}
+  .nav a.on{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top">
+    <span class="brand">DataFlow ETL</span>
+    <span class="live"><span class="dot"></span>Dernier run il y a 4 min</span>
+  </div>
+  <div>
+    <h1>Vue d'ensemble</h1>
+    <p class="sub">Samedi 27 décembre 2026 · lots d'aujourd'hui</p>
+  </div>
+
+  <div class="grid">
+    <div class="kpi">
+      <div class="lbl">Runs ce mois</div>
+      <div class="val">126</div>
+      <div class="delta">+12 depuis mardi</div>
+    </div>
+    <div class="kpi hot">
+      <div class="lbl">Taux de succès</div>
+      <div class="val">98,4<small>%</small></div>
+      <div class="delta">124 réussis, 2 échecs</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Lignes chargées</div>
+      <div class="val">12 480</div>
+      <div class="delta">892 aujourd'hui</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Rejets</div>
+      <div class="val">12</div>
+      <div class="delta warn">2,1 % des lignes</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>Débit sur 14 jours</h2><span>lignes chargées</span></div>
+    <svg class="chart" viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#F97316" stop-opacity=".32"/>
+          <stop offset="1" stop-color="#F97316" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g stroke="#1E2A41" stroke-width="1">
+        <line x1="0" y1="14" x2="320" y2="14"/><line x1="0" y1="44" x2="320" y2="44"/><line x1="0" y1="74" x2="320" y2="74"/>
+      </g>
+      <path d="M0,78 L24,70 L48,74 L72,58 L96,62 L120,46 L144,52 L168,38 L192,44 L216,30 L240,36 L264,24 L288,30 L312,16 L320,20 L320,96 L0,96 Z" fill="url(#fill)"/>
+      <path d="M0,78 L24,70 L48,74 L72,58 L96,62 L120,46 L144,52 L168,38 L192,44 L216,30 L240,36 L264,24 L288,30 L312,16 L320,20" fill="none" stroke="#F97316" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="312" cy="16" r="4" fill="#0B1220" stroke="#F97316" stroke-width="2.2"/>
+    </svg>
+  </div>
+
+  <div class="card" style="padding-bottom:4px">
+    <h2>Runs récents</h2>
+    <div class="run"><div><div class="id">Run #126</div><div class="meta">Sales · 892 lignes · 1 min 48</div></div><span class="badge ok">Terminé</span></div>
+    <div class="run"><div><div class="id">Run #125</div><div class="meta">Products · 14 lignes · 0 min 22</div></div><span class="badge ok">Terminé</span></div>
+    <div class="run"><div><div class="id">Run #124</div><div class="meta">Customers · 9 rejets · 0 min 31</div></div><span class="badge bad">Échec</span></div>
+    <div class="run"><div><div class="id">Run #123</div><div class="meta">Stock · en cours · 0 min 40</div></div><span class="badge run">En cours</span></div>
+  </div>
+
+  <nav class="nav">
+    <a class="on" href="#">Synthèse</a><a href="#">Sources</a><a href="#">Pipeline</a><a href="#">Runs</a>
+  </nav>
+</div>
+</body>
+</html>

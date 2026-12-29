@@ -1,0 +1,286 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;gap:70px;align-items:center;justify-content:center;padding:70px;font-family:Inter,"Segoe UI",Arial,sans-serif;background:
+ radial-gradient(900px 600px at 20% 10%,#1b2436 0%,transparent 60%),
+ radial-gradient(900px 700px at 85% 90%,#2a1a10 0%,transparent 55%),#0e131d}
+.stage{display:flex;flex-direction:column;align-items:center;gap:22px}
+.caption{color:#8A97B0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.phone{position:relative;padding:13px;border-radius:70px;background:linear-gradient(145deg,#6b7280 0%,#2b3038 18%,#0f1115 45%,#2b3038 78%,#7a828e 100%);box-shadow:0 50px 90px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08),inset 0 0 0 1.5px rgba(255,255,255,.16)}
+.phone:before{content:"";position:absolute;inset:9px;border-radius:62px;background:#05070b}
+.screen{position:relative;width:393px;height:852px;border-radius:55px;overflow:hidden;background:#0B1220}
+.screen iframe{width:393px;height:852px;border:0;display:block}
+.island{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:122px;height:36px;border-radius:20px;background:#000;z-index:5;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.island:after{content:"";position:absolute;right:14px;top:50%;transform:translateY(-50%);width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#1c2a45 0%,#050810 60%)}
+.status{position:absolute;top:0;left:0;right:0;height:56px;display:flex;justify-content:space-between;align-items:center;padding:16px 30px 0;color:#F3F6FC;font-size:15px;font-weight:650;z-index:4;font-variant-numeric:tabular-nums;pointer-events:none}
+.icons{display:flex;gap:6px;align-items:center}
+.icons svg{display:block}
+.btn{position:absolute;background:linear-gradient(90deg,#3c424c,#6b7280);border-radius:2px}
+.b-action{left:-3px;top:170px;width:3px;height:32px}
+.b-up{left:-3px;top:226px;width:3px;height:62px}
+.b-down{left:-3px;top:302px;width:3px;height:62px}
+.b-power{right:-3px;top:240px;width:3px;height:96px}
+.head{position:absolute;inset:0;border-radius:55px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);pointer-events:none;z-index:3}
+</style></head><body>
+<div class="stage"><div class="phone">
+ <span class="btn b-action"></span><span class="btn b-up"></span><span class="btn b-down"></span><span class="btn b-power"></span>
+ <div class="screen">
+  <div class="status"><span>9:41</span><span class="icons">
+   <svg width="18" height="12" viewBox="0 0 18 12" fill="#F3F6FC"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+   <svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="#F3F6FC" stroke-width="1.7" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 14 0"/><path d="M4 6.8a6.6 6.6 0 0 1 9 0"/><circle cx="8.5" cy="10" r="1.1" fill="#F3F6FC" stroke="none"/></svg>
+   <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x=".7" y=".7" width="22" height="11.6" rx="3.4" stroke="#F3F6FC" stroke-opacity=".55"/><rect x="2.4" y="2.4" width="18.6" height="8.2" rx="2" fill="#F3F6FC"/><path d="M24.3 4.4v4.2c1-.35 1.6-1.05 1.6-2.1s-.6-1.75-1.6-2.1z" fill="#F3F6FC" fill-opacity=".55"/></svg>
+  </span></div>
+  <div class="island"></div>
+  <div class="head"></div>
+  <iframe srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=390, initial-scale=1&quot;&gt;
+&lt;title&gt;Maquette mobile — Vue d&#x27;ensemble&lt;/title&gt;
+&lt;style&gt;
+  :root{
+    --bg:#0B1220; --panel:#111A2C; --panel-2:#0E1728; --line:#1E2A41;
+    --text:#F3F6FC; --muted:#8A97B0; --accent:#F97316; --accent-soft:rgba(249,115,22,.14);
+    --ok:#34D399; --ok-soft:rgba(52,211,153,.14); --bad:#F87171; --bad-soft:rgba(248,113,113,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);font-family:Inter,&quot;Segoe UI&quot;,Roboto,&quot;Helvetica Neue&quot;,Arial,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+  .phone{width:390px;height:844px;padding:22px 18px 0;display:flex;flex-direction:column;gap:16px;background:
+    radial-gradient(520px 260px at 88% -6%,rgba(249,115,22,.13),transparent 62%),
+    radial-gradient(420px 240px at -10% 20%,rgba(14,165,233,.07),transparent 60%),
+    var(--bg);overflow:hidden}
+  .top{display:flex;justify-content:space-between;align-items:center}
+  .brand{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .live{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(52,211,153,.15)}
+  h1{font-size:26px;letter-spacing:-.02em;font-weight:650;line-height:1.1}
+  .sub{font-size:12px;color:var(--muted);margin-top:4px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .kpi{background:linear-gradient(180deg,var(--panel) 0%,var(--panel-2) 100%);border:1px solid var(--line);border-radius:14px;padding:12px 12px 11px;position:relative;overflow:hidden}
+  .kpi:before{content:&quot;&quot;;position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--line)}
+  .kpi.hot:before{background:var(--accent)}
+  .kpi .lbl{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .kpi .val{font-size:25px;font-weight:700;letter-spacing:-.02em;margin-top:7px;font-variant-numeric:tabular-nums}
+  .kpi .val small{font-size:13px;font-weight:600;color:var(--muted);margin-left:2px}
+  .kpi.hot .val{color:var(--accent)}
+  .kpi .delta{font-size:10.5px;margin-top:5px;color:var(--ok);font-variant-numeric:tabular-nums}
+  .kpi .delta.warn{color:var(--bad)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px}
+  .card-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .card-head h2{font-size:12px;font-weight:600;letter-spacing:.02em}
+  .card-head span{font-size:10px;color:var(--muted)}
+  .chart{display:block;width:100%;height:96px}
+  .card h2{font-size:12px;font-weight:600;margin-bottom:8px}
+  .run{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+  .run:first-of-type{border-top:0}
+  .run .id{font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+  .run .meta{font-size:10.5px;color:var(--muted);margin-top:2px}
+  .badge{font-size:10px;font-weight:700;letter-spacing:.04em;padding:4px 8px;border-radius:999px;white-space:nowrap}
+  .badge.ok{color:var(--ok);background:var(--ok-soft)}
+  .badge.bad{color:var(--bad);background:var(--bad-soft)}
+  .badge.run{color:var(--accent);background:var(--accent-soft)}
+  .nav{position:sticky;bottom:0;margin-top:auto;display:flex;justify-content:space-around;padding:10px 6px 18px;background:linear-gradient(180deg,rgba(11,18,32,0),rgba(11,18,32,.96) 34%);border-top:1px solid var(--line)}
+  .nav a{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;font-weight:600}
+  .nav a.on{color:var(--accent)}
+&lt;/style&gt;
+&lt;style&gt;.phone{height:852px;padding-top:58px}&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;phone&quot;&gt;
+  &lt;div class=&quot;top&quot;&gt;
+    &lt;span class=&quot;brand&quot;&gt;DataFlow ETL&lt;/span&gt;
+    &lt;span class=&quot;live&quot;&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;Dernier run il y a 4 min&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;h1&gt;Vue d&#x27;ensemble&lt;/h1&gt;
+    &lt;p class=&quot;sub&quot;&gt;Samedi 27 décembre 2026 · lots d&#x27;aujourd&#x27;hui&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;grid&quot;&gt;
+    &lt;div class=&quot;kpi&quot;&gt;
+      &lt;div class=&quot;lbl&quot;&gt;Runs ce mois&lt;/div&gt;
+      &lt;div class=&quot;val&quot;&gt;126&lt;/div&gt;
+      &lt;div class=&quot;delta&quot;&gt;+12 depuis mardi&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;kpi hot&quot;&gt;
+      &lt;div class=&quot;lbl&quot;&gt;Taux de succès&lt;/div&gt;
+      &lt;div class=&quot;val&quot;&gt;98,4&lt;small&gt;%&lt;/small&gt;&lt;/div&gt;
+      &lt;div class=&quot;delta&quot;&gt;124 réussis, 2 échecs&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;kpi&quot;&gt;
+      &lt;div class=&quot;lbl&quot;&gt;Lignes chargées&lt;/div&gt;
+      &lt;div class=&quot;val&quot;&gt;12 480&lt;/div&gt;
+      &lt;div class=&quot;delta&quot;&gt;892 aujourd&#x27;hui&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;kpi&quot;&gt;
+      &lt;div class=&quot;lbl&quot;&gt;Rejets&lt;/div&gt;
+      &lt;div class=&quot;val&quot;&gt;12&lt;/div&gt;
+      &lt;div class=&quot;delta warn&quot;&gt;2,1 % des lignes&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;card&quot;&gt;
+    &lt;div class=&quot;card-head&quot;&gt;&lt;h2&gt;Débit sur 14 jours&lt;/h2&gt;&lt;span&gt;lignes chargées&lt;/span&gt;&lt;/div&gt;
+    &lt;svg class=&quot;chart&quot; viewBox=&quot;0 0 320 96&quot; preserveAspectRatio=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;defs&gt;
+        &lt;linearGradient id=&quot;fill&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;
+          &lt;stop offset=&quot;0&quot; stop-color=&quot;#F97316&quot; stop-opacity=&quot;.32&quot;/&gt;
+          &lt;stop offset=&quot;1&quot; stop-color=&quot;#F97316&quot; stop-opacity=&quot;0&quot;/&gt;
+        &lt;/linearGradient&gt;
+      &lt;/defs&gt;
+      &lt;g stroke=&quot;#1E2A41&quot; stroke-width=&quot;1&quot;&gt;
+        &lt;line x1=&quot;0&quot; y1=&quot;14&quot; x2=&quot;320&quot; y2=&quot;14&quot;/&gt;&lt;line x1=&quot;0&quot; y1=&quot;44&quot; x2=&quot;320&quot; y2=&quot;44&quot;/&gt;&lt;line x1=&quot;0&quot; y1=&quot;74&quot; x2=&quot;320&quot; y2=&quot;74&quot;/&gt;
+      &lt;/g&gt;
+      &lt;path d=&quot;M0,78 L24,70 L48,74 L72,58 L96,62 L120,46 L144,52 L168,38 L192,44 L216,30 L240,36 L264,24 L288,30 L312,16 L320,20 L320,96 L0,96 Z&quot; fill=&quot;url(#fill)&quot;/&gt;
+      &lt;path d=&quot;M0,78 L24,70 L48,74 L72,58 L96,62 L120,46 L144,52 L168,38 L192,44 L216,30 L240,36 L264,24 L288,30 L312,16 L320,20&quot; fill=&quot;none&quot; stroke=&quot;#F97316&quot; stroke-width=&quot;2.2&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;
+      &lt;circle cx=&quot;312&quot; cy=&quot;16&quot; r=&quot;4&quot; fill=&quot;#0B1220&quot; stroke=&quot;#F97316&quot; stroke-width=&quot;2.2&quot;/&gt;
+    &lt;/svg&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;card&quot; style=&quot;padding-bottom:4px&quot;&gt;
+    &lt;h2&gt;Runs récents&lt;/h2&gt;
+    &lt;div class=&quot;run&quot;&gt;&lt;div&gt;&lt;div class=&quot;id&quot;&gt;Run #126&lt;/div&gt;&lt;div class=&quot;meta&quot;&gt;Sales · 892 lignes · 1 min 48&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;badge ok&quot;&gt;Terminé&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;run&quot;&gt;&lt;div&gt;&lt;div class=&quot;id&quot;&gt;Run #125&lt;/div&gt;&lt;div class=&quot;meta&quot;&gt;Products · 14 lignes · 0 min 22&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;badge ok&quot;&gt;Terminé&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;run&quot;&gt;&lt;div&gt;&lt;div class=&quot;id&quot;&gt;Run #124&lt;/div&gt;&lt;div class=&quot;meta&quot;&gt;Customers · 9 rejets · 0 min 31&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;badge bad&quot;&gt;Échec&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;run&quot;&gt;&lt;div&gt;&lt;div class=&quot;id&quot;&gt;Run #123&lt;/div&gt;&lt;div class=&quot;meta&quot;&gt;Stock · en cours · 0 min 40&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;badge run&quot;&gt;En cours&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;nav class=&quot;nav&quot;&gt;
+    &lt;a class=&quot;on&quot; href=&quot;#&quot;&gt;Synthèse&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Sources&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Pipeline&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;Runs&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" scrolling="no"></iframe>
+ </div>
+</div><div class="caption">Vue d&rsquo;ensemble</div></div>
+</body></html><!doctype html><html lang="fr"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;gap:70px;align-items:center;justify-content:center;padding:70px;font-family:Inter,"Segoe UI",Arial,sans-serif;background:
+ radial-gradient(900px 600px at 20% 10%,#1b2436 0%,transparent 60%),
+ radial-gradient(900px 700px at 85% 90%,#2a1a10 0%,transparent 55%),#0e131d}
+.stage{display:flex;flex-direction:column;align-items:center;gap:22px}
+.caption{color:#8A97B0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.phone{position:relative;padding:13px;border-radius:70px;background:linear-gradient(145deg,#6b7280 0%,#2b3038 18%,#0f1115 45%,#2b3038 78%,#7a828e 100%);box-shadow:0 50px 90px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08),inset 0 0 0 1.5px rgba(255,255,255,.16)}
+.phone:before{content:"";position:absolute;inset:9px;border-radius:62px;background:#05070b}
+.screen{position:relative;width:393px;height:852px;border-radius:55px;overflow:hidden;background:#0B1220}
+.screen iframe{width:393px;height:852px;border:0;display:block}
+.island{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:122px;height:36px;border-radius:20px;background:#000;z-index:5;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.island:after{content:"";position:absolute;right:14px;top:50%;transform:translateY(-50%);width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#1c2a45 0%,#050810 60%)}
+.status{position:absolute;top:0;left:0;right:0;height:56px;display:flex;justify-content:space-between;align-items:center;padding:16px 30px 0;color:#F3F6FC;font-size:15px;font-weight:650;z-index:4;font-variant-numeric:tabular-nums;pointer-events:none}
+.icons{display:flex;gap:6px;align-items:center}
+.icons svg{display:block}
+.btn{position:absolute;background:linear-gradient(90deg,#3c424c,#6b7280);border-radius:2px}
+.b-action{left:-3px;top:170px;width:3px;height:32px}
+.b-up{left:-3px;top:226px;width:3px;height:62px}
+.b-down{left:-3px;top:302px;width:3px;height:62px}
+.b-power{right:-3px;top:240px;width:3px;height:96px}
+.head{position:absolute;inset:0;border-radius:55px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);pointer-events:none;z-index:3}
+</style></head><body>
+<div class="stage"><div class="phone">
+ <span class="btn b-action"></span><span class="btn b-up"></span><span class="btn b-down"></span><span class="btn b-power"></span>
+ <div class="screen">
+  <div class="status"><span>9:41</span><span class="icons">
+   <svg width="18" height="12" viewBox="0 0 18 12" fill="#F3F6FC"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+   <svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="#F3F6FC" stroke-width="1.7" stroke-linecap="round"><path d="M1.5 4.2a10 10 0 0 1 14 0"/><path d="M4 6.8a6.6 6.6 0 0 1 9 0"/><circle cx="8.5" cy="10" r="1.1" fill="#F3F6FC" stroke="none"/></svg>
+   <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x=".7" y=".7" width="22" height="11.6" rx="3.4" stroke="#F3F6FC" stroke-opacity=".55"/><rect x="2.4" y="2.4" width="18.6" height="8.2" rx="2" fill="#F3F6FC"/><path d="M24.3 4.4v4.2c1-.35 1.6-1.05 1.6-2.1s-.6-1.75-1.6-2.1z" fill="#F3F6FC" fill-opacity=".55"/></svg>
+  </span></div>
+  <div class="island"></div>
+  <div class="head"></div>
+  <iframe srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=390, initial-scale=1&quot;&gt;
+&lt;title&gt;Maquette mobile — Détail d&#x27;un run&lt;/title&gt;
+&lt;style&gt;
+  :root{
+    --bg:#0B1220; --panel:#111A2C; --panel-2:#0E1728; --line:#1E2A41;
+    --text:#F3F6FC; --muted:#8A97B0; --accent:#F97316; --accent-soft:rgba(249,115,22,.14);
+    --ok:#34D399; --ok-soft:rgba(52,211,153,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);font-family:Inter,&quot;Segoe UI&quot;,Roboto,&quot;Helvetica Neue&quot;,Arial,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+  .phone{width:390px;height:844px;padding:22px 18px 0;display:flex;flex-direction:column;gap:14px;background:
+    radial-gradient(520px 260px at 90% -8%,rgba(249,115,22,.12),transparent 62%),
+    var(--bg);overflow:hidden}
+  .top{display:flex;justify-content:space-between;align-items:center}
+  .back{font-size:12px;color:var(--muted);text-decoration:none}
+  .brand{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .head{display:flex;align-items:center;gap:10px}
+  h1{font-size:26px;letter-spacing:-.02em;font-weight:650;line-height:1.1}
+  .badge{font-size:10px;font-weight:700;letter-spacing:.04em;padding:4px 9px;border-radius:999px}
+  .badge.ok{color:var(--ok);background:var(--ok-soft)}
+  .sub{font-size:12px;color:var(--muted);margin-top:4px}
+  .facts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .fact{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 10px 9px}
+  .fact .lbl{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .fact .val{font-size:15px;font-weight:700;margin-top:5px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .card h2{font-size:12px;font-weight:600;margin-bottom:10px}
+  .steps{display:flex;flex-direction:column;gap:0;position:relative}
+  .step{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:10px;padding:8px 0;position:relative}
+  .step:not(:last-child):after{content:&quot;&quot;;position:absolute;left:10px;top:24px;height:24px;width:2px;background:var(--accent)}
+  .node{width:22px;height:22px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+  .node svg{width:12px;height:12px}
+  .step .name{font-size:13px;font-weight:600}
+  .step .dur{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .logs{background:#080E19;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-family:&quot;Cascadia Mono&quot;,Consolas,&quot;Courier New&quot;,monospace;font-size:10.5px;line-height:1.75;color:#B9C5DA;overflow:hidden}
+  .logs .t{color:var(--muted)}
+  .logs .ok{color:var(--ok)}
+  .logs .hi{color:var(--accent)}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding-bottom:20px}
+  .btn{height:42px;border-radius:11px;font-size:12.5px;font-weight:650;display:flex;align-items:center;justify-content:center;text-decoration:none}
+  .btn.primary{background:var(--accent);color:#1A0D02}
+  .btn.ghost{border:1px solid var(--line);color:var(--text);background:var(--panel)}
+&lt;/style&gt;
+&lt;style&gt;.phone{height:852px;padding-top:58px}&lt;/style&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;phone&quot;&gt;
+  &lt;div class=&quot;top&quot;&gt;
+    &lt;a class=&quot;back&quot; href=&quot;#&quot;&gt;← Liste des runs&lt;/a&gt;
+    &lt;span class=&quot;brand&quot;&gt;DataFlow ETL&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;div class=&quot;head&quot;&gt;&lt;h1&gt;Run #126&lt;/h1&gt;&lt;span class=&quot;badge ok&quot;&gt;Terminé&lt;/span&gt;&lt;/div&gt;
+    &lt;p class=&quot;sub&quot;&gt;Sales · 27 décembre, 14:02 · déclenché par le planificateur&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;facts&quot;&gt;
+    &lt;div class=&quot;fact&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;Durée&lt;/div&gt;&lt;div class=&quot;val&quot;&gt;1 min 48&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;fact&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;Lignes&lt;/div&gt;&lt;div class=&quot;val&quot;&gt;892&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;fact&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;Rejets&lt;/div&gt;&lt;div class=&quot;val&quot; style=&quot;color:var(--accent)&quot;&gt;12&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;card&quot;&gt;
+    &lt;h2&gt;Étapes de l&#x27;exécution&lt;/h2&gt;
+    &lt;div class=&quot;steps&quot;&gt;
+      &lt;div class=&quot;step&quot;&gt;&lt;span class=&quot;node&quot;&gt;&lt;svg viewBox=&quot;0 0 12 12&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M2 6.4 4.8 9 10 3.2&quot; stroke=&quot;#1A0D02&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;span class=&quot;name&quot;&gt;Extraction&lt;/span&gt;&lt;span class=&quot;dur&quot;&gt;0 min 34&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;step&quot;&gt;&lt;span class=&quot;node&quot;&gt;&lt;svg viewBox=&quot;0 0 12 12&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M2 6.4 4.8 9 10 3.2&quot; stroke=&quot;#1A0D02&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;span class=&quot;name&quot;&gt;Staging&lt;/span&gt;&lt;span class=&quot;dur&quot;&gt;0 min 21&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;step&quot;&gt;&lt;span class=&quot;node&quot;&gt;&lt;svg viewBox=&quot;0 0 12 12&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M2 6.4 4.8 9 10 3.2&quot; stroke=&quot;#1A0D02&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;span class=&quot;name&quot;&gt;Validation&lt;/span&gt;&lt;span class=&quot;dur&quot;&gt;0 min 19&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;step&quot;&gt;&lt;span class=&quot;node&quot;&gt;&lt;svg viewBox=&quot;0 0 12 12&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M2 6.4 4.8 9 10 3.2&quot; stroke=&quot;#1A0D02&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;span class=&quot;name&quot;&gt;Chargement&lt;/span&gt;&lt;span class=&quot;dur&quot;&gt;0 min 26&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;step&quot;&gt;&lt;span class=&quot;node&quot; style=&quot;box-shadow:0 0 0 4px rgba(249,115,22,.22)&quot;&gt;&lt;svg viewBox=&quot;0 0 12 12&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M2 6.4 4.8 9 10 3.2&quot; stroke=&quot;#1A0D02&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;span class=&quot;name&quot;&gt;Export StockMind&lt;/span&gt;&lt;span class=&quot;dur&quot;&gt;0 min 08&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;card&quot; style=&quot;padding-bottom:12px&quot;&gt;
+    &lt;h2&gt;Journal&lt;/h2&gt;
+    &lt;div class=&quot;logs&quot;&gt;
+      &lt;div&gt;&lt;span class=&quot;t&quot;&gt;14:02:11&lt;/span&gt; run 126 démarré &lt;span class=&quot;hi&quot;&gt;sales_2026-12-27.csv&lt;/span&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;span class=&quot;t&quot;&gt;14:02:45&lt;/span&gt; 904 lignes stagées &lt;span class=&quot;ok&quot;&gt;ok&lt;/span&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;span class=&quot;t&quot;&gt;14:03:04&lt;/span&gt; 12 lignes rejetées, 892 valides&lt;/div&gt;
+      &lt;div&gt;&lt;span class=&quot;t&quot;&gt;14:03:30&lt;/span&gt; chargement SCD2 terminé &lt;span class=&quot;ok&quot;&gt;ok&lt;/span&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;span class=&quot;t&quot;&gt;14:03:58&lt;/span&gt; export 5 fichiers, SHA-256 écrit&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;actions&quot;&gt;
+    &lt;a class=&quot;btn primary&quot; href=&quot;#&quot;&gt;Relancer le run&lt;/a&gt;
+    &lt;a class=&quot;btn ghost&quot; href=&quot;#&quot;&gt;Voir les rejets&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" scrolling="no"></iframe>
+ </div>
+</div><div class="caption">D&eacute;tail du run</div></div>
+</body></html>
